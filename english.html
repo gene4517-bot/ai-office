@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>gene 50일 영어 · 생활 회화 500문장</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{
+  --bg:#0a0f1d; --card:#111827; --card2:#162033; --panel:#0b1220;
+  --blue:#2563eb; --blue-soft:#6d8cff; --line:#1e293b;
+  --txt:#e5e7eb; --dim:#94a3b8; --dim2:#64748b; --red:#ef4444;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.bluebar{height:6px;background:var(--blue);position:sticky;top:0;z-index:30}
+.wrap{max-width:460px;margin:0 auto;padding:14px 16px 0}
+
+/* ---------- tabs ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0f172a;border:1px solid var(--line);border-radius:14px;padding:4px}
+.tab{height:44px;border-radius:11px;font-size:15px;font-weight:600;color:#b6c2d4;transition:.15s}
+.tab.on{background:#060b16;border:1px solid #22304a;color:#fff;font-weight:700}
+.tab:not(.on):active{background:#131e33}
+
+/* ---------- day pills ---------- */
+.days{display:flex;gap:8px;overflow-x:auto;padding:14px 1px 4px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13.5px;color:#dbe3ef;background:#0e1626;position:relative;white-space:nowrap}
+.pill.on{background:#fff;border-color:#fff;color:#0a0f1d;font-weight:800}
+.pill .dot{position:absolute;top:6px;right:7px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.pill.on .dot{background:var(--blue)}
+
+.subtitle{margin:12px 0 10px;font-size:13.5px;color:var(--dim)}
+.checks{display:flex;gap:16px;margin:0 0 14px;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;color:#dbe3ef;user-select:none}
+.chk input{position:absolute;opacity:0;width:0;height:0}
+.chk .box{width:20px;height:20px;border-radius:4px;background:#3f4654;flex:0 0 auto;display:grid;place-items:center;transition:.15s}
+.chk .box::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.chk input:checked + .box{background:var(--blue)}
+.chk input:checked + .box::after{opacity:1}
+.chk input:focus-visible + .box{outline:2px solid #60a5fa;outline-offset:2px}
+
+/* ---------- main card ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 18px}
+.card .prog{font-size:12px;color:var(--dim2);letter-spacing:.2px}
+.en{font-size:29px;line-height:1.3;font-weight:700;color:#fff;margin:12px 0 0;word-break:keep-all;letter-spacing:-.2px;min-height:38px}
+.en u.stress{color:var(--blue-soft);text-decoration:none;border-bottom:3px solid var(--blue);padding-bottom:1px}
+.en .mask{color:transparent;background:var(--blue);border-radius:3px;border-bottom:0;padding:0 2px;user-select:none}
+.en.hidden-hint{cursor:pointer}
+.en .revealhint{display:block;font-size:11.5px;font-weight:500;color:var(--dim2);margin-top:8px;letter-spacing:0}
+
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;color:#cbd5e1}
+.badge i{font-style:normal;color:#93a4bd;font-size:14px}
+.ko{font-size:17px;color:#cbd5e1;margin:14px 0 0}
+
+.exp{display:flex;gap:9px;align-items:flex-start;background:var(--panel);border-left:3px solid var(--blue);border-radius:10px;padding:11px 13px;margin-top:16px;font-size:13.5px;line-height:1.5;color:#c3cddb}
+.exp b{color:#6d9bff;font-weight:700;flex:0 0 auto}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.btn{height:48px;border-radius:12px;font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#0f172a;color:#e5e7eb;transition:.12s}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.rec{border-color:var(--red);color:#ff6b6b;background:transparent}
+.btn.rec.on{background:rgba(239,68,68,.14);border-color:var(--red);color:#ff8787}
+.btn:disabled,.btn[disabled]{opacity:.42;cursor:default}
+.btn .ic{font-size:15px}
+.pulse{width:9px;height:9px;border-radius:50%;background:#ff4d4d;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+
+/* ---------- accordion ---------- */
+.acc{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#0e1626;overflow:hidden}
+.acc>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 15px;font-size:14.5px;color:#cbd5e1;text-align:left}
+.acc .pm{color:#cbd5e1;font-size:20px;line-height:1;transition:.2s}
+.acc.open .pm{transform:rotate(45deg)}
+.accbody{display:none;padding:0 15px 16px;border-top:1px solid #17212f}
+.acc.open .accbody{display:block}
+.accbody h4{margin:14px 0 7px;font-size:12px;font-weight:700;color:#6d9bff;letter-spacing:.4px}
+.accbody p{margin:0;font-size:13.5px;color:#c3cddb;line-height:1.6}
+.words{display:flex;gap:6px;flex-wrap:wrap}
+.words span{background:#12203a;border:1px solid #23385c;color:#9db6ff;border-radius:7px;padding:3px 9px;font-size:13px;font-weight:600}
+.steps4{margin:0;padding-left:18px;font-size:13.5px;color:#c3cddb;line-height:1.75}
+
+/* ---------- sentence list ---------- */
+.listhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 10px}
+.listhead b{font-size:17px;font-weight:800;color:#fff}
+.listhead span{font-size:12px;color:var(--dim2)}
+.search{display:block;width:100%;height:46px;background:#0f172a;border:1px solid var(--line);border-radius:11px;padding:0 14px;color:var(--txt);font-size:14.5px;font-family:inherit}
+.search::placeholder{color:#5b6a80}
+.search:focus{outline:none;border-color:#31527f}
+
+.list{margin-top:6px;border-top:1px solid #101a2b}
+.item{display:flex;gap:10px;width:100%;text-align:left;padding:13px 10px;border-bottom:1px solid #101a2b;border-radius:10px;align-items:flex-start;transition:.12s}
+.item:active{background:#0f172a}
+.item.sel{border:2px solid #3b82f6;background:#0f172a;padding:12px 9px}
+.item.mem .txt .line1{color:#9fb6d8}
+.item .num{flex:0 0 22px;text-align:right;font-size:13px;color:#7a8aa1;padding-top:3px}
+.item .txt{flex:1;min-width:0}
+.item .line1{font-size:16px;font-weight:600;color:#e9eef7;line-height:1.4;word-break:keep-all}
+.item .line1 u.stress{color:#9fb6ff;text-decoration:none;border-bottom:2px solid #2f5bb5}
+.item .line2{font-size:13.5px;color:#8b9ab0;margin-top:3px}
+.item .right{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:2px}
+.item .arrow{font-size:14px;color:#7f8ea6}
+.item .ok{font-size:10px;font-weight:700;color:#0a0f1d;background:#7fa8ff;border-radius:5px;padding:1px 5px;letter-spacing:.2px}
+.empty{padding:26px 8px;text-align:center;color:var(--dim2);font-size:13.5px}
+
+.foot{margin:26px 0 8px;padding-top:16px;border-top:1px solid #131c2c;font-size:11.5px;line-height:1.7;color:#5f6f87}
+.foot a{color:#7f9fd4;text-decoration:none}
+
+/* ---------- step view ---------- */
+.step{margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 14px 12px}
+.step .top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.step .no{font-size:11px;font-weight:800;letter-spacing:.6px;color:#93b4ff;background:#12203a;border:1px solid #23385c;border-radius:6px;padding:2px 7px}
+.step .name{font-size:15.5px;font-weight:800;color:#fff}
+.step .range{margin-left:auto;font-size:11.5px;color:var(--dim2)}
+.step .bar{height:5px;background:#16233a;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.step .bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.step .meta{font-size:11.5px;color:var(--dim2)}
+.step .dd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.step .dd button{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid #22304a;background:#0f172a;color:#cbd5e1}
+.step .dd button.mem{border-color:#2f5bb5;color:#9fb6ff}
+.step .dd button:active{background:#16233a}
+
+/* ---------- bottom bar ---------- */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,15,29,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.bottom .in{max-width:460px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px}
+.nbtn{height:48px;border:1px solid var(--line);border-radius:10px;background:#0c1524;color:#e9eef7;font-size:14.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.nbtn:active{background:#16233a}
+.nbtn.done{background:var(--blue);border-color:var(--blue);color:#fff}
+.nbtn:disabled{opacity:.4}
+
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:rgba(28,40,60,.97);color:#fff;font-size:12.5px;font-weight:600;padding:9px 15px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="bluebar"></div>
+
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tabPlan" role="tab" aria-selected="true">50일 플랜</button>
+    <button class="tab" id="tabStep" role="tab" aria-selected="false">단계별 보기</button>
+  </div>
+
+  <!-- ===== 50일 플랜 ===== -->
+  <section id="viewPlan">
+    <div class="days" id="days" aria-label="Day 선택"></div>
+    <div class="subtitle" id="subtitle">Day 1 · 생존 필수 문장</div>
+
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="ckHide"><span class="box"></span>영어 가리고 말하기</label>
+      <label class="chk"><input type="checkbox" id="ckUnmem"><span class="box"></span>안 외운 문장만</label>
+    </div>
+
+    <div class="card" id="card">
+      <div class="prog" id="prog">Day 1 · 1 / 10</div>
+      <p class="en" id="en"></p>
+      <div><span class="badge" id="badge"><i>↘</i> 끝 내리기</span></div>
+      <p class="ko" id="ko"></p>
+      <div class="exp"><b>표현</b><span id="tip"></span></div>
+
+      <div class="row2">
+        <button class="btn primary" id="btnNative"><span class="ic">🔊</span>원어민 발음</button>
+        <button class="btn" id="btnSlow"><span class="ic">🔊</span>천천히</button>
+      </div>
+      <div class="row3">
+        <button class="btn rec" id="btnRec"><span class="ic">🎙️</span><span id="recLabel">녹음</span></button>
+        <button class="btn" id="btnMine" disabled><span class="ic">▶</span>내 발음</button>
+        <button class="btn" id="btnCmp" disabled><span class="ic">⇄</span>비교 듣기</button>
+      </div>
+    </div>
+
+    <div class="acc" id="acc">
+      <button id="accBtn" aria-expanded="false">
+        <span>강세 · 억양 · 연습 순서 보기</span><span class="pm">＋</span>
+      </button>
+      <div class="accbody">
+        <h4>강세 단어</h4>
+        <div class="words" id="accWords"></div>
+        <h4>억양</h4>
+        <p id="accInto"></p>
+        <h4>연습 순서</h4>
+        <ol class="steps4">
+          <li>한국어 뜻을 보고 영어로 말해 본다</li>
+          <li>원어민 발음(0.95배)을 듣고 따라 한다</li>
+          <li>천천히(0.62배)로 한 번 더 따라 한다</li>
+          <li>녹음해서 원어민 발음과 비교한다</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="listhead"><b id="listTitle">Day 1 문장 목록 (10개)</b><span id="listSub"></span></div>
+    <input class="search" id="search" type="search" placeholder="문장 검색 (영어·한국어)" autocomplete="off" inputmode="search">
+    <div class="list" id="list"></div>
+
+    <p class="foot">
+      gene 50일 영어 · 개인 학습용 앱<br>
+      문장 500개와 해설은 해이가 직접 만들었어요. 발음은 이 기기의 영어 음성(TTS)으로 재생됩니다.<br>
+      외운 문장은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.<br>
+      <a href="index.html">← AI 지휘실로</a>
+    </p>
+  </section>
+
+  <!-- ===== 단계별 보기 ===== -->
+  <section id="viewStep" hidden>
+    <div class="subtitle" style="margin-top:16px">5단계 · 하루 10문장 · 모두 500문장</div>
+    <div id="steps"></div>
+    <p class="foot">Day를 누르면 그 날 학습으로 바로 이동합니다.</p>
+  </section>
+</div>
+
+<div class="bottom">
+  <div class="in">
+    <button class="nbtn" id="btnPrev">← 이전</button>
+    <button class="nbtn" id="btnDone">외웠어요</button>
+    <button class="nbtn" id="btnNext">다음 →</button>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="english-data.js"></script>
+<script>
+(function(){
+  'use strict';
+  var DATA = window.ENGLISH_DATA || [];
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = 'gene-english-50:v1';
+  var STEP_NAMES = {1:'생존 기초',2:'일상 루틴',3:'외출·쇼핑·식당',4:'여행·교통',5:'대화·직장'};
+
+  var st = { day:1, idx:0, mem:{}, hide:false, unmem:false, q:'', reveal:false, tab:'plan' };
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var o = JSON.parse(raw); if(o && typeof o==='object'){ st.mem=o.mem||{}; if(o.day>=1&&o.day<=50) st.day=o.day; if(o.idx>=0&&o.idx<10) st.idx=o.idx; } }
+  }catch(e){}
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({mem:st.mem, day:st.day, idx:st.idx})); }catch(e){}
+  }
+  function dayObj(n){ for(var i=0;i<DATA.length;i++){ if(DATA[i].n===n) return DATA[i]; } return DATA[0]; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmt(s){ return esc(s).replace(/\*\*([^*]+?)\*\*/g, '<u class="stress">$1</u>'); }
+  function plain(s){ return String(s).replace(/\*\*/g,''); }
+  function stressed(s){
+    var out=[], m, re=/\*\*([^*]+?)\*\*/g, last=0;
+    while((m=re.exec(s))){ if(m.index>last) out.push(s.slice(last,m.index)); out.push(m[1]); last=re.lastIndex; }
+    if(last<s.length) out.push(s.slice(last));
+    return out;
+  }
+  function memKey(i){ return st.day + '-' + (i+1); }
+  function isMem(i){ return !!st.mem[memKey(i)]; }
+  function totalMem(){ return Object.keys(st.mem).length; }
+  var lastTs = 0;
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(lastTs); lastTs=setTimeout(function(){ t.classList.remove('on'); }, 1900); }
+
+  /* ---------- speech ---------- */
+  var voice=null;
+  function pickVoice(){
+    if(!('speechSynthesis' in window)) return null;
+    var vs = speechSynthesis.getVoices() || [];
+    if(!vs.length) return null;
+    if(voice && vs.indexOf(voice)>-1) return voice;
+    var en = vs.filter(function(v){ return /^en[-_]?/i.test(v.lang); });
+    var us = en.filter(function(v){ return /^en[-_]US/i.test(v.lang); });
+    voice = us[0] || en[0] || null;
+    return voice;
+  }
+  if('speechSynthesis' in window){
+    pickVoice();
+    speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
+  }
+  function speak(text, rate, onend){
+    if(!('speechSynthesis' in window)){ toast('이 브라우저는 음성 재생을 지원하지 않아요'); return false; }
+    try{
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US'; u.rate = rate; u.pitch = 1; u.volume = 1;
+      var v = pickVoice(); if(v) u.voice = v;
+      var fired=false;
+      if(onend){ u.onend = function(){ if(!fired){ fired=true; onend(); } }; }
+      speechSynthesis.speak(u);
+      return true;
+    }catch(e){ toast('발음을 재생하지 못했어요'); return false; }
+  }
+  function cur(){ return dayObj(st.day).items[st.idx]; }
+
+  /* ---------- recording ---------- */
+  var rec=null, chunks=[], recUrl=null, stream=null, recording=false;
+  function setRecUI(on){
+    recording = on;
+    var b=$('btnRec');
+    b.classList.toggle('on', on);
+    $('recLabel').textContent = on ? '정지' : '녹음';
+    b.innerHTML = on ? '<span class="pulse"></span><span id="recLabel">정지</span>' : '<span class="ic">🎙️</span><span id="recLabel">녹음</span>';
+  }
+  function enablePlayback(on){ $('btnMine').disabled = !on; $('btnCmp').disabled = !on; }
+  function stopRec(){ if(rec && rec.state!=='inactive'){ try{ rec.stop(); }catch(e){} } }
+  function startRec(){
+    if(!navigator.mediaDevices || !window.MediaRecorder){ toast('이 브라우저는 녹음을 지원하지 않아요'); return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream = s; chunks = [];
+      var type = (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) ? 'audio/webm' : '';
+      try{ rec = type ? new MediaRecorder(stream,{mimeType:type}) : new MediaRecorder(stream); }
+      catch(e){ toast('녹음을 시작하지 못했어요'); stream.getTracks().forEach(function(t){t.stop();}); return; }
+      rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function(){
+        var blob = new Blob(chunks, {type: rec.mimeType || 'audio/webm'});
+        if(recUrl) URL.revokeObjectURL(recUrl);
+        recUrl = URL.createObjectURL(blob);
+        if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; }
+        setRecUI(false); enablePlayback(true); toast('녹음 저장됨 · 내 발음으로 들어 보세요');
+      };
+      rec.start(); setRecUI(true); toast('녹음 중 · 다 말했으면 정지를 누르세요');
+    }).catch(function(){
+      toast('마이크를 허용해야 녹음할 수 있어요');
+    });
+  }
+  function playMine(){
+    if(!recUrl){ toast('먼저 녹음해 주세요'); return; }
+    try{ var a=new Audio(recUrl); a.play(); }catch(e){ toast('녹음을 재생하지 못했어요'); }
+  }
+  function compare(){
+    if(!recUrl){ toast('먼저 녹음해 주세요'); return; }
+    var text = plain(cur()[0]);
+    var played=false;
+    var play = function(){ if(played) return; played=true; setTimeout(playMine, 260); };
+    var ok = speak(text, 0.95, play);
+    if(!ok){ playMine(); return; }
+    toast('원어민 발음 → 내 발음');
+    var words = text.split(/\s+/).length;
+    setTimeout(play, Math.max(1400, words*430));
+  }
+
+  /* ---------- render ---------- */
+  function renderDays(){
+    var html='';
+    for(var n=1;n<=50;n++){
+      var d=dayObj(n), done=0;
+      for(var i=0;i<d.items.length;i++){ if(st.mem[n+'-'+(i+1)]) done++; }
+      html += '<button class="pill'+(n===st.day?' on':'')+'" data-day="'+n+'">Day '+n+(done===10?'<span class="dot" title="완료"></span>':'')+'</button>';
+    }
+    $('days').innerHTML = html;
+    var on = $('days').querySelector('.pill.on');
+    if(on && on.scrollIntoView){ try{ on.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} }
+  }
+
+  function renderCard(){
+    var d = dayObj(st.day), it = d.items[st.idx];
+    var en = it[0], ko = it[1], tip = it[2], into = it[3];
+    $('prog').textContent = 'Day ' + st.day + ' · ' + (st.idx+1) + ' / ' + d.items.length;
+    $('subtitle').textContent = 'Day ' + st.day + ' · ' + d.title;
+
+    var enEl = $('en');
+    if(st.hide && !st.reveal){
+      var tokens = en.split(/(\s+)/);
+      var out='';
+      tokens.forEach(function(t){
+        if(/^\s+$/.test(t)) out += ' ';
+        else out += '<span class="mask">'+esc(plain(t))+'</span>';
+      });
+      enEl.innerHTML = out + '<span class="revealhint">카드를 눌러 영어 보기</span>';
+      enEl.classList.add('hidden-hint');
+    }else{
+      enEl.innerHTML = fmt(en);
+      enEl.classList.remove('hidden-hint');
+    }
+    var badge = $('badge');
+    badge.innerHTML = into==='up' ? '<i>↗</i> 끝 올리기' : '<i>↘</i> 끝 내리기';
+    $('ko').textContent = ko ;
+    $('tip').textContent = tip;
+
+    var w = stressed(en).map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('');
+    $('accWords').innerHTML = w || '<span>—</span>';
+    $('accInto').textContent = into==='up'
+      ? '문장 끝을 살짝 올려요. 되묻거나 가볍게 말할 때 자연스럽습니다.'
+      : '문장 끝을 내려서 또박또박 말해요. 단호하고 편안하게 들립니다.';
+
+    var done = isMem(st.idx);
+    $('btnDone').classList.toggle('done', done);
+    $('btnDone').textContent = done ? '외웠어요 ✓' : '외웠어요';
+    $('btnPrev').disabled = (st.day===1 && st.idx===0);
+    $('btnNext').disabled = (st.day===50 && st.idx===9);
+    enablePlayback(!!recUrl);
+  }
+
+  function renderList(){
+    var d = dayObj(st.day), q = st.q.trim().toLowerCase();
+    var rows = [];
+    d.items.forEach(function(it,i){
+      if(st.unmem && isMem(i)) return;
+      if(q){
+        var hay = (plain(it[0]) + ' ' + it[1]).toLowerCase();
+        if(hay.indexOf(q) === -1) return;
+      }
+      rows.push({i:i, it:it});
+    });
+    $('listTitle').textContent = 'Day ' + st.day + ' 문장 목록 (' + rows.length + '개' + (rows.length!==10 ? ' / 10' : '') + ')';
+    $('listSub').textContent = st.q ? '검색 결과' : (st.unmem ? '안 외운 문장' : '');
+    if(!rows.length){
+      $('list').innerHTML = '<div class="empty">조건에 맞는 문장이 없어요.<br>검색어를 지우거나 “안 외운 문장만”을 꺼 보세요.</div>';
+      return;
+    }
+    var html='';
+    rows.forEach(function(r){
+      var it=r.it, sel=(r.i===st.idx), mem=isMem(r.i);
+      html += '<button class="item'+(sel?' sel':'')+(mem?' mem':'')+'" data-i="'+r.i+'">'
+        + '<span class="num">'+(r.i+1)+'</span>'
+        + '<span class="txt"><span class="line1">'+fmt(it[0])+'</span><span class="line2">'+esc(it[1])+'</span></span>'
+        + '<span class="right"><span class="arrow">'+(it[3]==='up'?'↗':'↘')+'</span>'+(mem?'<span class="ok">외움</span>':'')+'</span>'
+        + '</button>';
+    });
+    $('list').innerHTML = html;
+  }
+
+  function renderSteps(){
+    var html='';
+    [1,2,3,4,5].forEach(function(s){
+      var ds = DATA.filter(function(d){ return d.step===s; });
+      var from = ds[0].n, to = ds[ds.length-1].n;
+      var total = ds.length*10, done=0;
+      ds.forEach(function(d){ for(var i=0;i<d.items.length;i++){ if(st.mem[d.n+'-'+(i+1)]) done++; } });
+      var pct = total ? Math.round(done/total*100) : 0;
+      html += '<div class="step">'
+        + '<div class="top"><span class="no">STEP '+s+'</span><span class="name">'+STEP_NAMES[s]+'</span><span class="range">Day '+from+' ~ '+to+'</span></div>'
+        + '<div class="bar"><i style="width:'+pct+'%"></i></div>'
+        + '<div class="meta">외운 문장 '+done+' / '+total+' · '+pct+'%</div>'
+        + '<div class="dd">';
+      ds.forEach(function(d){
+        var m=0; for(var i=0;i<d.items.length;i++){ if(st.mem[d.n+'-'+(i+1)]) m++; }
+        html += '<button data-go="'+d.n+'" class="'+(m===10?'mem':'')+'">Day '+d.n+(m===10?' ✓':'')+'</button>';
+      });
+      html += '</div></div>';
+    });
+    $('steps').innerHTML = html;
+  }
+
+  function renderAll(){ renderDays(); renderCard(); renderList(); renderSteps(); }
+
+  /* ---------- actions ---------- */
+  function goDay(n, idx){
+    st.day = Math.min(50, Math.max(1, n));
+    st.idx = (typeof idx==='number') ? Math.min(9, Math.max(0, idx)) : 0;
+    st.q=''; $('search').value=''; st.reveal=false;
+    save(); renderAll(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function goIndex(i){
+    if(i<0){ if(st.day>1){ st.day--; st.idx=9; save(); renderAll(); } return; }
+    if(i>9){ if(st.day<50){ st.day++; st.idx=0; save(); renderAll(); } return; }
+    st.idx=i; st.reveal=false; save(); renderCard(); renderList();
+    var el=$('card'); if(el && el.scrollIntoView){ var r=el.getBoundingClientRect(); if(r.top<0) el.scrollIntoView({block:'start',behavior:'smooth'}); }
+  }
+  function toggleDone(){
+    var k = memKey(st.idx);
+    if(st.mem[k]) delete st.mem[k]; else st.mem[k]=1;
+    save(); renderDays(); renderCard(); renderList(); renderSteps();
+    toast(st.mem[k] ? '외운 문장으로 표시했어요' : '외운 표시를 풀었어요');
+  }
+  function setTab(t){
+    st.tab = t;
+    var plan = t==='plan';
+    $('tabPlan').classList.toggle('on', plan); $('tabStep').classList.toggle('on', !plan);
+    $('tabPlan').setAttribute('aria-selected', plan?'true':'false');
+    $('tabStep').setAttribute('aria-selected', plan?'false':'true');
+    $('viewPlan').hidden = !plan; $('viewStep').hidden = plan;
+    if(!plan) renderSteps();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* ---------- events ---------- */
+  $('days').addEventListener('click', function(e){
+    var b=e.target.closest('[data-day]'); if(b) goDay(+b.dataset.day, 0);
+  });
+  $('list').addEventListener('click', function(e){
+    var b=e.target.closest('[data-i]'); if(b) goIndex(+b.dataset.i);
+  });
+  $('btnPrev').addEventListener('click', function(){ goIndex(st.idx-1); });
+  $('btnNext').addEventListener('click', function(){ goIndex(st.idx+1); });
+  $('btnDone').addEventListener('click', toggleDone);
+  $('search').addEventListener('input', function(){ st.q=this.value; renderList(); });
+
+  $('ckHide').addEventListener('change', function(){ st.hide=this.checked; st.reveal=false; renderCard(); });
+  $('ckUnmem').addEventListener('change', function(){ st.unmem=this.checked; renderList(); });
+  $('en').addEventListener('click', function(){ if(st.hide){ st.reveal=!st.reveal; renderCard(); } });
+
+  $('btnNative').addEventListener('click', function(){
+    if(speak(plain(cur()[0]), 0.95)) toast('원어민 발음 재생');
+  });
+  $('btnSlow').addEventListener('click', function(){
+    if(speak(plain(cur()[0]), 0.62)) toast('천천히 재생');
+  });
+  $('btnRec').addEventListener('click', function(){ if(recording) stopRec(); else startRec(); });
+  $('btnMine').addEventListener('click', playMine);
+  $('btnCmp').addEventListener('click', compare);
+
+  $('accBtn').addEventListener('click', function(){
+    var a=$('acc'); var open=a.classList.toggle('open');
+    this.setAttribute('aria-expanded', open?'true':'false');
+  });
+  $('steps').addEventListener('click', function(e){
+    var b=e.target.closest('[data-go]');
+    if(b){ setTab('plan'); goDay(+b.dataset.go, 0); }
+  });
+
+  $('tabPlan').addEventListener('click', function(){ setTab('plan'); });
+  $('tabStep').addEventListener('click', function(){ setTab('step'); });
+
+  renderAll();
+  window.addEventListener('beforeunload', function(){ if(recUrl) URL.revokeObjectURL(recUrl); });
+})();
+</script>
+</body>
+</html>
