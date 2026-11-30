@@ -7,8 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>gene 50일 영어 · 생활 회화 500문장</title>
+<title>gene 영어 · 나만의 회화 앱</title>
+<meta name="description" content="gene 영어 — 50일 500문장 생활 회화. 발음·녹음·비교로 외우고, 새 시즌이 와도 진도는 그대로 이어집니다.">
 <link rel="icon" href="favicon.ico">
+<link rel="manifest" href="english-manifest.json">
+<link rel="apple-touch-icon" href="assets/gene-english-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/gene-english-180.png">
 <script>/* 화면 진단용: 스크립트 오류를 조용히 모아 둠 */window.__err=[];addEventListener('error',function(e){window.__err.push(String(e.message||e.type))});addEventListener('unhandledrejection',function(e){window.__err.push('promise:'+e.reason)});</script>
 <style>
 :root{
@@ -146,12 +150,67 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:rgba(28,40,60,.97);color:#fff;font-size:12.5px;font-weight:600;padding:9px 15px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:86vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+
+/* ---------- app header · hud · season · install ---------- */
+.apphead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:38px;height:38px;border-radius:11px;border:1px solid #1f2b45;box-shadow:0 4px 14px rgba(37,99,235,.25);flex:0 0 auto}
+.brand .bt{display:flex;flex-direction:column;min-width:0}
+.brand b{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.3px;line-height:1.2}
+.brand .sub{font-size:11.5px;color:var(--dim2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.brand .sub .sdot{width:5px;height:5px;border-radius:50%;background:#3b82f6;flex:0 0 auto}
+.inst{flex:0 0 auto;height:36px;padding:0 12px;border-radius:10px;background:rgba(37,99,235,.16);border:1px solid #2a4a86;color:#9fc0ff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.inst:active{background:rgba(37,99,235,.32)}
+.inst[hidden]{display:none}
+.seasonwrap{display:flex;gap:8px;overflow-x:auto;padding:0 1px 10px;scrollbar-width:none}
+.seasonwrap[hidden]{display:none}
+.seasonwrap::-webkit-scrollbar{display:none}
+.schip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#0e1626;border-radius:10px;padding:8px 12px;font-size:12.5px;color:#c3cddb;white-space:nowrap}
+.schip.on{border-color:#3b82f6;background:#0f1d36;color:#fff;font-weight:700}
+.schip i{font-style:normal;font-size:11px;color:#7f93b3}
+.schip.on i{color:#9fc0ff}
+.hud{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px 13px;margin-bottom:12px}
+.hudtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.hudtop .ht{font-size:12.5px;color:#a9b8cc}
+.hudtop .ht b{color:#fff;font-size:15px;font-weight:800}
+.hudtop .hv{font-size:13px;font-weight:800;color:#7fb0ff}
+.hbar{height:5px;background:#16233a;border-radius:99px;overflow:hidden;margin-top:9px}
+.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#60a5fa);border-radius:99px;transition:width .3s}
+.instguide{margin:0 0 12px;border:1px solid #26406b;background:#0f1a2e;border-radius:12px;padding:12px 14px 13px;font-size:12.5px;line-height:1.7;color:#c3cddb}
+.instguide[hidden]{display:none}
+.instguide b.t{display:block;color:#9fc0ff;margin-bottom:5px;font-size:12.5px}
+.instguide ol{margin:0;padding-left:17px}
+.instguide li{margin:2px 0}
+.instguide .x{float:right;color:#7f93b3;font-size:15px;line-height:1;padding:0 0 0 10px}
 </style>
 </head>
 <body>
 <div class="bluebar"></div>
 
 <div class="wrap">
+  <header class="apphead">
+    <div class="brand">
+      <img class="logo" src="assets/gene-english-192.png" alt="gene 영어 아이콘" width="38" height="38">
+      <div class="bt">
+        <b>gene 영어</b>
+        <span class="sub"><span class="sdot"></span><span id="hudSeason">Season 1 · Day 1~50</span></span>
+      </div>
+    </div>
+    <button class="inst" id="btnInstall" hidden>📲 앱으로 설치</button>
+  </header>
+
+  <div class="seasonwrap" id="seasonWrap" hidden aria-label="시즌 선택"></div>
+
+  <div class="hud">
+    <div class="hudtop">
+      <span class="ht">완료 문장 <b id="hudDone">0</b> / <span id="hudTotal">500</span></span>
+      <span class="hv" id="hudPct">0%</span>
+    </div>
+    <div class="hbar"><i id="hudBar"></i></div>
+  </div>
+
+  <div class="instguide" id="instGuide" hidden></div>
+
   <div class="tabs" role="tablist">
     <button class="tab on" id="tabPlan" role="tab" aria-selected="true">50일 플랜</button>
     <button class="tab" id="tabStep" role="tab" aria-selected="false">단계별 보기</button>
@@ -209,16 +268,16 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     <div class="list" id="list"></div>
 
     <p class="foot">
-      gene 50일 영어 · 개인 학습용 앱<br>
-      문장 500개와 해설은 해이가 직접 만들었어요. 발음은 이 기기의 영어 음성(TTS)으로 재생됩니다.<br>
-      외운 문장은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.<br>
+      gene 영어 · 개인 학습용 앱 · <span id="footVer">v1.0 · 2026-11-30</span><br>
+      문장 500개와 해설은 해이가 직접 만들었어요. 발음은 이 기능의 영어 음성(TTS)으로 재생됩니다.<br>
+      외운 문장과 녹음 위치는 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.<br>
       <a href="index.html">← AI 지휘실로</a>
     </p>
   </section>
 
   <!-- ===== 단계별 보기 ===== -->
   <section id="viewStep" hidden>
-    <div class="subtitle" style="margin-top:16px">5단계 · 하루 10문장 · 모두 500문장</div>
+    <div class="subtitle" id="stepSub" style="margin-top:4px">5단계 · 하루 10문장 · Season 1 · Day 1~50</div>
     <div id="steps"></div>
     <p class="foot">Day를 누르면 그 날 학습으로 바로 이동합니다.</p>
   </section>
@@ -239,18 +298,59 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 (function(){
   'use strict';
   var DATA = window.ENGLISH_DATA || [];
+  var META = window.GENE_ENGLISH_META || {};
   var $ = function(id){ return document.getElementById(id); };
-  var KEY = 'gene-english-50:v1';
+  /* 저장 키는 시즌·문장 기반(gene_eng_v1). 문장이 늘어나도 키는 그대로라 진도가 이어집니다. */
+  var KEY = 'gene_eng_v1';
+  var OLD_KEYS = ['gene-english-50:v1'];   /* 2026-11-30 이전 기록: 아래에서 그대로 이관 */
   var STEP_NAMES = {1:'생존 기초',2:'일상 루틴',3:'외출·쇼핑·식당',4:'여행·교통',5:'대화·직장'};
 
-  var st = { day:1, idx:0, mem:{}, hide:false, unmem:false, q:'', reveal:false, tab:'plan' };
-  try{
-    var raw = localStorage.getItem(KEY);
-    if(raw){ var o = JSON.parse(raw); if(o && typeof o==='object'){ st.mem=o.mem||{}; if(o.day>=1&&o.day<=50) st.day=o.day; if(o.idx>=0&&o.idx<10) st.idx=o.idx; } }
-  }catch(e){}
+  var DAYS = DATA.map(function(d){ return d.n; });
+  var FIRST_DAY = DAYS.length ? Math.min.apply(null, DAYS) : 1;
+  var LAST_DAY  = DAYS.length ? Math.max.apply(null, DAYS) : 50;
+  var TOTAL_ALL = DATA.reduce(function(a,d){ return a + d.items.length; }, 0);
+
+  /* 시즌: META.seasons 우선, 없으면 50일 단위로 자동 구성 (Season 2를 data에 더하면 저절로 생김) */
+  function buildSeasons(){
+    var list = (META.seasons && META.seasons.length) ? META.seasons.map(function(s){ return {id:s.id,label:s.label,dayStart:s.dayStart,dayEnd:s.dayEnd}; }) : [];
+    if(!list.length){
+      var idx = 1;
+      for(var s=FIRST_DAY; s<=LAST_DAY; s+=50, idx++){
+        var e = Math.min(LAST_DAY, s+49);
+        list.push({id:'s'+idx, label:'Season '+idx+' · Day '+s+'~'+e, dayStart:s, dayEnd:e});
+      }
+    }
+    list.forEach(function(x){ x.dayStart = Math.max(FIRST_DAY, x.dayStart); x.dayEnd = Math.min(LAST_DAY, x.dayEnd); });
+    return list.filter(function(x){ return x.dayEnd >= x.dayStart; });
+  }
+  var SEASONS = buildSeasons();
+  function seasonOf(day){
+    for(var i=0;i<SEASONS.length;i++){ if(day>=SEASONS[i].dayStart && day<=SEASONS[i].dayEnd) return SEASONS[i]; }
+    return SEASONS[0] || {id:'s1',label:'Season 1',dayStart:FIRST_DAY,dayEnd:LAST_DAY};
+  }
+  function hasDay(n){ return DAYS.indexOf(n) > -1; }
+  function daysInSeason(s){ var out=[]; for(var n=s.dayStart;n<=s.dayEnd;n++){ if(hasDay(n)) out.push(n); } return out; }
+
+  var st = { day:FIRST_DAY, idx:0, mem:{}, hide:false, unmem:false, q:'', reveal:false, tab:'plan' };
+  (function load(){
+    var obj = null;
+    try{ var raw = localStorage.getItem(KEY); if(raw) obj = JSON.parse(raw); }catch(e){}
+    var migrated = false;
+    if(!obj || typeof obj !== 'object'){
+      for(var i=0;i<OLD_KEYS.length && !obj;i++){
+        try{ var r = localStorage.getItem(OLD_KEYS[i]); if(r) obj = JSON.parse(r); }catch(e){}
+      }
+      migrated = !!(obj && typeof obj === 'object');
+    }
+    if(!obj || typeof obj !== 'object') return;
+    st.mem = (obj.mem && typeof obj.mem === 'object') ? obj.mem : {};
+    if(obj.day >= FIRST_DAY && obj.day <= LAST_DAY) st.day = obj.day;
+    if(obj.idx >= 0 && obj.idx < 10) st.idx = obj.idx;
+    if(migrated){ try{ localStorage.setItem(KEY, JSON.stringify({v:1, mem:st.mem, day:st.day, idx:st.idx})); }catch(e){} }
+  })();
 
   function save(){
-    try{ localStorage.setItem(KEY, JSON.stringify({mem:st.mem, day:st.day, idx:st.idx})); }catch(e){}
+    try{ localStorage.setItem(KEY, JSON.stringify({v:1, mem:st.mem, day:st.day, idx:st.idx})); }catch(e){}
   }
   function dayObj(n){ for(var i=0;i<DATA.length;i++){ if(DATA[i].n===n) return DATA[i]; } return DATA[0]; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -348,13 +448,53 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   }
 
   /* ---------- render ---------- */
-  function renderDays(){
-    var html='';
-    for(var n=1;n<=50;n++){
-      var d=dayObj(n), done=0;
-      for(var i=0;i<d.items.length;i++){ if(st.mem[n+'-'+(i+1)]) done++; }
-      html += '<button class="pill'+(n===st.day?' on':'')+'" data-day="'+n+'">Day '+n+(done===10?'<span class="dot" title="완료"></span>':'')+'</button>';
+  function seasonStats(s){
+    var tot=0, done=0;
+    DATA.forEach(function(d){
+      if(d.n<s.dayStart || d.n>s.dayEnd) return;
+      tot += d.items.length;
+      for(var i=0;i<d.items.length;i++){ if(st.mem[d.n+'-'+(i+1)]) done++; }
+    });
+    return {done:done, total:tot};
+  }
+
+  /* 상단: gene 영어 헤더(현재 시즌) + 전체 진도 + 시즌 전환 */
+  function renderHead(){
+    var s = seasonOf(st.day);
+    $('hudSeason').textContent = s.label;
+    var done = totalMem();
+    $('hudDone').textContent = done;
+    $('hudTotal').textContent = TOTAL_ALL;
+    var pct = TOTAL_ALL ? Math.round(done/TOTAL_ALL*100) : 0;
+    $('hudPct').textContent = pct + '%';
+    $('hudBar').style.width = pct + '%';
+
+    var wrap = $('seasonWrap');
+    if(SEASONS.length > 1){
+      var html = '';
+      SEASONS.forEach(function(x){
+        var p = seasonStats(x), pp = p.total ? Math.round(p.done/p.total*100) : 0;
+        html += '<button class="schip'+(x.id===s.id?' on':'')+'" data-season="'+esc(x.id)+'" aria-pressed="'+(x.id===s.id?'true':'false')+'">'
+          + '<span>'+esc(x.label)+'</span><i>'+p.done+'/'+p.total+' · '+pp+'%</i></button>';
+      });
+      wrap.innerHTML = html;
+      wrap.hidden = false;
+      var on = wrap.querySelector('.schip.on');
+      if(on && on.scrollIntoView){ try{ on.scrollIntoView({inline:'nearest',block:'nearest'}); }catch(e){} }
+    }else{
+      wrap.innerHTML = '';
+      wrap.hidden = true;
     }
+  }
+
+  function renderDays(){
+    var s = seasonOf(st.day), html = '';
+    daysInSeason(s).forEach(function(n){
+      var d = dayObj(n), done = 0;
+      for(var i=0;i<d.items.length;i++){ if(st.mem[n+'-'+(i+1)]) done++; }
+      var full = d.items.length > 0 && done === d.items.length;
+      html += '<button class="pill'+(n===st.day?' on':'')+'" data-day="'+n+'" aria-label="Day '+n+(full?' · 완료':'')+'">Day '+n+(full?'<span class="dot" title="완료"></span>':'')+'</button>';
+    });
     $('days').innerHTML = html;
     var on = $('days').querySelector('.pill.on');
     if(on && on.scrollIntoView){ try{ on.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){} }
@@ -394,8 +534,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     var done = isMem(st.idx);
     $('btnDone').classList.toggle('done', done);
     $('btnDone').textContent = done ? '외웠어요 ✓' : '외웠어요';
-    $('btnPrev').disabled = (st.day===1 && st.idx===0);
-    $('btnNext').disabled = (st.day===50 && st.idx===9);
+    $('btnPrev').disabled = (st.day===FIRST_DAY && st.idx===0);
+    $('btnNext').disabled = (st.day===LAST_DAY && st.idx===d.items.length-1);
     enablePlayback(hasRec());
   }
 
@@ -429,46 +569,55 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   }
 
   function renderSteps(){
+    var sea = seasonOf(st.day), steps = [];
+    DATA.forEach(function(d){ if(d.n>=sea.dayStart && d.n<=sea.dayEnd && steps.indexOf(d.step)===-1) steps.push(d.step); });
+    steps.sort(function(a,b){ return a-b; });
+    var sub = $('stepSub');
+    if(sub) sub.textContent = steps.length + '단계 · 하루 10문장 · ' + sea.label;
+
     var html='';
-    [1,2,3,4,5].forEach(function(s){
-      var ds = DATA.filter(function(d){ return d.step===s; });
+    steps.forEach(function(s){
+      var ds = DATA.filter(function(d){ return d.step===s && d.n>=sea.dayStart && d.n<=sea.dayEnd; });
       var from = ds[0].n, to = ds[ds.length-1].n;
-      var total = ds.length*10, done=0;
+      var total = ds.reduce(function(a,d){ return a+d.items.length; }, 0), done=0;
       ds.forEach(function(d){ for(var i=0;i<d.items.length;i++){ if(st.mem[d.n+'-'+(i+1)]) done++; } });
       var pct = total ? Math.round(done/total*100) : 0;
       html += '<div class="step">'
-        + '<div class="top"><span class="no">STEP '+s+'</span><span class="name">'+STEP_NAMES[s]+'</span><span class="range">Day '+from+' ~ '+to+'</span></div>'
+        + '<div class="top"><span class="no">STEP '+s+'</span><span class="name">'+(STEP_NAMES[s]||('STEP '+s))+'</span><span class="range">Day '+from+' ~ '+to+'</span></div>'
         + '<div class="bar"><i style="width:'+pct+'%"></i></div>'
         + '<div class="meta">외운 문장 '+done+' / '+total+' · '+pct+'%</div>'
         + '<div class="dd">';
       ds.forEach(function(d){
         var m=0; for(var i=0;i<d.items.length;i++){ if(st.mem[d.n+'-'+(i+1)]) m++; }
-        html += '<button data-go="'+d.n+'" class="'+(m===10?'mem':'')+'">Day '+d.n+(m===10?' ✓':'')+'</button>';
+        var full = d.items.length>0 && m===d.items.length;
+        html += '<button data-go="'+d.n+'" class="'+(full?'mem':'')+'">Day '+d.n+(full?' ✓':'')+'</button>';
       });
       html += '</div></div>';
     });
     $('steps').innerHTML = html;
   }
 
-  function renderAll(){ renderDays(); renderCard(); renderList(); renderSteps(); }
+  function renderAll(){ renderHead(); renderDays(); renderCard(); renderList(); renderSteps(); }
 
   /* ---------- actions ---------- */
   function goDay(n, idx){
-    st.day = Math.min(50, Math.max(1, n));
-    st.idx = (typeof idx==='number') ? Math.min(9, Math.max(0, idx)) : 0;
+    st.day = Math.min(LAST_DAY, Math.max(FIRST_DAY, n));
+    var items = dayObj(st.day).items.length;
+    st.idx = (typeof idx==='number') ? Math.min(items-1, Math.max(0, idx)) : 0;
     st.q=''; $('search').value=''; st.reveal=false;
     save(); renderAll(); window.scrollTo({top:0,behavior:'smooth'});
   }
   function goIndex(i){
-    if(i<0){ if(st.day>1){ st.day--; st.idx=9; save(); renderAll(); } return; }
-    if(i>9){ if(st.day<50){ st.day++; st.idx=0; save(); renderAll(); } return; }
-    st.idx=i; st.reveal=false; save(); renderCard(); renderList();
+    var items = dayObj(st.day).items.length;
+    if(i<0){ if(st.day>FIRST_DAY){ st.day--; st.idx=dayObj(st.day).items.length-1; save(); renderAll(); } return; }
+    if(i>items-1){ if(st.day<LAST_DAY){ st.day++; st.idx=0; save(); renderAll(); } return; }
+    st.idx=i; st.reveal=false; save(); renderHead(); renderDays(); renderCard(); renderList();
     var el=$('card'); if(el && el.scrollIntoView){ var r=el.getBoundingClientRect(); if(r.top<0) el.scrollIntoView({block:'start',behavior:'smooth'}); }
   }
   function toggleDone(){
     var k = memKey(st.idx);
     if(st.mem[k]) delete st.mem[k]; else st.mem[k]=1;
-    save(); renderDays(); renderCard(); renderList(); renderSteps();
+    save(); renderHead(); renderDays(); renderCard(); renderList(); renderSteps();
     toast(st.mem[k] ? '외운 문장으로 표시했어요' : '외운 표시를 풀었어요');
   }
   function setTab(t){
@@ -520,7 +669,92 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   $('tabPlan').addEventListener('click', function(){ setTab('plan'); });
   $('tabStep').addEventListener('click', function(){ setTab('step'); });
 
+  /* ---------- 시즌 전환 (시즌이 2개 이상일 때만 보입니다) ---------- */
+  $('seasonWrap').addEventListener('click', function(e){
+    var b = e.target.closest('[data-season]');
+    if(!b) return;
+    var target = null;
+    SEASONS.forEach(function(x){ if(x.id === b.dataset.season) target = x; });
+    if(!target) return;
+    if(seasonOf(st.day).id === target.id){ toast('지금은 ' + target.label + ' 중이에요'); return; }
+    /* 그 시즌에서 아직 다 안 외운 첫 날로 이동 (다 외웠으면 첫날) */
+    var go = target.dayStart, days = daysInSeason(target);
+    for(var i=0;i<days.length;i++){
+      var d = dayObj(days[i]), full = true;
+      for(var j=0;j<d.items.length;j++){ if(!st.mem[days[i]+'-'+(j+1)]){ full = false; break; } }
+      if(!full){ go = days[i]; break; }
+    }
+    st.day = go; st.idx = 0; st.q=''; $('search').value=''; st.reveal=false;
+    save(); renderAll(); window.scrollTo({top:0,behavior:'smooth'});
+    toast(target.label + ' 시작');
+  });
+
+  /* ---------- PWA 설치 ---------- */
+  var deferred = null;
+  function isStandalone(){
+    try{ if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; }catch(e){}
+    return window.navigator.standalone === true;
+  }
+  function isIOS(){
+    var ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  }
+  function guideHTML(){
+    var body = isIOS()
+      ? '<ol><li>아래쪽 <b>공유</b> 버튼(⬆︎)을 누름니다</li><li><b>홈 화면에 추가</b>를 고르고 <b>추가</b>를 누름니다</li></ol>'
+      : '<ol><li>크롬: 오른쪽 위 <b>⋮</b> → <b>앱 설치</b> (또는 홈 화면에 추가)</li><li>사파리: 공유(⬆︎) → <b>홈 화면에 추가</b></li><li>설치하면 주소창 없이 앱처럼 열립니다</li></ol>';
+    return '<span class="x" role="button" aria-label="설치 안내 닫기">✕</span><b class="t">앱으로 설치 · 홈 화면에 추가</b>' + body;
+  }
+  function refreshInstallBtn(){
+    var b = $('btnInstall');
+    if(!b) return;
+    b.hidden = isStandalone();
+    if(!b.dataset.mode) b.dataset.mode = deferred ? 'prompt' : 'guide';
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    var b = $('btnInstall');
+    if(b){ b.dataset.mode = 'prompt'; b.hidden = isStandalone(); }
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred = null;
+    $('btnInstall').hidden = true;
+    $('instGuide').hidden = true;
+    toast('gene 영어 앱을 설치했어요');
+  });
+  $('btnInstall').addEventListener('click', function(){
+    var b = this;
+    if(b.dataset.mode === 'prompt' && deferred){
+      var p = deferred; deferred = null;
+      try{ p.prompt(); }catch(e){}
+      if(p.userChoice && p.userChoice.then){
+        p.userChoice.then(function(r){
+          if(r && r.outcome === 'accepted'){ b.hidden = true; toast('설치를 시작했어요'); }
+          else { b.dataset.mode = 'guide'; toast('나중에도 설치할 수 있어요'); }
+        }).catch(function(){});
+      }
+      return;
+    }
+    var g = $('instGuide');
+    if(g.hidden){ g.innerHTML = guideHTML(); g.hidden = false; }
+    else { g.hidden = true; }
+  });
+  $('instGuide').addEventListener('click', function(e){
+    if(e.target.closest('.x')) this.hidden = true;
+  });
+  $('footVer').textContent = 'v' + (META.version || '1.0') + (META.updatedAt ? ' · ' + META.updatedAt : '');
+
   renderAll();
+  /* 이미 설치되어 앱처럼 실행 중이면 버튼을 숨기고, 아니면 잠시 뒤 설치/안내 버튼을 띄움 */
+  refreshInstallBtn();
+  setTimeout(refreshInstallBtn, 1500);
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
   window.addEventListener('beforeunload', function(){ if(recUrl) URL.revokeObjectURL(recUrl); });
 })();
 </script>

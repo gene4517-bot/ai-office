@@ -606,3 +606,14 @@ window.ENGLISH_DATA = [
 ]}
 ,
 ];
+
+/* 시즌·버전 메타: 문장을 새 시즌으로 추가할 때 이 블록과 ENGLISH_DATA만 갱신하면
+   기존 학습 진도(localStorage)는 그대로 유지된 채 새 시즌으로 이어집니다. */
+window.GENE_ENGLISH_META = {
+  version: "1.0",
+  updatedAt: "2026-11-30",
+  title: "gene 영어",
+  seasons: [
+    { id: "s1", label: "Season 1 · Day 1~50", dayStart: 1, dayEnd: 50 }
+  ]
+};

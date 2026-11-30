@@ -1,0 +1,43 @@
+{
+  "name": "gene 영어",
+  "short_name": "gene 영어",
+  "description": "gene 영어 · 나만의 회화 앱 — 50일 500문장 생활 회화, 발음·녹음·비교 학습. 시즌이 늘어도 진도는 이어집니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./english.html",
+  "scope": "./english.html",
+  "id": "./english.html",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0a0f1d",
+  "theme_color": "#0a0f1d",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "assets/gene-english-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/gene-english-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/gene-english-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
