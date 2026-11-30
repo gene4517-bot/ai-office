@@ -256,10 +256,9 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function fmt(s){ return esc(s).replace(/\*\*([^*]+?)\*\*/g, '<u class="stress">$1</u>'); }
   function plain(s){ return String(s).replace(/\*\*/g,''); }
-  function stressed(s){
-    var out=[], m, re=/\*\*([^*]+?)\*\*/g, last=0;
-    while((m=re.exec(s))){ if(m.index>last) out.push(s.slice(last,m.index)); out.push(m[1]); last=re.lastIndex; }
-    if(last<s.length) out.push(s.slice(last));
+  function stressWords(s){
+    var out=[], m, re=/\*\*([^*]+?)\*\*/g;
+    while((m=re.exec(s))) out.push(m[1]);
     return out;
   }
   function memKey(i){ return st.day + '-' + (i+1); }
@@ -300,7 +299,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   function cur(){ return dayObj(st.day).items[st.idx]; }
 
   /* ---------- recording ---------- */
-  var rec=null, chunks=[], recUrl=null, stream=null, recording=false;
+  var rec=null, chunks=[], recUrl=null, recKey=null, stream=null, recording=false;
   function setRecUI(on){
     recording = on;
     var b=$('btnRec');
@@ -309,6 +308,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     b.innerHTML = on ? '<span class="pulse"></span><span id="recLabel">정지</span>' : '<span class="ic">🎙️</span><span id="recLabel">녹음</span>';
   }
   function enablePlayback(on){ $('btnMine').disabled = !on; $('btnCmp').disabled = !on; }
+  function hasRec(){ return !!recUrl && recKey === memKey(st.idx); }
   function stopRec(){ if(rec && rec.state!=='inactive'){ try{ rec.stop(); }catch(e){} } }
   function startRec(){
     if(!navigator.mediaDevices || !window.MediaRecorder){ toast('이 브라우저는 녹음을 지원하지 않아요'); return; }
@@ -322,6 +322,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
         var blob = new Blob(chunks, {type: rec.mimeType || 'audio/webm'});
         if(recUrl) URL.revokeObjectURL(recUrl);
         recUrl = URL.createObjectURL(blob);
+        recKey = memKey(st.idx);
         if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; }
         setRecUI(false); enablePlayback(true); toast('녹음 저장됨 · 내 발음으로 들어 보세요');
       };
@@ -331,11 +332,11 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     });
   }
   function playMine(){
-    if(!recUrl){ toast('먼저 녹음해 주세요'); return; }
+    if(!hasRec()){ toast('이 문장을 먼저 녹음해 주세요'); return; }
     try{ var a=new Audio(recUrl); a.play(); }catch(e){ toast('녹음을 재생하지 못했어요'); }
   }
   function compare(){
-    if(!recUrl){ toast('먼저 녹음해 주세요'); return; }
+    if(!hasRec()){ toast('이 문장을 먼저 녹음해 주세요'); return; }
     var text = plain(cur()[0]);
     var played=false;
     var play = function(){ if(played) return; played=true; setTimeout(playMine, 260); };
@@ -384,7 +385,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     $('ko').textContent = ko ;
     $('tip').textContent = tip;
 
-    var w = stressed(en).map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('');
+    var w = stressWords(en).map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('');
     $('accWords').innerHTML = w || '<span>—</span>';
     $('accInto').textContent = into==='up'
       ? '문장 끝을 살짝 올려요. 되묻거나 가볍게 말할 때 자연스럽습니다.'
@@ -395,7 +396,7 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
     $('btnDone').textContent = done ? '외웠어요 ✓' : '외웠어요';
     $('btnPrev').disabled = (st.day===1 && st.idx===0);
     $('btnNext').disabled = (st.day===50 && st.idx===9);
-    enablePlayback(!!recUrl);
+    enablePlayback(hasRec());
   }
 
   function renderList(){
