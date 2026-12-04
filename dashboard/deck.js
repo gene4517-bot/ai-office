@@ -21,7 +21,13 @@
     threadsAt: 0,
     dd: [],
     s25sent: {},
-    timer: { dur: 25 * 60000, end: 0, remain: 25 * 60000, run: false }
+    timer: { dur: 25 * 60000, end: 0, remain: 25 * 60000, run: false },
+    /* 2026-12-05 업그레이드: 화면에서 클릭으로 바꾸는 설정 */
+    theme: 'dark',            /* dark | cream */
+    hide: [],                 /* 숨긴 타일·섹션 키 */
+    notif: { browser: false, sound: true, reset: true },
+    s25names: {},             /* S25 버튼 이름 바꾸기 {id: 이름} */
+    fired: {}                 /* 오늘 이미 알린 업무 {YYYY-M-D:id: 1} */
   };
 
   /* ---------------- 저장 ---------------- */
@@ -45,6 +51,32 @@
           prefs.timer.remain = Math.max(0, Number(t.remain) || 0);
           prefs.timer.end = Number(t.end) || 0;
           prefs.timer.run = !!t.run && prefs.timer.end > 0;
+        }
+        if (raw.theme === 'cream' || raw.theme === 'dark') prefs.theme = raw.theme;
+        if (Array.isArray(raw.hide)) {
+          prefs.hide = raw.hide.filter(function (k) { return typeof k === 'string' && k; });
+        }
+        if (raw.notif && typeof raw.notif === 'object') {
+          prefs.notif.browser = !!raw.notif.browser;
+          prefs.notif.sound = raw.notif.sound !== false;
+          prefs.notif.reset = raw.notif.reset !== false;
+        }
+        if (raw.s25names && typeof raw.s25names === 'object') {
+          Object.keys(raw.s25names).forEach(function (k) {
+            var v = String(raw.s25names[k] || '').trim();
+            if (v) prefs.s25names[k] = v.slice(0, 14);
+          });
+        }
+        if (raw.fired && typeof raw.fired === 'object') {
+          var keep = {};
+          var d0 = new Date(wNow());
+          var k0 = d0.getUTCFullYear() + '-' + (d0.getUTCMonth() + 1) + '-' + d0.getUTCDate();
+          var d1 = new Date(wNow() - 86400000);
+          var k1 = d1.getUTCFullYear() + '-' + (d1.getUTCMonth() + 1) + '-' + d1.getUTCDate();
+          Object.keys(raw.fired).forEach(function (k) {
+            if (raw.fired[k] && (k.indexOf(k0 + ':') === 0 || k.indexOf(k1 + ':') === 0)) keep[k] = 1;
+          });
+          prefs.fired = keep;
         }
       }
     } catch (e) {}
@@ -106,22 +138,480 @@
   var s25Cache = null;
   var s25Busy = {};
 
+  /* ==========================================================
+     ⏳ AI 현황 · 일일 한도 리셋(04:00 KST) · 정기 업무 카운트다운
+     · 모든 시각 계산은 KST(UTC+9) 고정 — 폰 시간대와 무관
+     ========================================================== */
+  var KST = 9 * 3600000;
+
+  function wNow() { return Date.now() + KST; }          /* UTC 필드 = KST 벽시계 */
+  function hhmm(r) { return pad2(r.h) + ':' + pad2(r.m); }
+
+  var ROUT = [
+    { id: 'reset', h: 4, m: 0, icon: '🔋', name: '피클 한도 리셋', sub: '크레딧 충전' },
+    { id: 'trend', h: 6, m: 10, icon: '📊', name: '데일리 트렌드 갱신', sub: '트렌드 뷰어' },
+    { id: 'invite', h: 6, m: 20, icon: '🎟️', name: '피클 초대장 재검증', sub: '초대장 센터' },
+    { id: 'brief', h: 6, m: 40, icon: '☀️', name: '아침 브리핑', sub: '날씨 · 뉴스 · 할 일' },
+    { id: 'checkin', h: 7, m: 0, icon: '🛒', name: '출석체크 · 포인트', sub: '쇼핑몰 출석' },
+    { id: 'threads1', h: 7, m: 30, icon: '🧵', name: '스레드 파트너스 (오전)', sub: '하루 2회 중 1' },
+    { id: 'blog', h: 9, m: 0, icon: '📝', name: '네이버 블로그 발행', sub: '예약 2편 발행' },
+    { id: 'pension', h: 9, m: 30, dom: 15, icon: '📈', name: '연금 · ETF 매수 가이드', sub: '매월 15일' },
+    { id: 'auction', h: 10, m: 0, icon: '🔨', name: '옥션 퀴즈', sub: '포인트 적립' },
+    { id: 'musinsa', h: 12, m: 20, icon: '👕', name: '무신사 무퀴즈', sub: '정답 전달' },
+    { id: 'free', h: 14, m: 0, icon: '🎯', name: '무료응모 · 체험단', sub: '14시 루틴' },
+    { id: 'threads2', h: 20, m: 0, icon: '🧵', name: '스레드 파트너스 (저녁)', sub: '하루 2회 중 2' },
+    { id: 'novel', h: 21, m: 0, icon: '📖', name: '감성 소설 연재', sub: '하루 1화' }
+  ];
+  var ROUT_SORT = ROUT.slice().sort(function (a, b) { return (a.h * 60 + a.m) - (b.h * 60 + b.m); });
+
+  /* 그날의 발생 시각(벽시계 ms). 그날 해당 없으면 null */
+  function todayOcc(r, nowMs) {
+    var d = new Date(nowMs);
+    if (r.dom && d.getUTCDate() !== r.dom) return null;
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), r.h, r.m, 0);
+  }
+  /* 지금 이후 가장 빠른 발생 시각 */
+  function occMs(r, nowMs) {
+    var d = new Date(nowMs);
+    var y = d.getUTCFullYear(), mo = d.getUTCMonth(), da = d.getUTCDate();
+    if (r.dom) {
+      var t = Date.UTC(y, mo, r.dom, r.h, r.m, 0);
+      if (t < nowMs) t = Date.UTC(y, mo + 1, r.dom, r.h, r.m, 0);
+      return t;
+    }
+    var t2 = Date.UTC(y, mo, da, r.h, r.m, 0);
+    if (t2 < nowMs) t2 += 86400000;
+    return t2;
+  }
+  function hms(ms) {
+    var s = Math.max(0, Math.floor(ms / 1000));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+    return h + ':' + pad2(m) + ':' + pad2(ss);
+  }
+  function leftText(ms) {
+    if (ms <= 500) return '곧';
+    var s = Math.round(ms / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+    if (h) return h + '시간 ' + m + '분';
+    if (m) return m + '분 ' + pad2(ss) + '초';
+    return ss + '초';
+  }
+  function kstDayKey(nowMs) {
+    var d = new Date(nowMs || wNow());
+    return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate();
+  }
+
+  /* 오늘 04:00 리셋까지 남은 시간 + 24시간 게이지 */
+  function resetInfo() {
+    var now = wNow();
+    var d = new Date(now);
+    var next = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 4, 0, 0);
+    if (next <= now) next += 86400000;
+    var prev = next - 86400000;
+    return { now: now, next: next, left: next - now, pct: Math.min(100, Math.max(0, (now - prev) / 86400000 * 100)) };
+  }
+
+  var tlSig = '';
+
+  function renderNow() {
+    var now = wNow();
+    var R = resetInfo();
+    var c = EL('dResetCnt');
+    if (c) c.textContent = hms(R.left);
+    var bar = EL('dResetBar');
+    if (bar) bar.style.width = R.pct.toFixed(1) + '%';
+    var badge = EL('dResetBadge');
+    if (badge) {
+      badge.textContent = R.left <= 15 * 60000 ? '🔔 곧 리셋'
+        : R.left < 3600000 ? Math.ceil(R.left / 60000) + '분 남음'
+        : Math.floor(R.left / 3600000) + '시간 남음';
+      badge.classList.toggle('warn', R.left <= 15 * 60000);
+    }
+    var line = EL('dResetLine');
+    if (line) {
+      var done = 0, total = 0;
+      for (var i = 0; i < ROUT.length; i++) {
+        var t = todayOcc(ROUT[i], now);
+        if (t == null) continue;
+        total++;
+        if (now >= t) done++;
+      }
+      line.textContent = '4시 리셋 기준 · 남은 업무 ' + (total - done) + '개';
+      var doneEl = EL('dResetDone');
+      if (doneEl) doneEl.textContent = '오늘 루틴 ' + done + '/' + total;
+    }
+
+    /* 다음 업무 */
+    var best = null, bt = 0;
+    for (var j = 0; j < ROUT.length; j++) {
+      var o = occMs(ROUT[j], now);
+      if (o > now && (!best || o < bt)) { best = ROUT[j]; bt = o; }
+    }
+    if (best) {
+      var nm = EL('dNextName'), at = EL('dNextAt'), sub = EL('dNextSub'),
+          lf = EL('dNextLeft'), chips = EL('dNextChips');
+      if (nm) nm.textContent = best.icon + ' ' + best.name;
+      if (at) at.textContent = hhmm(best);
+      if (sub) sub.textContent = best.sub || '정기 업무';
+      if (lf) lf.textContent = hhmm(best) + '까지 ' + leftText(bt - now);
+      if (chips) {
+        var done2 = 0, total2 = 0;
+        for (var k = 0; k < ROUT.length; k++) {
+          var t2 = todayOcc(ROUT[k], now);
+          if (t2 == null) continue;
+          total2++;
+          if (now >= t2) done2++;
+        }
+        chips.innerHTML = '<span>완료 ' + done2 + '</span><span>오늘 ' + total2 + '</span>' +
+          (R.left <= 3600000 ? '<span>🔋 리셋 ' + hms(R.left) + '</span>' : '');
+      }
+      var pill = EL('deckPillText');
+      if (pill) pill.textContent = hhmm(best) + ' ' + best.name + ' · ' + leftText(bt - now);
+      var ps = EL('deckPillShort');
+      if (ps) ps.textContent = hhmm(best) + ' · ' + leftText(bt - now);
+    }
+
+    /* 타임라인 — 상태가 바뀔 때만 다시 그립니다 */
+    var rows = [], sig = [], nowNext = best ? best.id : '';
+    for (var q = 0; q < ROUT_SORT.length; q++) {
+      var r2 = ROUT_SORT[q];
+      var tt = todayOcc(r2, now);
+      var st = tt == null ? 'na' : (now >= tt ? 'done' : (r2.id === nowNext ? 'next' : 'wait'));
+      sig.push(st);
+      rows.push('<div class="tlrow ' + st + '">' +
+        '<span class="tlh">' + (r2.dom ? '15일' : hhmm(r2)) + '</span>' +
+        '<span class="tli">' + r2.icon + '</span>' +
+        '<span class="tln">' + r2.name + '</span>' +
+        '<span class="tls">' + (st === 'done' ? '✓ 완료' : st === 'next' ? '▶ 다음' : st === 'na' ? '—' : leftText(todayOcc(r2, now) - now)) + '</span>' +
+        '</div>');
+    }
+    var sigS = kstDayKey(now) + '|' + sig.join(',') + '|' + Math.floor(R.left / 60000);
+    if (sigS !== tlSig) {
+      tlSig = sigS;
+      var tl = EL('dTl');
+      if (tl) tl.innerHTML = rows.join('');
+    }
+    var sub2 = EL('dTlSub');
+    if (sub2) {
+      var dn = 0, tn = 0;
+      for (var z = 0; z < ROUT.length; z++) {
+        var tz = todayOcc(ROUT[z], now);
+        if (tz == null) continue;
+        tn++;
+        if (now >= tz) dn++;
+      }
+      sub2.textContent = '진행 완료 ' + dn + ' / ' + tn + (best ? ' · 다음 ' + hhmm(best) : '');
+    }
+  }
+
+  /* ---------------- 브라우저 알림 · 소리 ---------------- */
+  var actx = null;
+  function beep() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended') actx.resume().catch(function () {});
+      var t0 = actx.currentTime;
+      [880, 1180].forEach(function (f, i) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine';
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.18);
+        g.gain.exponentialRampToValueAtTime(0.14, t0 + i * 0.18 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.18 + 0.16);
+        o.connect(g).connect(actx.destination);
+        o.start(t0 + i * 0.18);
+        o.stop(t0 + i * 0.18 + 0.18);
+      });
+    } catch (e) {}
+  }
+
+  function fireNotice(r) {
+    var title = 'gene 덱 · ' + hhmm(r) + ' ' + r.name;
+    var body = (r.sub || '') + (r.id === 'reset' ? ' · 피클 크레딧이 충전됐어요' : ' · 지금 시작할 시간이에요');
+    if (prefs.notif.browser && 'Notification' in window && Notification.permission === 'granted') {
+      try { new Notification(title, { body: body, icon: 'icon-192.png', tag: 'gendeck-' + r.id }); } catch (e) {}
+    }
+    if (prefs.notif.sound) beep();
+    if (window.toast) toast('🔔 ' + hhmm(r) + ' ' + r.name);
+  }
+
+  function notifTick() {
+    if (!prefs.notif.browser && !prefs.notif.sound) return;
+    var now = wNow();
+    var key0 = kstDayKey(now);
+    for (var i = 0; i < ROUT.length; i++) {
+      var r = ROUT[i];
+      if (r.id === 'reset' && !prefs.notif.reset) continue;
+      var t = todayOcc(r, now);
+      if (t == null) continue;
+      if (now >= t && now - t < 120000) {
+        var k = key0 + ':' + r.id;
+        if (prefs.fired[k]) continue;
+        prefs.fired[k] = 1;
+        savePrefs();
+        fireNotice(r);
+      }
+    }
+  }
+
+  function showRoutineInfo() {
+    var now = wNow();
+    var best = null, bt = 0;
+    for (var j = 0; j < ROUT.length; j++) {
+      var o = occMs(ROUT[j], now);
+      if (o > now && (!best || o < bt)) { best = ROUT[j]; bt = o; }
+    }
+    if (window.toast) toast(best ? '다음은 ' + hhmm(best) + ' ' + best.name + ' · ' + leftText(bt - now) + ' 남았어요'
+      : '오늘 정기 업무를 모두 지났어요');
+  }
+
+  /* ---------------- 📋 해이 빠른 지시 (원클릭 복사) ---------------- */
+  var QUICKS = [
+    { id: 'backlog', icon: '🗂️', title: '밀린 업무 체크', text: '밀린 업무 전부 체크해서 실행해줘' },
+    { id: 'money', icon: '💰', title: '오늘 수익 · 포인트', text: '오늘 수익·포인트 현황 정리해서 알려줘' },
+    { id: 'worklog', icon: '📓', title: '작업 일지 정리', text: '오늘 작업 일지 정리해서 작업 일지에 올려줘' },
+    { id: 'brief', icon: '☀️', title: '내일 브리핑 미리보기', text: '내일 아침 브리핑 미리보기 보여줘' },
+    { id: 'freeapply', icon: '🎯', title: '무료응모 현황', text: '오늘 무료응모 접수 현황 정리해줘' },
+    { id: 'credit', icon: '🔋', title: '크레딧 · 남은 업무', text: '오늘 크레딧 사용량과 남은 업무 정리해줘' }
+  ];
+
+  function copyRaw(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyQuick(el) {
+    var id = el ? el.getAttribute('data-q') : '';
+    var q = null;
+    for (var i = 0; i < QUICKS.length; i++) if (QUICKS[i].id === id) q = QUICKS[i];
+    if (!q) return;
+    var done = function (ok) {
+      if (window.toast) toast(ok ? '📋 「' + q.title + '」 복사 완료 · 피클 채팅에 붙여넣기' : '복사가 막혔어요 · 길게 눌러 복사해 주세요');
+      if (ok && navigator.vibrate) { try { navigator.vibrate(16); } catch (e) {} }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(q.text).then(function () { done(true); }, function () { done(copyRaw(q.text)); });
+    } else done(copyRaw(q.text));
+  }
+
+  /* ---------------- 👁️ 보이는 타일 · 테마 ---------------- */
+  var SEC_LABELS = [
+    { k: 'hero', n: '⏰ 시계 · 날씨' },
+    { k: 'now', n: '⏳ AI 현황 · 한도 리셋' },
+    { k: 'quick', n: '📋 해이 빠른 지시' },
+    { k: 'haei', n: 'ㅎ 해이 상태' },
+    { k: 'tv', n: '📺 세계 무료 TV' },
+    { k: 'ai', n: '🎤 AI 지휘' },
+    { k: 'pc', n: '🖥️ PC 원격 제어' },
+    { k: 's25', n: '📱 S25 리모컨' },
+    { k: 'sns', n: '🧵 수입 · SNS' },
+    { k: 'day', n: '⛺ 일상 · D-Day' },
+    { k: 'util', n: '⚙️ 화면 · 표시' }
+  ];
+
+  function applyView() {
+    document.documentElement.classList.toggle('theme-cream', prefs.theme === 'cream');
+    var hid = {};
+    (prefs.hide || []).forEach(function (k) { hid[k] = 1; });
+    var nodes = document.querySelectorAll('#deckGrid [data-sec]');
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute('data-sec');
+      nodes[i].hidden = !!hid[k];
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', prefs.theme === 'cream' ? '#f5efe3' : '#0a0a0b');
+  }
+
+  /* ---------------- ⚙️ 덱 설정 패널 ---------------- */
+  function swHTML(kind, key, title, sub, on) {
+    return '<label class="sw"><input type="checkbox" data-' + kind + '="' + key + '"' + (on ? ' checked' : '') + '>' +
+      '<span class="swb" aria-hidden="true"></span>' +
+      '<span class="swt"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></label>';
+  }
+
+  function buildDeckCfg() {
+    var box = EL('dkTiles');
+    if (box) {
+      box.innerHTML = SEC_LABELS.map(function (s) {
+        return swHTML('hide', s.k, s.n, '', prefs.hide.indexOf(s.k) < 0);
+      }).join('');
+    }
+    var nb = EL('dkNotif');
+    if (nb) {
+      nb.innerHTML =
+        swHTML('nf', 'browser', '브라우저 알림 창', '정기 업무 시각에 알림', prefs.notif.browser) +
+        swHTML('nf', 'sound', '알림 소리', '짧은 알림음', prefs.notif.sound) +
+        swHTML('nf', 'reset', '한도 리셋 알림', '매일 04:00', prefs.notif.reset);
+    }
+    var nm = EL('dkS25Names');
+    if (nm) {
+      nm.innerHTML = S25_IDS.map(function (d) {
+        return '<div class="field nm"><label for="dkN_' + d.id + '">' + d.icon + ' ' + d.id + '</label>' +
+          '<input id="dkN_' + d.id + '" data-nm="' + d.id + '" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="' + d.title + '"></div>';
+      }).join('');
+    }
+    paintDeckCfg();
+  }
+
+  function paintDeckCfg() {
+    var i, els;
+    els = document.querySelectorAll('#dkTiles input[data-hide]');
+    for (i = 0; i < els.length; i++) els[i].checked = prefs.hide.indexOf(els[i].getAttribute('data-hide')) < 0;
+    els = document.querySelectorAll('#dkNotif input[data-nf]');
+    for (i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute('data-nf');
+      els[i].checked = !!prefs.notif[k];
+    }
+    els = document.querySelectorAll('#dkS25Names input[data-nm]');
+    for (i = 0; i < els.length; i++) {
+      var id = els[i].getAttribute('data-nm');
+      els[i].value = prefs.s25names[id] || '';
+    }
+    var u = EL('dkS25Url');
+    if (u && document.activeElement !== u) u.value = s25Base();
+    var seg = EL('dkTheme');
+    if (seg) {
+      var bs = seg.querySelectorAll('button');
+      for (i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-theme') === prefs.theme);
+    }
+    var perm = EL('dkNotifPerm');
+    if (perm) {
+      var st = ('Notification' in window) ? Notification.permission : 'none';
+      perm.textContent = !('Notification' in window) ? '이 브라우저는 알림 창을 지원하지 않아요'
+        : st === 'granted' ? '알림 허용됨 · 소리만으로도 알 수 있어요'
+        : st === 'denied' ? '알림이 차단됨 · 브라우저 사이트 설정에서 허용해 주세요'
+        : '켜면 브라우저가 알림 허용을 물어봐요';
+    }
+  }
+
+  function openDeckCfg() {
+    buildDeckCfg();
+    openModal('modalDeck');
+  }
+
+  function setNotif(k, v) {
+    prefs.notif[k] = !!v;
+    if (k === 'browser' && v && 'Notification' in window && Notification.permission === 'default') {
+      try { Notification.requestPermission().then(function () { paintDeckCfg(); }).catch(function () {}); } catch (e) {}
+    }
+    savePrefs();
+    paintDeckCfg();
+  }
+
+  function saveDeckS25() {
+    var inp = EL('dkS25Url');
+    var u = s25Set(inp ? inp.value : '');
+    if (inp) inp.value = u;
+    var names = {};
+    var els = document.querySelectorAll('#dkS25Names input[data-nm]');
+    for (var i = 0; i < els.length; i++) {
+      var id = els[i].getAttribute('data-nm');
+      var v = String(els[i].value || '').trim().slice(0, 14);
+      if (v) names[id] = v;
+    }
+    prefs.s25names = names;
+    savePrefs();
+    applyS25Names();
+    var old = EL('s25Url');
+    if (old) old.value = u;
+    paintS25();
+    paintDeckCfg();
+    if (window.toast) toast(u ? '📱 S25 리모컨 설정을 저장했어요' : '📱 버튼 이름만 저장했어요 · 웹훅 주소는 비어 있어요');
+  }
+
+  function exportDeckCfg() {
+    var data = {
+      app: 'gene 덱',
+      version: 1,
+      savedAt: new Date().toISOString(),
+      view: { theme: prefs.theme, hide: prefs.hide },
+      notif: prefs.notif,
+      s25names: prefs.s25names
+    };
+    var json = JSON.stringify(data, null, 2);
+    try {
+      var blob = new Blob([json], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gene-deck-settings.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(a.href); } catch (e) {} }, 4000);
+      if (window.toast) toast('설정을 gene-deck-settings.json 으로 내보냈어요');
+    } catch (e) {
+      if (window.toast) toast(copyRaw(json) ? '설정 JSON을 클립보드에 복사했어요' : '내보내기에 실패했어요');
+    }
+  }
+
+  function resetDeckCfg() {
+    if (!window.confirm('덱 화면 설정(보이는 타일 · 테마 · 알림 · 버튼 이름)을 처음 상태로 되돌릴까요?\nS25 웹훅 주소는 그대로 둡니다.')) return;
+    prefs.hide = [];
+    prefs.theme = 'dark';
+    prefs.notif = { browser: false, sound: true, reset: true };
+    prefs.s25names = {};
+    savePrefs();
+    applyView();
+    applyS25Names();
+    buildDeckCfg();
+    if (window.toast) toast('덱 설정을 처음 상태로 되돌렸어요');
+  }
+
   /* ---------------- 타일 그리기 ---------------- */
-  function section(name) {
-    return '<div class="dsec">' + name + '</div>';
+  function section(name, k) {
+    return '<div class="dsec"' + (k ? ' data-sec="' + k + '"' : '') + '>' + name + '</div>';
   }
 
   function gridHTML() {
     return '' +
       /* 시계 · 날씨 */
-      '<div class="tile hero" role="group" aria-label="시계와 날씨">' +
+      '<div class="tile hero" data-sec="hero" role="group" aria-label="시계와 날씨">' +
         '<div class="clockrow"><span class="clockbig" id="dClock">--:--</span><span class="clocksec" id="dSec">--</span></div>' +
         '<div class="datebig" id="dDate">—</div>' +
         '<div class="wxrow" id="dWx"><span class="wxchip">날씨 불러오는 중…</span></div>' +
       '</div>' +
 
+      /* ⏳ AI 현황 · 일일 한도 · 다음 업무 */
+      section('AI 현황 · 일일 한도', 'now') +
+      '<div class="tile reset" data-sec="now" role="group" aria-label="피클 한도 리셋까지 남은 시간">' +
+        '<div class="trow"><span class="dico">🔋</span>' +
+          '<div style="min-width:0"><div class="ttl">피클 한도 리셋</div><div class="tsub">매일 04:00 · 크레딧 충전</div></div></div>' +
+        '<div class="cntbig" id="dResetCnt">--:--:--</div>' +
+        '<div class="tchips"><span class="tbadge" id="dResetBadge">—</span><span id="dResetDone">오늘 루틴 —</span></div>' +
+        '<div class="timerbar"><i id="dResetBar" style="width:0%"></i></div>' +
+        '<div class="tline" id="dResetLine">오늘 업무 구간을 계산하는 중…</div>' +
+      '</div>' +
+
+      '<button class="tile next" data-sec="now" data-act="nextinfo" aria-label="다음 정기 업무">' +
+        '<div class="trow"><span class="dico">⏳</span>' +
+          '<div style="min-width:0"><div class="ttl">다음 업무</div><div class="tsub" id="dNextSub">—</div></div>' +
+          '<span class="tmeta" id="dNextAt">--:--</span></div>' +
+        '<div class="tbig nextbig" id="dNextName">—</div>' +
+        '<div class="tline" id="dNextLeft">—</div>' +
+        '<div class="tchips" id="dNextChips"></div>' +
+      '</button>' +
+
+      '<div class="tile tl span2" data-sec="now" role="group" aria-label="오늘의 AI 정기 루틴 타임라인">' +
+        '<div class="trow"><span class="dico">🗓️</span>' +
+          '<div style="min-width:0"><div class="ttl">오늘의 AI 루틴 타임라인</div>' +
+          '<div class="tsub" id="dTlSub">진행 완료 · 다음 예정</div></div>' +
+          '<span class="tmeta">KST</span></div>' +
+        '<div class="tlwrap" id="dTl"></div>' +
+      '</div>' +
+
       /* 해이 상태 */
-      '<button class="tile haei span2" data-act="staff">' +
+      '<button class="tile haei span2" data-sec="haei" data-act="staff">' +
         '<div class="trow"><span class="dico">ㅎ</span>' +
           '<div style="min-width:0"><div class="ttl">해이 (피클)</div><div class="tsub" id="dHaeiSub">사단장 · 총괄 지휘</div></div>' +
           '<span class="tmeta" id="dHaeiMeta">—</span></div>' +
@@ -131,7 +621,7 @@
       '</button>' +
 
       /* 📺 세계 무료 TV — 원터치 간편모드 */
-      '<button class="tile tv span2" data-act="tv">' +
+      '<button class="tile tv span2" data-sec="tv" data-act="tv">' +
         '<div class="trow"><span class="dico">📺</span>' +
           '<div style="min-width:0"><div class="ttl">세계 무료 TV</div>' +
           '<div class="tsub" id="dTvSub">한국 72채널 · 원터치로 바로</div></div>' +
@@ -139,34 +629,38 @@
         '<div class="tline" style="margin-top:auto">누르면 세계 방송 간편 뷰가 열립니다 · 새 창 버튼도 한 번에</div>' +
       '</button>' +
 
-      section('AI 지휘') +
-      tileLink('🎤', '음성 지휘', '「해이, 출석체크 해줘」처럼 말로', '../index.html?tab=voice', 'ai') +
-      tileLink('👔', '전문 자문단', '변호사 · 회계사 · CD 역할별 보드', '../index.html?tab=advisor', 'ai') +
-      tileLink('🧠', '노션 AI 본부', '16칸 본부 · 모든 AI 공용 기억', 'https://app.notion.com/p/gene-AI-418dcae81cc081b8873ac0d72de949db', 'ai') +
-      tileLink('🏢', 'AI 지휘실', 'AI 역할·도구 19개 + 대표 오피스', '../index.html', 'ai') +
+      /* 📋 해이 원클릭 빠른 지시 — 누르면 채팅에 그대로 붙여넣을 문장 복사 */
+      section('해이 빠른 지시 · 원클릭 복사', 'quick') +
+      QUICKS.map(quickTile).join('') +
 
-      section('PC 원격 제어') +
-      '<button class="tile pc" data-act="capture">' +
+      section('AI 지휘', 'ai') +
+      tileLink('🎤', '음성 지휘', '「해이, 출석체크 해줘」처럼 말로', '../index.html?tab=voice', 'ai', 'ai') +
+      tileLink('👔', '전문 자문단', '변호사 · 회계사 · CD 역할별 보드', '../index.html?tab=advisor', 'ai', 'ai') +
+      tileLink('🧠', '노션 AI 본부', '16칸 본부 · 모든 AI 공용 기억', 'https://app.notion.com/p/gene-AI-418dcae81cc081b8873ac0d72de949db', 'ai', 'ai') +
+      tileLink('🏢', 'AI 지휘실', 'AI 역할·도구 19개 + 대표 오피스', '../index.html', 'ai', 'ai') +
+
+      section('PC 원격 제어', 'pc') +
+      '<button class="tile pc" data-sec="pc" data-act="capture">' +
         '<div class="trow"><span class="dico">📸</span><div style="min-width:0"><div class="ttl">PC 화면 캡처</div></div></div>' +
         '<div class="tline" style="margin-top:auto">누르면 PC 화면을 캡처해 이 폰에 띄웁니다</div>' +
       '</button>' +
-      '<button class="tile pc" data-act="clip">' +
+      '<button class="tile pc" data-sec="pc" data-act="clip">' +
         '<div class="trow"><span class="dico">📋</span><div style="min-width:0"><div class="ttl">클립보드 전송</div></div></div>' +
         '<div class="tline" style="margin-top:auto">보낸 글은 PC에서 Ctrl+V로 붙여넣기</div>' +
       '</button>' +
-      '<button class="tile pc" data-act="apps">' +
+      '<button class="tile pc" data-sec="pc" data-act="apps">' +
         '<div class="trow"><span class="dico">🗂️</span><div style="min-width:0"><div class="ttl">앱 실행 · 오디오</div></div></div>' +
         '<div class="tline" style="margin-top:auto">탐색기로 오디오 폴더를 엽니다</div>' +
       '</button>' +
-      '<button class="tile pc" data-act="cfg">' +
+      '<button class="tile pc" data-sec="pc" data-act="cfg">' +
         '<div class="trow"><span class="dico">🖥️</span><div style="min-width:0"><div class="ttl">PC 연결 상태</div><div class="tsub" id="dPcSub">설정에서 주소·토큰</div></div></div>' +
         '<div class="tbig" id="dPcState">확인 중…</div>' +
         '<div class="tchips" id="dPcChips"></div>' +
       '</button>' +
 
-      section('📱 S25 울트라 리모컨') +
+      section('📱 S25 울트라 리모컨', 's25') +
       S25_IDS.map(s25Tile).join('') +
-      '<button class="tile s25cfg span2" data-act="s25cfg">' +
+      '<button class="tile s25cfg span2" data-sec="s25" data-act="s25cfg">' +
         '<div class="trow"><span class="dico">⚙️</span>' +
           '<div style="min-width:0"><div class="ttl">S25 연결 설정 · 연동 가이드</div>' +
           '<div class="tsub" id="dS25Sub">웹훅 주소 넣기</div></div>' +
@@ -174,19 +668,19 @@
         '<div class="tline" style="margin-top:auto" id="dS25Line">처음이면 5분 가이드를 따라 매크로 6개를 만드세요</div>' +
       '</button>' +
 
-      section('수입 · SNS') +
-      '<button class="tile sns span2" data-act="threads">' +
+      section('수입 · SNS', 'sns') +
+      '<button class="tile sns span2" data-sec="sns" data-act="threads">' +
         '<div class="trow"><span class="dico">🧵</span>' +
           '<div style="min-width:0"><div class="ttl">SNS 채널 (스레드)</div><div class="tsub" id="dThreadAgo">눌러서 열기 · 확인 시각 기록</div></div>' +
           '<span class="tmeta">↗</span></div>' +
         '<div class="tline" style="margin-top:auto">제휴 콘텐츠 하루 3회 — 정해진 시간대에 분산 발행</div>' +
       '</button>' +
-      tileLink('📝', '네이버 블로그', '매일 3편 발행 · 관리', 'https://blog.naver.com/', 'sns') +
-      tileLink('🛍️', '쿠팡 파트너스', '링크 생성 · 실적 확인', 'https://partners.coupang.com', 'sns') +
+      tileLink('📝', '네이버 블로그', '매일 3편 발행 · 관리', 'https://blog.naver.com/', 'sns', 'sns') +
+      tileLink('🛍️', '쿠팡 파트너스', '링크 생성 · 실적 확인', 'https://partners.coupang.com', 'sns', 'sns') +
 
-      section('일상 · D-Day') +
-      '<div id="dDdWrap" style="display:contents"></div>' +
-      '<div class="tile timer span2" id="dTimer" role="group" aria-label="집중 타이머">' +
+      section('일상 · D-Day', 'day') +
+      '<div id="dDdWrap" data-sec="day" style="display:contents"></div>' +
+      '<div class="tile timer span2" data-sec="day" id="dTimer" role="group" aria-label="집중 타이머">' +
         '<div class="trow"><span class="dico">⏱️</span>' +
           '<div style="min-width:0"><div class="ttl">집중 타이머</div><div class="tsub" id="dTimerSub">시작을 누르면 카운트다운</div></div>' +
           '<span class="tmeta" id="dTimerMeta">대기</span></div>' +
@@ -197,32 +691,67 @@
         '<button class="tbtn" data-act="treset">리셋</button></div>' +
       '</div>' +
 
-      section('화면 · 표시') +
-      '<button class="tile util" data-act="full" id="dFull">' +
+      section('화면 · 표시', 'util') +
+      '<button class="tile util" data-sec="util" data-act="deckcfg" id="dDeckCfg">' +
+        '<div class="trow"><span class="dico">⚙️</span><div style="min-width:0"><div class="ttl">덱 설정</div><div class="tsub">타일 · 알림 · 테마</div></div></div>' +
+        '<div class="tline" style="margin-top:auto">화면에서 클릭으로 바로 바꿔요</div>' +
+      '</button>' +
+      '<button class="tile util" data-sec="util" data-act="full" id="dFull">' +
         '<div class="trow"><span class="dico">⛶</span><div style="min-width:0"><div class="ttl">전체화면</div><div class="tsub">주소창 없이</div></div></div>' +
         '<div class="tline" style="margin-top:auto" id="dFullSub">누르면 꽉 찬 화면</div>' +
       '</button>' +
-      '<button class="tile util" data-act="wake" id="dWake">' +
+      '<button class="tile util" data-sec="util" data-act="wake" id="dWake">' +
         '<div class="trow"><span class="dico">💡</span><div style="min-width:0"><div class="ttl">화면 켜짐</div><div class="tsub">꺼짐 방지</div></div></div>' +
         '<div class="tline" style="margin-top:auto" id="dWakeSub">탭하면 켜짐 유지</div>' +
       '</button>' +
-      '<button class="tile util" data-act="oled" id="dOled">' +
+      '<button class="tile util" data-sec="util" data-act="oled" id="dOled">' +
         '<div class="trow"><span class="dico">🌙</span><div style="min-width:0"><div class="ttl">OLED 보호</div><div class="tsub">저휘도 · 미세 이동</div></div></div>' +
         '<div class="tline" style="margin-top:auto" id="dOledSub">밤에 켜 두세요</div>' +
       '</button>' +
-      '<button class="tile util" data-act="refresh">' +
+      '<button class="tile util" data-sec="util" data-act="refresh">' +
         '<div class="trow"><span class="dico">⟳</span><div style="min-width:0"><div class="ttl">전체 새로고침</div><div class="tsub">PC·날씨·상태</div></div></div>' +
         '<div class="tline" style="margin-top:auto">모든 값을 다시 읽습니다</div>' +
       '</button>';
   }
 
+  /* ---------------- 빠른 지시 타일 ---------------- */
+  function quickTile(q) {
+    return '<button class="tile quick" data-sec="quick" data-act="quick" data-q="' + q.id + '" aria-label="' + q.title + ' 복사">' +
+      '<div class="trow"><span class="dico">' + q.icon + '</span>' +
+        '<div style="min-width:0"><div class="ttl">' + q.title + '</div></div>' +
+        '<span class="tmeta">복사</span></div>' +
+      '<div class="tline qline">“' + q.text + '”</div>' +
+      '</button>';
+  }
+
   function s25Tile(d) {
-    return '<button class="tile s25" data-act="s25" data-s25="' + d.id + '">' +
+    return '<button class="tile s25" data-sec="s25" data-act="s25" data-s25="' + d.id + '">' +
       '<div class="trow"><span class="dico">' + d.icon + '</span>' +
         '<span class="s25dot" data-s25dot="' + d.id + '" title="대기" aria-hidden="true"></span></div>' +
-      '<div class="s25ttl">' + d.title + '</div>' +
+      '<div class="s25ttl" data-s25ttl="' + d.id + '">' + s25Name(d.id) + '</div>' +
       '<div class="tline" style="margin-top:auto" data-s25sub="' + d.id + '">' + d.sub + '</div>' +
       '</button>';
+  }
+
+  function s25Name(id) {
+    var c = prefs.s25names && prefs.s25names[id];
+    if (c) return String(c);
+    for (var i = 0; i < S25_IDS.length; i++) if (S25_IDS[i].id === id) return S25_IDS[i].title;
+    return id;
+  }
+
+  function applyS25Names() {
+    var els = document.querySelectorAll('[data-s25ttl]');
+    for (var i = 0; i < els.length; i++) {
+      var id = els[i].getAttribute('data-s25ttl');
+      els[i].textContent = s25Name(id);
+    }
+    var m = EL('s25Ids');
+    if (m && m.innerHTML) {
+      m.innerHTML = S25_IDS.map(function (d) {
+        return '<span class="s25id"><b>' + d.id + '</b>' + s25Name(d.id) + '</span>';
+      }).join('');
+    }
   }
 
   /* ---------------- S25 웹훅 주소 다루기 ---------------- */
@@ -267,10 +796,7 @@
     return u;
   }
 
-  function s25Label(id) {
-    for (var i = 0; i < S25_IDS.length; i++) if (S25_IDS[i].id === id) return S25_IDS[i].title;
-    return id;
-  }
+  function s25Label(id) { return s25Name(id); }
 
   function s25Did(base) {
     var seg = String(base || '').split('/');
@@ -350,7 +876,7 @@
     var box = EL('s25Ids');
     if (box && !box.innerHTML) {
       box.innerHTML = S25_IDS.map(function (d) {
-        return '<span class="s25id"><b>' + d.id + '</b>' + d.title + '</span>';
+        return '<span class="s25id"><b>' + d.id + '</b>' + s25Name(d.id) + '</span>';
       }).join('');
     }
   }
@@ -412,8 +938,8 @@
     }
   }
 
-  function tileLink(icon, title, sub, url, cls) {
-    return '<button class="tile ' + (cls || '') + '" data-act="url" data-url="' + url + '">' +
+  function tileLink(icon, title, sub, url, cls, sec) {
+    return '<button class="tile ' + (cls || '') + '"' + (sec ? ' data-sec="' + sec + '"' : '') + ' data-act="url" data-url="' + url + '">' +
       '<div class="trow"><span class="dico">' + icon + '</span>' +
         '<div style="min-width:0"><div class="ttl">' + title + '</div></div>' +
         '<span class="tmeta">↗</span></div>' +
@@ -803,6 +1329,15 @@
       case 's25cfg':
         openS25Cfg();
         return;
+      case 'deckcfg':
+        openDeckCfg();
+        return;
+      case 'quick':
+        copyQuick(el);
+        return;
+      case 'nextinfo':
+        showRoutineInfo();
+        return;
       case 'threads':
         prefs.threadsAt = Date.now();
         savePrefs(); renderThreads();
@@ -1004,8 +1539,49 @@
       }
     });
 
-    document.querySelectorAll('#modalClip, #modalApps, #modalDd').forEach(function (m) {
+    document.querySelectorAll('#modalClip, #modalApps, #modalDd, #modalDeck').forEach(function (m) {
       m.addEventListener('click', function (e) { if (e.target === m) m.hidden = true; });
+    });
+
+    /* ⚙️ 덱 설정 패널 */
+    var bd = EL('btnDeck');
+    if (bd) {
+      bd.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/></svg>';
+      bd.addEventListener('click', openDeckCfg);
+    }
+    var dkT = EL('dkTiles');
+    if (dkT) dkT.addEventListener('change', function (e) {
+      var cb = e.target.closest('input[data-hide]');
+      if (!cb) return;
+      var k = cb.getAttribute('data-hide');
+      var idx = prefs.hide.indexOf(k);
+      if (cb.checked && idx >= 0) prefs.hide.splice(idx, 1);
+      if (!cb.checked && idx < 0) prefs.hide.push(k);
+      savePrefs(); applyView();
+      if (window.toast) toast(cb.checked ? '타일 표시 켜짐' : '타일 숨김 · 설정에서 다시 켤 수 있어요');
+    });
+    var dkN = EL('dkNotif');
+    if (dkN) dkN.addEventListener('change', function (e) {
+      var cb = e.target.closest('input[data-nf]');
+      if (cb) setNotif(cb.getAttribute('data-nf'), cb.checked);
+    });
+    var dkSeg = EL('dkTheme');
+    if (dkSeg) dkSeg.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-theme]');
+      if (!b) return;
+      prefs.theme = b.getAttribute('data-theme') === 'cream' ? 'cream' : 'dark';
+      savePrefs(); applyView(); paintDeckCfg();
+      if (window.toast) toast(prefs.theme === 'cream' ? '☀️ 크림 테마로 바꿨어요' : '🌙 다크 테마로 바꿨어요');
+    });
+    var dkS = EL('dkS25Save'); if (dkS) dkS.addEventListener('click', saveDeckS25);
+    var dkE = EL('dkExport'); if (dkE) dkE.addEventListener('click', exportDeckCfg);
+    var dkR = EL('dkReset'); if (dkR) dkR.addEventListener('click', resetDeckCfg);
+    var dkC = EL('dkClose'); if (dkC) dkC.addEventListener('click', function () { closeModal('modalDeck'); });
+    var dkTest = EL('dkNotifTest');
+    if (dkTest) dkTest.addEventListener('click', function () {
+      var now = wNow();
+      var tmp = { id: 'test', h: new Date(now).getUTCHours(), m: new Date(now).getUTCMinutes(), icon: '🔔', name: '알림 테스트', sub: '이렇게 알려드려요' };
+      fireNotice(tmp);
     });
 
     document.addEventListener('fullscreenchange', paintFull);
@@ -1032,6 +1608,9 @@
     paintWake();
     paintOled();
     paintS25();
+    renderNow();
+    applyView();
+    notifTick();
     loadOffice();
     if (typeof loadWeather === 'function') { try { loadWeather(false); } catch (e) {} }
 
@@ -1041,7 +1620,7 @@
       if (tvq) openTv(tvq === '1' ? null : tvq);
     } catch (e) {}
 
-    /* 1초 갱신: 시계·타이머·PC 상태 등 */
+    /* 1초 갱신: 시계·타이머·PC 상태·카운트다운 등 */
     setInterval(function () {
       renderClock();
       renderWx();
@@ -1049,6 +1628,8 @@
       renderThreads();
       renderTimer();
       paintS25();
+      renderNow();
+      notifTick();
       var T = prefs.timer;
       if (T.run && T.end - Date.now() <= 0) timerDone();
     }, 1000);

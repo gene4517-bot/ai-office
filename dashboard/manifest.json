@@ -1,7 +1,7 @@
 {
   "name": "gene 덱",
   "short_name": "gene 덱",
-  "description": "폰 터치용 스트림덱 · AI 지휘 · PC 원격 제어 · D-Day · 집중 타이머 · 시계/날씨",
+  "description": "폰 터치용 스트림덱 · AI 현황·한도 리셋 카운트다운 · 정기 루틴 타임라인 · 빠른 지시 · PC 원격 제어 · D-Day · 집중 타이머 · 시계/날씨",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",

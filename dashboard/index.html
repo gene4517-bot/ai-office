@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
 <meta name="theme-color" content="#0a0a0b" />
-<meta name="description" content="gene 덱 · 폰 터치용 스트림덱 — AI 지휘·PC 원격 제어·D-Day·집중 타이머·시계/날씨" />
+<meta name="description" content="gene 덱 · 폰 터치용 스트림덱 — AI 작업 현황·한도 리셋 카운트다운·정기 루틴 타임라인·빠른 지시·PC 원격 제어·D-Day·집중 타이머·시계/날씨" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,8 +15,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4" />
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=4" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4" />
-<link rel="stylesheet" href="style.css" />
-<link rel="stylesheet" href="deck.css?v=4" />
+<link rel="stylesheet" href="style.css?v=4" />
+<link rel="stylesheet" href="deck.css?v=5" />
 <script>
 /* 첫 화면: 기본은 덱 모드 · ?mode=detail 이면 상세 화면 (깜빡임 없이 먼저 지정) */
 (function () {
@@ -40,9 +40,11 @@
     </div>
   </div>
   <div class="bar-actions">
+    <span class="pill deckpill" id="deckPill"><i></i><span class="dpfull" id="deckPillText">다음 업무 계산 중…</span><span class="dpshort" id="deckPillShort">—</span></span>
     <span class="pill" id="connPill"><i></i><span id="connPillText">오프라인 데모</span></span>
     <button class="iconbtn" id="btnMode" title="덱 ↔ 상세 화면" aria-label="덱 ↔ 상세 화면"></button>
     <button class="iconbtn" id="btnRefresh" title="전체 새로고침" aria-label="전체 새로고침"></button>
+    <button class="iconbtn" id="btnDeck" title="덱 설정 (타일·알림·테마)" aria-label="덱 설정"></button>
     <button class="iconbtn" id="btnSettings" title="PC 연결 설정" aria-label="PC 연결 설정"></button>
   </div>
 </header>
@@ -270,6 +272,65 @@
   </div>
 </div>
 
+<!-- ⚙️ 덱 설정 (화면에서 클릭으로) -->
+<div class="modal" id="modalDeck" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="deckCfgTitle">
+    <h2 id="deckCfgTitle">⚙️ gene 덱 설정</h2>
+    <p class="lead">
+      여기서 바꾸면 바로 적용되고, 이 폰 브라우저(localStorage)에만 저장됩니다.
+      코드를 고치지 않아도 타일·알림·테마를 클릭으로 바꿀 수 있어요.
+    </p>
+
+    <div class="cfgsec">
+      <h3>테마</h3>
+      <div class="seg" id="dkTheme" role="group" aria-label="테마 선택">
+        <button type="button" data-theme="dark">🌙 다크</button>
+        <button type="button" data-theme="cream">☀️ 크림</button>
+      </div>
+    </div>
+
+    <div class="cfgsec">
+      <h3>보이는 타일 · 섹션</h3>
+      <div class="swlist" id="dkTiles"></div>
+    </div>
+
+    <div class="cfgsec">
+      <h3>다음 업무 · 한도 리셋 알림</h3>
+      <div class="swlist" id="dkNotif"></div>
+      <div class="row">
+        <button class="btn sm" type="button" id="dkNotifTest">알림 테스트</button>
+        <span class="note" id="dkNotifPerm"></span>
+      </div>
+    </div>
+
+    <div class="cfgsec">
+      <h3>📱 S25 울트라 리모컨</h3>
+      <div class="field">
+        <label for="dkS25Url">MacroDroid 웹훅 기본 주소</label>
+        <input id="dkS25Url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+               placeholder="https://trigger.macrodroid.com/기기ID" />
+        <div class="hint">기기 ID까지 붙여 넣으세요. 매크로 식별자(pickle·bixby·threads·youtube·mute·ping)는 자동으로 정리됩니다.</div>
+      </div>
+      <div class="nmwrap" id="dkS25Names"></div>
+      <div class="row">
+        <button class="btn sm primary" type="button" id="dkS25Save">S25 설정 저장</button>
+      </div>
+    </div>
+
+    <div class="cfgsec">
+      <h3>설정 데이터</h3>
+      <div class="row">
+        <button class="btn sm" type="button" id="dkExport">내보내기 (.json)</button>
+        <button class="btn sm ghost" type="button" id="dkReset">초기화</button>
+        <button class="btn sm ghost" type="button" id="dkClose">닫기</button>
+      </div>
+      <div class="note" style="margin-top:10px;font-size:11px;color:#7f7f88;line-height:1.6;">
+        초기화는 보이는 타일·테마·알림·버튼 이름만 처음으로 되돌리고, S25 웹훅 주소는 그대로 둡니다.
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 화면 캡처 -->
 <div class="modal" id="modalShot" hidden>
   <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="shotTitle">
@@ -360,6 +421,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script src="app.js"></script>
-<script src="deck.js?v=3"></script>
+<script src="deck.js?v=4"></script>
 </body>
 </html>
