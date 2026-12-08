@@ -2679,8 +2679,8 @@
     MO.nextBubble = ts + 1100 + Math.random() * 900;
     var active = 0;
     CHARS.forEach(function (c) { if (c.bbOn) active++; });
-    if (active >= 5) return;
-    var want = active < 2 ? 2 - active : (active < 4 && Math.random() < 0.45 ? 1 : 0);
+    if (active >= 3) return;
+    var want = active < 1 ? 1 : (active < 3 && Math.random() < 0.35 ? 1 : 0);
     if (!want) return;
     for (var k = 0; k < want; k++) {
       var cands = CHARS.filter(function (c) { return !c.bbOn && SAY[c.id]; });
@@ -2760,7 +2760,7 @@
     MO.last = 0;
     var now = moNow(), n = 0;
     var active = CHARS.filter(function (c) { return c.bbOn; }).length;
-    var room = Math.min(3, 3 - active);
+    var room = Math.min(2, 2 - active);
     if (room <= 0) return;
     CHARS.forEach(function (c) {
       if (n >= room || c.bbOn) return;
