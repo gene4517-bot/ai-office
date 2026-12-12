@@ -604,7 +604,7 @@
   .maln-h b{font-size:12.5px;font-weight:900;color:var(--c,#8ab4e8);letter-spacing:-.2px}
   .maln-h .rlb{font-size:9.5px;font-weight:800;color:#a9a292;background:#17171e;border:1px solid #26262f;border-radius:999px;padding:2px 7px}
   .maln-h .no{margin-left:auto;font-size:9px;font-weight:900;color:#6f6a5e}
-  .maln-t{margin-top:5px;font-size:12.5px;line-height:1.62;color:#d6cfbe;letter-spacing:-.1px}
+  .maln-t{margin-top:5px;font-size:12.5px;line-height:1.62;color:#d6cfbe;letter-spacing:-.1px;white-space:pre-line}
 
   .mfinal{
     margin-top:10px;border-radius:13px;padding:12px 13px;
@@ -1228,8 +1228,8 @@
   /* ▼ 달이 ‘AI회의실’ 시트 스냅샷 — 시트 내용이 바뀌면 이 블록만 고치면 됩니다.
      ※ 공개 저장소라 개인정보(주소·연락처·계정·개인 일정)는 절대 넣지 않습니다. */
   const AIROOM = {
-    updated: '2026-12-13 04:55',
-    counts: { q: 2, a: 5 },
+    updated: '2026-12-13 07:01',
+    counts: { q: 3, a: 8 },
     /* 핵심 실행조 — 이 회의실에서 늘 함께 움직이는 비서 */
     core: ['해이', '달이', '태연', '제미나이', 'Groq', 'OpenRouter'],
     agents: [
@@ -1265,17 +1265,20 @@
     /* 답변자별 포인트 색 */
     color: { '해이':'#ff9ec4', '달이':'#a78bfa', '태연':'#60a5fa', '제미나이':'#4285f4',
              'Groq':'#f55036', 'OpenRouter':'#818cf8', '그록':'#9ca3af', 'Claude':'#d97757' },
+    /* 최신 질문이 맨 위 — 아래로 갈수록 지난 질문 (전체 원문은 AI회의실 시트) */
     qa: [
-      { q:'오늘 저녁 뭐 먹을까?', when:'12-13 04:20',
-        a:[['Groq','가볍게 샐러드·구운 치킨이나 비빔밥, 기분 전환이 필요하면 떡볶이와 튀김.'],
-           ['제미나이','헬시플레저로 그릭 요거트 볼·포케, 따뜻한 게 당기면 샤브샤브.'],
-           ['OpenRouter','따뜻한 김치찌개 — 밥 한 공기면 든든하고 속이 플린다.'],
-           ['해이','오늘은 비·6~7도라 “따뜻한 국물 + 10분 요리”가 정답. 순두부찌개+계란, 김치찌개에 두부·대파 추가. 나가 먹을 거면 19시 전에 국밥·칼국수, 배달은 30~40분 여유.']]
-      }
+      { q:'틱톡에서 본 ‘넷플릭스 최다 시청 영화 TOP 5’ 영상 — 영화를 찾아서 줄거리 요약해줘',
+        when:'12-13 05:31',
+        a:[['달이','찾아보니 영화 한 편이 아니라, 전 세계 넷플릭스에서 가장 많이 본 영화 TOP 5를 소개하는 72초 영상이에요.\n1위 케이팝 데몬 헌터스: 인기 걸그룹이 사실은 악마 사냥꾼이고, 악마인 라이벌 보이그룹과 맞서며 리더의 숨은 비밀까지 드러나는 애니메이션 액션.\n2위 레드 노티스: FBI 요원과 미술품 도둑·사기꾼이 클레오파트라의 보석 알 3개를 두고 속고 속이는 액션 코미디.\n3위 캐리온: 크리스마스이브 공항 보안요원이 협박을 받아 위험한 가방을 통과시켜야 하는 상황에 몰리는 스릴러.\n4위 돈 룩 업: 지구로 향하는 혜성을 발견한 천문학자들이 경고하지만 정치와 미디어가 무시하는 풍자 코미디.\n5위 애덤 프로젝트: 미래에서 온 조종사가 어린 시절의 자신과 만나 아버지를 찾고 시간여행 기술을 악용하는 세력을 막는 SF 모험.\n한 편만 고르면 가볍게는 케이팝 데몬 헌터스, 긴장감은 캐리온이 좋아요.'],
+           ['해이','한국 시청자 기준으로는 ① 가장 화제성 높고 가볍게 보기 좋은 〈케이팝 데몬 헌터스〉(K-팝 소재라 진입장벽이 낮음), ② 연말에 뇌 빼고 즐기기 좋은 액션 〈캐리온〉·〈레드 노티스〉, ③ 타임루프 SF 가족물 〈애덤 프로젝트〉, ④ 블랙코미디 풍자 〈돈 룩 업〉 순으로 고르기 쉽습니다. 딱 한 편만 본다면 1위 〈케이팝 데몬 헌터스〉나 킬링타임 액션 〈캐리온〉을 추천합니다.\n달이 종합 답변의 줄거리 요약과 겹치지 않게 ‘고르는 기준’만 정리했습니다. 스포일러 없이 판단용으로 쓰시면 됩니다.']],
+        final:'한 편만 고르면 가볍게는 <b>〈케이팝 데몬 헌터스〉</b>(K-팝 소재라 진입장벽이 낮음), 긴장감·킬링타임은 <b>〈캐리온〉</b>입니다. 5편 모두 스포일러 없이 고를 수 있게 정리했으니, 보고 싶은 쪽을 말하면 그 영화로 더 풀어드립니다.'
+      },
+      { q:'겨울에 실내에만 있지 않고, 쉬는 날 나가볼 만한 곳은 어디일까?', when:'12-13 04:32', n:2,
+        line:'이동 30분 이내 + 실내 대체 코스가 핵심. 눈·비 없는 12/18(금)·12/22(화)가 가장 낫고, 실외 산책은 바람 덜한 오후 2~4시에 일몰(17:14) 전 복귀.' },
+      { q:'오늘 저녁 뭐 먹을까?', when:'12-13 04:20', n:4,
+        line:'비·6~7도라 ‘따뜻한 국물 + 10분 요리’. 1순위 김치찌개(두부·대파 추가) 또는 순두부찌개+계란, 밖에서 먹으면 19시 전, 배달은 30~40분 여유.' }
     ]
   };
-  /* 질문별 종합 최종 답 — 위 답변들을 달이가 하나로 묶은 결론 */
-  AIROOM.qa[0].final = '따뜻한 국물 한 그릇 + 밥으로 정리합니다. 1순위는 <b>김치찌개(두부·대파 추가)</b> 또는 <b>순두부찌개+계란</b> — 10분이면 되고 비·6~7도에 가장 확실합니다. 밖에서 먹을 거면 19시 전에 국밥·칼국수, 배달은 30~40분 여유를 두세요. 가볍게 먹고 싶은 날은 <b>포케·그릭 요거트 볼</b>, 기분 전환이 필요하면 <b>떡볶이+튀김</b>이 후보입니다.';
 
   function museRole(name){
     const r = AIROOM.agents.find(a => a[0] === name);
@@ -1321,14 +1324,23 @@
     ).join('');
 
     const qa = AIROOM.qa[0];
+    const past = AIROOM.qa.slice(1);
     const quant = qa ? qa.a.length : 0;
     const ansHTML = qa ? qa.a.map(([who, txt], i) =>
       `<div class="maln" style="--c:${museColor(who)}">` +
         `<div class="maln-h"><span class="em">${(AIROOM.agents.find(a => a[0] === who) || [,'','🗣'])[2]}</span>` +
-        `<b>${esc(who)}</b><span class="rlb">${esc(museRole(who))}</span><span class="no">답변 ${i + 1}</span></div>` +
+        `<b>${esc(who)}</b><span class="rlb">${esc(museRole(who))}</span><span class="no">${who === '달이' ? '종합' : '답변'}</span></div>` +
         `<div class="maln-t">${esc(txt)}</div>` +
       `</div>`
     ).join('') : '';
+    /* 지난 질문 — 한 줄 결론만 (전체 원문은 시트) */
+    const pastHTML = past.length ?
+      `<div class="msec"><b>🗂️ 지난 질문</b><span class="mline"></span><span class="cnt">${past.length}건</span></div>` +
+      past.map(p =>
+        `<div class="mq"><div class="qq">${esc(p.q)}</div>` +
+          `<div class="qw">${esc(p.when)} · 답변 ${p.n}건 — ${esc(p.line)}</div></div>`
+      ).join('')
+      : '';
 
     wrap.innerHTML =
       `<div class="av" style="--c:#a78bfa">🤝</div><div class="bd">` +
@@ -1353,14 +1365,15 @@
         `<div class="agrid">${restHTML}${offHTML}</div>` +
 
         /* 4) 질문 ▸ 답변 ▸ 종합 */
-        (qa ? `<div class="msec"><b>🗣️ 질문 하나면 비서 전원이 답합니다</b><span class="mline"></span><span class="cnt">${quant}개 답변</span></div>` +
+        (qa ? `<div class="msec"><b>🗣️ 최신 질문 · 비서들이 각자 답합니다</b><span class="mline"></span><span class="cnt">${quant}개 답변</span></div>` +
           `<div class="mq"><div class="qq">${esc(qa.q)}</div>` +
-            `<div class="qw">${esc(qa.when)} · 관점이 다른 ${quant}명이 각자 답하고 달이가 묶었습니다</div></div>` +
+            `<div class="qw">${esc(qa.when)} · 답변 ${quant}건 — 각자 관점으로 답하고 달이가 묶었습니다</div></div>` +
           `<div class="malist">${ansHTML}</div>` +
           `<div class="mfinal"><div class="mfinal-h">🥇 달이 종합 최종 답 <span class="bd2">${quant}개 답 종합</span></div>` +
             `<div class="mfinal-t">${qa.final || ''}</div></div>` +
-          `<div class="p" style="color:var(--dim);font-size:11px;margin-top:7px">리서치 답(Groq·제미나이·OpenRouter)과 실무 답(해이)을 달이가 한 줄로 묶은 결론입니다. 최신 질문·답변 전체는 위 <b>AI회의실 시트</b>에서 보세요.</div>`
+          `<div class="p" style="color:var(--dim);font-size:11px;margin-top:7px">AI별 답변을 달이가 한 줄로 묶은 결론입니다. 지난 질문 전체 원문은 위 <b>AI회의실 시트</b>에서 보세요.</div>`
         : '') +
+        pastHTML +
 
         /* 5) 돌아가는 순서 + 바로가기 */
         `<div class="msec"><b>🔁 돌아가는 순서</b><span class="mline"></span></div>` +
