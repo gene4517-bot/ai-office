@@ -1687,8 +1687,9 @@
     else if (c) S.view = { k:c[1] };
 
     updateComposer();
-    if (S.view.k !== 'thread') go(S.view, false);   // 딥링크(#c=muse·status·tools)로 바로 그 채널을 그림
-    loadIssues();
+    loadIssues().then(() => {
+      if (S.view.k !== 'thread') go(S.view, false);   // 딥링크(#c=muse·status·tools)로 바로 그 채널을 그림
+    });
 
     // 자동 갱신 (화면 보일 때만)
     S.timer = setInterval(() => {
