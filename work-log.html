@@ -97,9 +97,9 @@
 
   /* ===== 영역 ===== */
   .area{margin:0 0 20px}
-  .area-hd{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px}
-  .area-hd h2{margin:0;font-size:14.5px;letter-spacing:-.2px;color:#fbf3e0}
-  .area-hd .d{font-size:11.5px;color:var(--dim)}
+  .area-hd{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px;min-width:0}
+  .area-hd h2{margin:0;font-size:14.5px;letter-spacing:-.2px;color:#fbf3e0;flex:0 0 auto;white-space:nowrap}
+  .area-hd .d{font-size:11.5px;color:var(--dim);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .area-hd .c{margin-left:auto;font-size:11.5px;color:var(--gold);font-weight:700}
   .cards{display:grid;grid-template-columns:1fr;gap:9px}
   @media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}

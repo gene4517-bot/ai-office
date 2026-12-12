@@ -1153,12 +1153,12 @@
     sofa: '#d9c6e0', sofaDeep: '#c3aed0', table: '#e6cfa9', night: false
   };
   var PAL_N = {
-    bg1: '#0f0f16', bg2: '#08080c', bg3: '#030305',
-    wallL: '#2f3038', wallR: '#3b3c46', wallTop: '#4c4d5a', base: '#23242c',
-    floor: '#3d362b', floor2: '#342e26', floorSide: '#26211b', plank: 'rgba(212,175,55,.13)',
-    rug: '#1b1913', rug2: '#4c4023',
-    deskTop: '#6f5d47', deskFront: '#4c3f2f', deskSide: '#5c4c38', leg: '#3b3126',
-    chair: '#4b4551', chairDeep: '#343039',
+    bg1: '#12121a', bg2: '#09090d', bg3: '#040406',
+    wallL: '#35363f', wallR: '#42434e', wallTop: '#545663', base: '#262730',
+    floor: '#4a4032', floor2: '#3e362b', floorSide: '#2b251e', plank: 'rgba(212,175,55,.15)',
+    rug: '#201d15', rug2: '#554726',
+    deskTop: '#7d6950', deskFront: '#584734', deskSide: '#66533d', leg: '#423628',
+    chair: '#514b58', chairDeep: '#3a3641',
     mon: '#0c1018', monLit: '#7fd6f0', monGlow: '#a9ecff',
     pot: '#6a4d38', potDeep: '#563d2c',
     leaf1: '#57996a', leaf2: '#3f7a52', leaf3: '#78b98a',
@@ -2916,6 +2916,7 @@
   function heroLayout() {
     var el = $('#heroCanvas');
     if (!el) { hero.cvs = null; return; }
+    syncPal(); /* 현재 테마(블랙에디션/라이트) 팔레트로 그림 */
     var w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
