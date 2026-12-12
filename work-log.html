@@ -34,6 +34,19 @@
     -webkit-font-smoothing:antialiased;
   }
   a{color:var(--gold2)}
+  /* ---------- 🌐 해이 × 달이 통합 허브 ---------- */
+  .hub{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:9px 10px;margin:10px 0 12px;border-radius:14px;
+    background:linear-gradient(160deg,var(--goldSoft),var(--card));border:1px solid var(--goldLine);scrollbar-width:none}
+  .hub::-webkit-scrollbar{display:none}
+  .hub .ttl{flex:0 0 auto;font-size:10px;font-weight:900;color:var(--dim);letter-spacing:-.2px;margin-right:2px}
+  .hub a,.hub span.h{flex:0 0 auto;display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:-.2px;
+    text-decoration:none;color:var(--ink);background:var(--card2,#14141a);border:1px solid var(--line);border-radius:10px;padding:7px 10px;white-space:nowrap}
+  .hub a:hover{border-color:var(--goldLine)}
+  .hub a.mu{border-color:rgba(167,139,250,.45);color:#cbb8ff;background:linear-gradient(160deg,rgba(167,139,250,.14),var(--card2,#14141a))}
+  .hub a.here{background:linear-gradient(160deg,#f5c542,#c9a227);color:#14100a;border-color:#c9a227}
+  .hub .wait{color:var(--dim);border-style:dashed;cursor:help}
+  .hub .wait i{font-style:normal;font-size:9px;font-weight:800;color:var(--dim);background:#1b1b22;border-radius:6px;padding:1px 5px}
+  .hub .sep{flex:0 0 auto;width:1px;align-self:stretch;background:var(--goldLine);margin:1px 2px}
   .wrap{max-width:860px;margin:0 auto;padding:0 14px}
 
   /* ===== 상단 ===== */
@@ -187,6 +200,19 @@
 </header>
 
 <div class="wrap">
+  <!-- 🌐 해이 3개 페이지 ↔ 달이 공간 통합 허브 -->
+  <nav class="hub" aria-label="해이·달이 통합 허브">
+    <span class="ttl">🌐 통합</span>
+    <a href="./">🏢 지휘실</a>
+    <a href="./room.html#c=muse">🤝 통합 회의실</a>
+    <a class="here" href="./work-log.html">📋 작업 일지</a>
+    <span class="sep"></span>
+    <a class="mu" href="https://docs.google.com/spreadsheets/d/18A_5DU6EiVASsGS2ZGGQZgpqyEUOak7wPFncNm1prAU/edit" target="_blank" rel="noopener">🎨 달이 AI회의실</a>
+    <a class="mu" href="https://docs.google.com/spreadsheets/d/1BXVh2x9nytGmeC_CtdifUXHmNWJEVsRLM95WJnpjxoo/edit" target="_blank" rel="noopener">🗂️ 할일 시트</a>
+    <a class="mu" href="https://drive.google.com/drive/folders/15UlK3AtdcJHxrehx4cWX5GFXh-ZTXe2G" target="_blank" rel="noopener">📁 결과 폴더</a>
+    <span class="h wait" title="달이 대시보드 웹 주소를 기다리는 중입니다. 주소를 받으면 이 자리에 바로 연결합니다.">🌙 달이 대시보드 <i>연결 대기</i></span>
+  </nav>
+
   <div class="sum" id="sum">
     <div class="box"><b id="sAll">–</b><small>전체 업무</small></div>
     <div class="box done"><b id="sDone">–</b><small>완료</small></div>

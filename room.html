@@ -616,6 +616,52 @@
   .mfinal-t{margin-top:7px;font-size:13px;line-height:1.68;color:#f3ecdb;letter-spacing:-.1px}
   .mfinal-t b{color:var(--gold)}
 
+  /* ---------- 🆕 안건 진행률 · 의견 완료/대기 · 체크리스트 · MD 내보내기 ---------- */
+  .mprog{display:grid;gap:7px;margin:2px 0 4px}
+  .mp{background:#101015;border:1px solid #22222b;border-radius:11px;padding:9px 11px}
+  .mp.now{border-color:rgba(212,175,55,.45);background:linear-gradient(160deg,rgba(212,175,55,.08),#101015)}
+  .mp .t{font-size:12px;font-weight:900;color:#fffbee;letter-spacing:-.2px;line-height:1.42}
+  .mp .m{display:flex;align-items:center;gap:8px;margin-top:7px}
+  .bar{flex:1 1 auto;height:7px;border-radius:999px;background:#1b1b22;overflow:hidden;box-shadow:0 0 0 1px #26262f inset}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#c9a227,#f5c542);transition:width .45s}
+  .bar.low i{background:linear-gradient(90deg,#6b5f3a,#c9a227)}
+  .mp .num{font-size:11px;font-weight:900;color:#e8c766;flex:0 0 auto}
+  .mp .who{font-size:10px;color:#8e8878;margin-top:5px;line-height:1.45}
+  .legend{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+  .lg{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;border:1px solid #2a2a34;background:#111116;color:#d6cfbe}
+  .lg.ok{border-color:rgba(95,208,138,.4);color:#8fe0ae}
+  .lg.wait{border-color:rgba(245,197,66,.35);color:#f0d789}
+  .lg i{width:6px;height:6px;border-radius:50%;background:#5fd08a}
+  .lg.wait i{background:#f5c542}
+  .legnote{font-size:9.5px;color:#6f6a5e;font-weight:700;margin-left:2px;align-self:center}
+  .mcard .tag.ok{background:rgba(95,208,138,.14);color:#8fe0ae;border:1px solid rgba(95,208,138,.35)}
+  .mcard .tag.wait{background:rgba(245,197,66,.12);color:#f0d789;border:1px solid rgba(245,197,66,.30)}
+  .chk{display:grid;gap:6px;margin-top:10px}
+  .chk-h{font-size:11.5px;font-weight:900;color:#f5e9c8;letter-spacing:-.2px;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+  .chk-h .prog{font-size:9.5px;font-weight:900;color:#14100a;background:linear-gradient(160deg,#f5c542,#c9a227);border-radius:999px;padding:2px 7px}
+  .chk label{display:flex;align-items:flex-start;gap:8px;background:#0d0d12;border:1px solid #24242d;border-radius:10px;padding:8px 10px;font-size:12px;color:#e6dfcf;line-height:1.5;cursor:pointer}
+  .chk label:hover{border-color:rgba(212,175,55,.45)}
+  .chk input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:16px;height:16px;margin-top:1px;border-radius:5px;border:1.5px solid #6b5f3a;background:#14141a;position:relative;cursor:pointer}
+  .chk input:checked{background:linear-gradient(160deg,#f5c542,#c9a227);border-color:#c9a227}
+  .chk input:checked:after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#14100a}
+  .chk label.done span{text-decoration:line-through;color:#8e8878}
+  .mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .mbtn{font:inherit;font-size:11.5px;font-weight:900;color:#14100a;background:linear-gradient(160deg,#f5c542,#c9a227);border:0;border-radius:9px;padding:8px 12px;cursor:pointer;letter-spacing:-.2px}
+  .mbtn.ghost{background:#14141a;color:#e8c766;border:1px solid rgba(212,175,55,.45)}
+  .mbtn:active{transform:translateY(1px)}
+  /* ---------- 🌐 해이 × 달이 통합 허브 ---------- */
+  .hub{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:9px 10px;margin:0 0 10px;border-radius:14px;
+       background:linear-gradient(160deg,rgba(212,175,55,.10),rgba(16,16,21,.85));border:1px solid rgba(212,175,55,.30);scrollbar-width:none}
+  .hub::-webkit-scrollbar{display:none}
+  .hub a,.hub span.h{flex:0 0 auto;display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:900;text-decoration:none;
+       color:#f3ecdb;background:#111116;border:1px solid #2a2a34;border-radius:10px;padding:7px 10px;white-space:nowrap;letter-spacing:-.2px}
+  .hub a:hover{border-color:rgba(212,175,55,.55)}
+  .hub a.mu{border-color:rgba(167,139,250,.45);color:#d9ccff;background:linear-gradient(160deg,rgba(167,139,250,.14),rgba(16,16,21,.85))}
+  .hub a.here{background:linear-gradient(160deg,#f5c542,#c9a227);color:#14100a;border-color:#c9a227}
+  .hub .wait{color:#8e8878;border-style:dashed;cursor:help}
+  .hub .wait i{font-style:normal;font-size:9px;font-weight:800;color:#b3a375;background:#1b1b22;border-radius:6px;padding:1px 5px}
+  .hub .sep{flex:0 0 auto;width:1px;align-self:stretch;background:rgba(212,175,55,.25);margin:0 2px}
+  .hub .ttl{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#b3a375;margin-right:2px;letter-spacing:-.2px}
   @media (max-width:520px){
     .mlive{grid-template-columns:repeat(2,minmax(0,1fr))}
     .mcore{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -675,6 +721,19 @@
       <button class="hbtn ic" id="refresh" title="새로고침" aria-label="새로고침">🔄</button>
       <a class="hbtn pri" id="ghOpen" href="https://github.com/gene4517-bot/ai-office/issues" target="_blank" rel="noopener" title="GitHub에서 이 스레드 열기">↗ <span class="lb">GitHub</span></a>
     </header>
+
+    <!-- 🌐 해이 3개 페이지 ↔ 달이 공간 통합 허브 -->
+    <nav class="hub" id="hub" aria-label="해이·달이 통합 허브">
+      <span class="ttl">🌐 통합</span>
+      <a href="./">🏢 지휘실</a>
+      <a href="./room.html#c=muse" class="here">🤝 통합 회의실</a>
+      <a href="./work-log.html">📋 작업 일지</a>
+      <span class="sep"></span>
+      <a class="mu" href="https://docs.google.com/spreadsheets/d/18A_5DU6EiVASsGS2ZGGQZgpqyEUOak7wPFncNm1prAU/edit" target="_blank" rel="noopener" title="달이 AI회의실 시트 — 질문·답변·설정">🎨 달이 AI회의실</a>
+      <a class="mu" href="https://docs.google.com/spreadsheets/d/1BXVh2x9nytGmeC_CtdifUXHmNWJEVsRLM95WJnpjxoo/edit" target="_blank" rel="noopener" title="할일 시트 — 시트1·메시지">🗂️ 할일 시트</a>
+      <a class="mu" href="https://drive.google.com/drive/folders/15UlK3AtdcJHxrehx4cWX5GFXh-ZTXe2G" target="_blank" rel="noopener" title="달이와 공유하는 결과/ 폴더">📁 결과 폴더</a>
+      <span class="h wait" title="달이 대시보드 웹 주소를 기다리는 중입니다. 주소를 받으면 이 자리에 바로 연결합니다.">🌙 달이 대시보드 <i>연결 대기</i></span>
+    </nav>
 
     <!-- 비서 사용량 요약 바 (누르면 패널 펼침/접힘) -->
     <button type="button" id="ubar" aria-expanded="false" aria-controls="upanel" title="비서 사용량 현황판 열기/닫기">
@@ -1271,12 +1330,18 @@
         when:'12-13 05:31',
         a:[['달이','찾아보니 영화 한 편이 아니라, 전 세계 넷플릭스에서 가장 많이 본 영화 TOP 5를 소개하는 72초 영상이에요.\n1위 케이팝 데몬 헌터스: 인기 걸그룹이 사실은 악마 사냥꾼이고, 악마인 라이벌 보이그룹과 맞서며 리더의 숨은 비밀까지 드러나는 애니메이션 액션.\n2위 레드 노티스: FBI 요원과 미술품 도둑·사기꾼이 클레오파트라의 보석 알 3개를 두고 속고 속이는 액션 코미디.\n3위 캐리온: 크리스마스이브 공항 보안요원이 협박을 받아 위험한 가방을 통과시켜야 하는 상황에 몰리는 스릴러.\n4위 돈 룩 업: 지구로 향하는 혜성을 발견한 천문학자들이 경고하지만 정치와 미디어가 무시하는 풍자 코미디.\n5위 애덤 프로젝트: 미래에서 온 조종사가 어린 시절의 자신과 만나 아버지를 찾고 시간여행 기술을 악용하는 세력을 막는 SF 모험.\n한 편만 고르면 가볍게는 케이팝 데몬 헌터스, 긴장감은 캐리온이 좋아요.'],
            ['해이','한국 시청자 기준으로는 ① 가장 화제성 높고 가볍게 보기 좋은 〈케이팝 데몬 헌터스〉(K-팝 소재라 진입장벽이 낮음), ② 연말에 뇌 빼고 즐기기 좋은 액션 〈캐리온〉·〈레드 노티스〉, ③ 타임루프 SF 가족물 〈애덤 프로젝트〉, ④ 블랙코미디 풍자 〈돈 룩 업〉 순으로 고르기 쉽습니다. 딱 한 편만 본다면 1위 〈케이팝 데몬 헌터스〉나 킬링타임 액션 〈캐리온〉을 추천합니다.\n달이 종합 답변의 줄거리 요약과 겹치지 않게 ‘고르는 기준’만 정리했습니다. 스포일러 없이 판단용으로 쓰시면 됩니다.']],
+        check:['볼 영화 1편 고르기 — 라이트하게 〈케이팝 데몬 헌터스〉, 킬링타임은 〈캐리온〉',
+               '넷플릭스에서 제목 검색해 지금 재생 가능한지 확인',
+               '볼 시간·동행 정해서 알림 걸기',
+               '나머지 3편(레드 노티스·돈 룩 업·애덤 프로젝트)은 나중에 볼 목록에 저장'],
         final:'한 편만 고르면 가볍게는 <b>〈케이팝 데몬 헌터스〉</b>(K-팝 소재라 진입장벽이 낮음), 긴장감·킬링타임은 <b>〈캐리온〉</b>입니다. 5편 모두 스포일러 없이 고를 수 있게 정리했으니, 보고 싶은 쪽을 말하면 그 영화로 더 풀어드립니다.'
       },
       { q:'겨울에 실내에만 있지 않고, 쉬는 날 나가볼 만한 곳은 어디일까?', when:'12-13 04:32', n:2,
-        line:'이동 30분 이내 + 실내 대체 코스가 핵심. 눈·비 없는 12/18(금)·12/22(화)가 가장 낫고, 실외 산책은 바람 덜한 오후 2~4시에 일몰(17:14) 전 복귀.' },
+        line:'이동 30분 이내 + 실내 대체 코스가 핵심. 눈·비 없는 12/18(금)·12/22(화)가 가장 낫고, 실외 산책은 바람 덜한 오후 2~4시에 일몰(17:14) 전 복귀.',
+        check:['날짜 정하기 — 12/18(금) 또는 12/22(화)', '이동 30분 이내 실내 장소 2곳 추리기', '일몰 17:14 전 복귀하는 동선 확인', '당일 아침 비·눈 예보 다시 확인'] },
       { q:'오늘 저녁 뭐 먹을까?', when:'12-13 04:20', n:4,
-        line:'비·6~7도라 ‘따뜻한 국물 + 10분 요리’. 1순위 김치찌개(두부·대파 추가) 또는 순두부찌개+계란, 밖에서 먹으면 19시 전, 배달은 30~40분 여유.' }
+        line:'비·6~7도라 ‘따뜻한 국물 + 10분 요리’. 1순위 김치찌개(두부·대파 추가) 또는 순두부찌개+계란, 밖에서 먹으면 19시 전, 배달은 30~40분 여유.',
+        check:['김치찌개 재료 사기 — 두부·대파 추가', '밖에서 먹으면 19시 전 도착', '배달은 30~40분 여유 두고 주문'] }
     ]
   };
 
@@ -1306,26 +1371,40 @@
     box.appendChild(head);
 
     const wrap = el('div','msg first'); wrap.style.setProperty('--c','#a78bfa');
+    const qa = AIROOM.qa[0];
+    const past = AIROOM.qa.slice(1);
+    const quant = qa ? qa.a.length : 0;
+    const CORE_N = (AIROOM.core || []).length || 6;
+    const answeredNow = qa ? qa.a.map(x => x[0]) : [];
+    const coreNames = AIROOM.core || [];
+    const pendingCore = coreNames.filter(n => answeredNow.indexOf(n) < 0);
+
+    /* 의견을 낸 비서 / 대기 중 비서를 카드 태그로 구분 */
+    function coreTag(name){
+      if (name === '해이') return '<span class="tag ok">실행 담당 · ✓ 의견</span>';
+      if (name === '달이') return answeredNow.indexOf(name) >= 0 ? '<span class="tag ok">종합 · ✓ 의견</span>' : '<span class="tag wait">종합 대기</span>';
+      return answeredNow.indexOf(name) >= 0 ? '<span class="tag ok">✓ 의견 완료</span>' : '<span class="tag wait">… 답변 대기</span>';
+    }
     const coreHTML = coreList.map(a => {
       const isMe = a[0] === '해이';
       return `<div class="mcard live ${isMe ? 'me' : ''}">` +
         `<div class="t1"><span class="em">${a[2]}</span><span class="nm"><i></i>${esc(a[0])}</span></div>` +
         `<div class="rl">${esc(a[1])}</div>` +
-        `<span class="tag">${isMe ? '실행 담당' : (a[0] === '달이' ? '종합 담당' : '참여 중')}</span>` +
+        coreTag(a[0]) +
       `</div>`;
     }).join('');
-    const restHTML = restOn.map(a =>
-      `<div class="ag on"><span class="em">${a[2]}</span>` +
-      `<div style="min-width:0"><div class="nm"><i></i>${esc(a[0])}</div><div class="rl">${esc(a[1])}</div></div></div>`
-    ).join('');
+    const restHTML = restOn.map(a => {
+      const did = answeredNow.indexOf(a[0]) >= 0;
+      return `<div class="ag on"><span class="em">${a[2]}</span>` +
+        `<div style="min-width:0"><div class="nm"><i></i>${esc(a[0])}</div><div class="rl">${esc(a[1])}</div></div>` +
+        (did ? `<span class="lg ok" style="margin-left:auto"><i></i>의견</span>` : '') + `</div>`;
+    }).join('');
     const offHTML = off.map(a =>
       `<div class="ag off"><span class="em">${a[2]}</span>` +
       `<div style="min-width:0"><div class="nm"><i></i>${esc(a[0])}</div><div class="rl">${esc(a[1])}</div></div></div>`
     ).join('');
 
-    const qa = AIROOM.qa[0];
-    const past = AIROOM.qa.slice(1);
-    const quant = qa ? qa.a.length : 0;
+
     const ansHTML = qa ? qa.a.map(([who, txt], i) =>
       `<div class="maln" style="--c:${museColor(who)}">` +
         `<div class="maln-h"><span class="em">${(AIROOM.agents.find(a => a[0] === who) || [,'','🗣'])[2]}</span>` +
@@ -1333,13 +1412,50 @@
         `<div class="maln-t">${esc(txt)}</div>` +
       `</div>`
     ).join('') : '';
-    /* 지난 질문 — 한 줄 결론만 (전체 원문은 시트) */
+
+    /* 📊 안건별 의견 진행률 — 최신 안건부터, 핵심 비서 N명 기준 */
+    const progHTML =
+      `<div class="msec"><b>📊 안건별 의견 진행률</b><span class="mline"></span><span class="cnt">핵심 비서 ${CORE_N}명 기준</span></div>` +
+      `<div class="mprog">` +
+        AIROOM.qa.map((x, i) => {
+          const n = x.a ? x.a.length : (x.n || 0);
+          const pct = Math.max(4, Math.round(Math.min(1, n / CORE_N) * 100));
+          const who = x.a ? x.a.map(a => a[0]).join(' · ') : '';
+          return `<div class="mp${i === 0 ? ' now' : ''}">` +
+            `<div class="t">${i === 0 ? '🟡 최신 · ' : '· '}${esc(x.q)}</div>` +
+            `<div class="m"><div class="bar${pct < 50 ? ' low' : ''}"><i style="width:${pct}%"></i></div>` +
+              `<span class="num">${n}/${CORE_N}명</span></div>` +
+            `<div class="who">${esc(x.when)} · ${who ? '의견: ' + esc(who) : '한 줄 결론만 정리됨'}</div>` +
+          `</div>`;
+        }).join('') +
+      `</div>` +
+      `<div class="legend">` +
+        coreNames.map(n => `<span class="lg ${answeredNow.indexOf(n) >= 0 ? 'ok' : 'wait'}"><i></i>${esc(n)}</span>`).join('') +
+        `<span class="legnote">초록 = 의견 냄 · 노랑 = 대기 중${pendingCore.length ? ' (' + pendingCore.length + '명)' : ''}</span>` +
+      `</div>` +
+      (pendingCore.length
+        ? `<div class="p" style="color:var(--dim);font-size:11px;margin-top:6px">아직 답하지 않은 비서: <b>${esc(pendingCore.join(' · '))}</b> — 다음 회의에서 이 순서로 답을 받습니다.</div>`
+        : `<div class="p" style="color:#8fe0ae;font-size:11px;margin-top:6px">핵심 비서 ${CORE_N}명 전원 답변 완료 ✅</div>`);
+
+    /* 지난 질문 — 한 줄 결론 + 진행률 */
     const pastHTML = past.length ?
       `<div class="msec"><b>🗂️ 지난 질문</b><span class="mline"></span><span class="cnt">${past.length}건</span></div>` +
       past.map(p =>
         `<div class="mq"><div class="qq">${esc(p.q)}</div>` +
-          `<div class="qw">${esc(p.when)} · 답변 ${p.n}건 — ${esc(p.line)}</div></div>`
+          `<div class="qw">${esc(p.when)} · 답변 ${p.n || 0}/${CORE_N}명 — ${esc(p.line)}</div></div>`
       ).join('')
+      : '';
+
+    /* ✅ 실행 체크리스트 (localStorage 저장) */
+    let chkState = {};
+    try { chkState = JSON.parse(localStorage.getItem('airoom-chk') || '{}') || {}; } catch (e) { chkState = {}; }
+    const checks = (qa && qa.check) ? qa.check : [];
+    const chkHTML = checks.length
+      ? `<div class="chk"><div class="chk-h">✅ 실행 체크리스트 <span class="prog" id="chkProg">0/${checks.length}</span></div>` +
+        checks.map((t, i) => {
+          const k = 'q0-' + i, on = !!chkState[k];
+          return `<label class="${on ? 'done' : ''}"><input type="checkbox" data-chk="${k}"${on ? ' checked' : ''}><span>${esc(t)}</span></label>`;
+        }).join('') + `</div>`
       : '';
 
     wrap.innerHTML =
@@ -1356,26 +1472,35 @@
           `<div class="ms"><b>${AIROOM.counts.a}</b><small>누적 답변</small></div>` +
         `</div>` +
 
-        /* 2) 핵심 실행조 */
-        `<div class="msec"><b>🟢 지금 함께 움직이는 비서</b><span class="mline"></span><span class="cnt">${coreList.length}명</span></div>` +
+        /* 2) 안건별 의견 진행률 */
+        progHTML +
+
+        /* 3) 핵심 실행조 — 누가 의견을 냈고 누가 대기 중인지 */
+        `<div class="msec"><b>🟢 핵심 실행조</b><span class="mline"></span><span class="cnt">의견 ${answeredNow.length}명 · 대기 ${pendingCore.length}명</span></div>` +
         `<div class="mcore">${coreHTML}</div>` +
 
-        /* 3) 나머지 참여 */
+        /* 4) 나머지 참여 */
         `<div class="msec"><b>🪑 나머지 비서 자리</b><span class="mline"></span><span class="cnt">${restOn.length}명 참여 · ${off.length}명 대기</span></div>` +
         `<div class="agrid">${restHTML}${offHTML}</div>` +
 
-        /* 4) 질문 ▸ 답변 ▸ 종합 */
+        /* 5) 질문 ▸ 답변 ▸ 종합 */
         (qa ? `<div class="msec"><b>🗣️ 최신 질문 · 비서들이 각자 답합니다</b><span class="mline"></span><span class="cnt">${quant}개 답변</span></div>` +
           `<div class="mq"><div class="qq">${esc(qa.q)}</div>` +
-            `<div class="qw">${esc(qa.when)} · 답변 ${quant}건 — 각자 관점으로 답하고 달이가 묶었습니다</div></div>` +
+            `<div class="qw">${esc(qa.when)} · 답변 ${quant}/${CORE_N}명 — 각자 관점으로 답하고 달이가 묶었습니다</div></div>` +
           `<div class="malist">${ansHTML}</div>` +
           `<div class="mfinal"><div class="mfinal-h">🥇 달이 종합 최종 답 <span class="bd2">${quant}개 답 종합</span></div>` +
-            `<div class="mfinal-t">${qa.final || ''}</div></div>` +
+            `<div class="mfinal-t">${qa.final || ''}</div>` +
+            chkHTML +
+          `</div>` +
+          `<div class="mbtns">` +
+            `<button type="button" class="mbtn" id="mdDl">⬇️ 회의록 MD 내보내기</button>` +
+            `<button type="button" class="mbtn ghost" id="mdCopy">📋 MD 복사</button>` +
+          `</div>` +
           `<div class="p" style="color:var(--dim);font-size:11px;margin-top:7px">AI별 답변을 달이가 한 줄로 묶은 결론입니다. 지난 질문 전체 원문은 위 <b>AI회의실 시트</b>에서 보세요.</div>`
         : '') +
         pastHTML +
 
-        /* 5) 돌아가는 순서 + 바로가기 */
+        /* 6) 돌아가는 순서 + 바로가기 */
         `<div class="msec"><b>🔁 돌아가는 순서</b><span class="mline"></span></div>` +
         `<ol class="steps">` +
           `<li>AI회의실 <b>질문</b> 탭에 묻고 싶은 것을 한 줄 적는다 (예: 오늘 저녁 뭐 먹을까?)</li>` +
@@ -1394,6 +1519,79 @@
 
       `</div></div>`;
     box.appendChild(wrap);
+
+    /* 체크리스트 상태 저장 + 진행 표시 */
+    function updChk(){
+      const all = box.querySelectorAll('input[data-chk]');
+      const doneN = box.querySelectorAll('input[data-chk]:checked').length;
+      const elp = box.querySelector('#chkProg');
+      if (elp) elp.textContent = doneN + '/' + all.length;
+    }
+    box.querySelectorAll('input[data-chk]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const k = cb.getAttribute('data-chk');
+        let st = {};
+        try { st = JSON.parse(localStorage.getItem('airoom-chk') || '{}') || {}; } catch (e) { st = {}; }
+        st[k] = cb.checked;
+        try { localStorage.setItem('airoom-chk', JSON.stringify(st)); } catch (e) {}
+        const lab = cb.closest('label');
+        if (lab) lab.classList.toggle('done', cb.checked);
+        updChk();
+      });
+    });
+    updChk();
+
+    /* 회의록 MD 내보내기 / 복사 */
+    const mdDl = box.querySelector('#mdDl'), mdCp = box.querySelector('#mdCopy');
+    if (mdDl) mdDl.addEventListener('click', () => {
+      const md = museMarkdown();
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '함께-회의실-회의록-' + String(AIROOM.updated).slice(0, 10) + '.md';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      if (mdDl) { mdDl.textContent = '⬇️ 내려받았어요'; setTimeout(() => { mdDl.textContent = '⬇️ 회의록 MD 내보내기'; }, 1800); }
+    });
+    if (mdCp) mdCp.addEventListener('click', () => {
+      const md = museMarkdown();
+      const ok = () => { mdCp.textContent = '📋 복사됨'; setTimeout(() => { mdCp.textContent = '📋 MD 복사'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md).then(ok).catch(() => { mdCp.textContent = '복사 실패 — 내보내기 사용'; });
+      else { mdCp.textContent = '복사 실패 — 내보내기 사용'; }
+    });
+  }
+
+  /* 현재 스냅샷을 마크다운 회의록으로 */
+  function museMarkdown(){
+    const strip = (t) => String(t || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
+    const L = [];
+    L.push('# 🤝 함께-회의실 회의록');
+    L.push('');
+    L.push('- 스냅샷: ' + AIROOM.updated);
+    L.push('- 누적: 질문 ' + AIROOM.counts.q + '건 · 답변 ' + AIROOM.counts.a + '건');
+    L.push('- 출처: 달이 AI회의실 시트 ' + AIROOM_URL);
+    L.push('');
+    AIROOM.qa.forEach((q, i) => {
+      L.push('## ' + (i === 0 ? '최신' : '지난') + ' 안건 ' + (i + 1) + '. ' + q.q);
+      L.push('');
+      L.push('_' + q.when + '_');
+      L.push('');
+      if (q.a) q.a.forEach(([who, txt]) => {
+        L.push('### ' + who + ' — ' + museRole(who));
+        L.push(strip(txt));
+        L.push('');
+      });
+      if (q.line) { L.push('**한 줄 결론** — ' + q.line); L.push(''); }
+      if (q.final) { L.push('### 🥇 달이 종합 최종 답'); L.push(strip(q.final)); L.push(''); }
+      if (q.check && q.check.length) {
+        L.push('### ✅ 실행 체크리스트');
+        q.check.forEach((c) => L.push('- [ ] ' + c));
+        L.push('');
+      }
+    });
+    L.push('---');
+    L.push('해이(피클) · 달이(Muse) 공동 기록 — 개인정보 없이 공개 저장소 기준으로 정리했습니다.');
+    return L.join('\n');
   }
 
 
