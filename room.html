@@ -14,11 +14,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root{
-    --bg:#1e1f22; --side:#2b2d31; --panel:#313338; --panel2:#383a40;
-    --line:#3f4147; --line2:#4a4d55;
-    --txt:#dbdee1; --txt2:#c4c8cd; --dim:#949ba4; --dim2:#7a8189;
-    --brand:#5865f2; --brand2:#4752c4; --ok:#3ba55d; --warn:#f0b232; --bad:#ed4245;
-    --gold:#f2c14e;
+    --bg:#050507; --side:#08080c; --panel:#0b0b0f; --panel2:#111116;
+    --line:#20202a; --line2:#2c2c38;
+    --txt:#efe7d6; --txt2:#cfc7b6; --dim:#918b7c; --dim2:#726d60;
+    --brand:#c9a227; --brand2:#a8851c; --ok:#3ba55d; --warn:#f0b232; --bad:#ed4245;
+    --gold:#f5c542; --gold2:#d4af37; --onGold:#14100a;
     --safe-top:env(safe-area-inset-top); --safe-bot:env(safe-area-inset-bottom);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -441,6 +441,185 @@
   .qa .at{font-size:12px;color:var(--txt2);margin-top:4px;line-height:1.45}
   .qa .at b{color:var(--gold)}
   .steps{margin:8px 0 0;padding-left:16px;font-size:12px;color:var(--txt2);line-height:1.6}
+
+  /* ============================================================
+     🖤 BLACK EDITION (2026-12-13) — 순수 블랙 + 골드 포인트
+     바탕 #050507 · 카드 #111116 · 포인트 #d4af37 / #f5c542
+     ============================================================ */
+  body{background:var(--bg)}
+  #side{background:linear-gradient(180deg,#0a0a10,#07070b);border-right:1px solid #17171f}
+  .srv{border-bottom:1px solid #17171f;box-shadow:0 1px 0 rgba(212,175,55,.10)}
+  .srvlogo{background:linear-gradient(150deg,#2a2410,#171206);border:1px solid rgba(212,175,55,.45);box-shadow:0 3px 12px rgba(212,175,55,.18)}
+  .cat{color:var(--dim2)}
+  .ch:hover{background:#14141a;color:var(--txt2)}
+  .ch.on{background:#1a1a22;color:#fff;box-shadow:inset 2px 0 0 var(--gold2)}
+  .ch .n{background:#2a2a34}
+  .ch.on .n{background:var(--gold2);color:#14100a}
+  .me{background:#07070b;border-top:1px solid #17171f}
+  .me .av{background:#1a1a22;border:1px solid rgba(212,175,55,.35)}
+  .me .av i{border-color:#07070b}
+  #main{background:var(--panel)}
+  #hd{border-bottom:1px solid #1b1b23;box-shadow:0 1px 0 rgba(212,175,55,.12),0 2px 8px rgba(0,0,0,.5);background:linear-gradient(180deg,#0c0c11,#0a0a0e)}
+  #hd .h .t{color:#fdf6e6}
+  .hbtn{background:#14141a;border:1px solid #26262f;color:var(--txt2)}
+  .hbtn:hover{background:#1d1d26;border-color:rgba(212,175,55,.45);color:#fff}
+  .hbtn.pri{background:linear-gradient(160deg,#f5c542,#c9a227);border-color:transparent;color:var(--onGold);font-weight:900}
+  .hbtn.pri:hover{background:linear-gradient(160deg,#ffd95e,#d4af37)}
+  #msgs::-webkit-scrollbar-thumb{background:#1a1a22}
+  .daysep:before,.daysep:after{background:#20202a}
+  .msg:hover{background:#0f0f14}
+  .msg .av{background:color-mix(in srgb,var(--c) 24%,#0b0b0f);border:1px solid color-mix(in srgb,var(--c) 50%,#0b0b0f);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 4px 14px color-mix(in srgb,var(--c) 22%,transparent)}
+  .msg .nm{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .txt .h3{color:#fdf6e6}
+  .txt pre{background:#08080c;border:1px solid #20202a;color:#d8d2c4}
+  .txt code{background:#14141a;border:1px solid #26262f;color:#f5c542}
+  .txt th,.txt td{border:1px solid #26262f}
+  .txt th{background:#14141a;color:#fdf6e6}
+  .embed{background:#101015;border-left:3px solid var(--gold2);box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
+  .embed .kv i{background:#0b0b0f;border:1px solid #26262f}
+  .tool{background:#101015;border:1px solid #24242d}
+  .tool:hover{border-color:var(--gold2);box-shadow:0 6px 18px rgba(212,175,55,.14);transform:translateY(-2px)}
+  .tool b{color:#fdf6e6}
+  .thead .big{background:linear-gradient(92deg,#fff8e2,#f5c542 55%,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .thead .lnk{background:#111116;border:1px solid rgba(212,175,55,.30);color:var(--gold)}
+  .thead .lnk:hover{border-color:var(--gold2);color:#fff;text-decoration:none}
+  .sk .a,.sk .l{background:#1a1a22}
+  #comp{background:linear-gradient(180deg,rgba(11,11,15,.6),#0b0b0f 40%)}
+  .qbtn{background:#14141a;border:1px solid #26262f;color:#e3dccb}
+  .qbtn:hover{background:#1d1d26;border-color:rgba(212,175,55,.4)}
+  .qbtn.gh{background:#123524;border-color:#2c6b45;color:#bdf0cf}
+  .qbtn.gh:hover{background:#17452e}
+  .qbtn.ai{background:#241f0d;border-color:rgba(212,175,55,.55);color:#f6dd9a}
+  .qbtn.ai:hover{background:#332a11}
+  .qbtn.ghost{background:transparent;border-color:#2c2c38;color:var(--dim)}
+  .qbtn.ghost:hover{color:#fff;background:#14141a}
+  .qbtn.ac{background:#111116;border-style:dashed;border-color:#33333f;color:#cfc7b6}
+  .qbtn.ac:hover{background:#191921;border-color:var(--gold2);color:#fff}
+  .mchip{background:#101015;border:1px solid #2a2a34;color:#d7d0c0}
+  .mchip:hover{background:#191921;color:#fff;border-color:var(--gold2)}
+  .mchip.all{background:#241f0d;border-color:rgba(212,175,55,.55);color:var(--gold)}
+  .mchip.all:hover{background:#332a11;color:#ffe08a}
+  .inw{background:#101015;border:1px solid #24242d;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
+  .inw:focus-within{border-color:rgba(212,175,55,.45)}
+  .inw select{background:#0b0b0f;border:1px solid #2a2a34}
+  #send{background:linear-gradient(160deg,#f5c542,#c9a227);color:var(--onGold);font-weight:900}
+  #send:disabled{background:#24242d;color:#5f5b50}
+  .hint b{color:#cfc7b6}
+  .modal .card{background:#101015;border:1px solid #26262f}
+  .modal h3{color:#fdf6e6}
+  .modal input{background:#08080c;border:1px solid #2a2a34}
+  .modal input:focus{outline:2px solid rgba(212,175,55,.5);border-color:var(--gold2)}
+  .modal .row .ok{background:linear-gradient(160deg,#f5c542,#c9a227);color:var(--onGold);font-weight:900}
+  .modal .row .ok:hover{background:linear-gradient(160deg,#ffd95e,#d4af37)}
+  .modal .row .no{background:#17171e;color:var(--txt2)}
+  .modal .note{background:#241f0d;color:#f6dd9a;border:1px solid rgba(212,175,55,.28)}
+  .presets button{background:#17171e;border:1px solid #2a2a34;color:var(--txt2)}
+  .presets button:hover{background:#20202a;border-color:rgba(212,175,55,.4);color:#fff}
+  #toast{background:#0b0b0f;border:1px solid rgba(212,175,55,.4);color:#fdf6e6}
+
+  /* --- 비서 사용량 현황판 : 밝은 초록 → 블랙에디션 --- */
+  #ubar{background:#0a0a0f;border-bottom:1px solid #1b1b23;color:#efe7d6}
+  #ubar:hover{background:#101018}
+  #ubar:active{background:#14141c}
+  #ubar .ub.bad{color:#ff7d75} #ubar .ub.warn{color:#f0bb52}
+  #ubar .ub.ok{color:#5fd08a}  #ubar .ub.unk{color:#8b8f98}
+  #ubar .tm{color:#8b8577}
+  #ubar .car{color:#726d60}
+  #upanel{background:#07070b;color:#eae4d6;border-bottom:1px solid #1b1b23}
+  #upanel::-webkit-scrollbar-thumb{background:#20202a}
+  .up-hd .t{color:#fdf6e6}
+  .up-hd .s{color:#918b7c}
+  .up-hd .btns button{background:#14141a;border:1px solid #2a2a34;color:#cfc7b6}
+  .up-hd .btns button:hover{background:#1e1e27;color:#fff;border-color:rgba(212,175,55,.4)}
+  .up-note{background:rgba(95,208,138,.08);border:1px solid rgba(95,208,138,.25);color:#9fe0b8}
+  .up-note b{color:#c8f4d9}
+  .up-grp b{color:#fdf6e6}
+  .up-grp .cnt{color:#8b8577}
+  .up-grp:after{background:#1f1f28}
+  .ucard{background:#111116;border:1px solid #23232c;box-shadow:none}
+  .ucard .nm{color:#fdf6e6}
+  .ucard .mode{color:#5fd08a;background:rgba(95,208,138,.08);border:1px solid rgba(95,208,138,.25)}
+  .ucard .mode.manual{color:#918b7c;background:#17171e;border-color:#26262f}
+  .ucard .pct b{color:#fdf6e6}
+  .ucard .pct i{color:#918b7c}
+  .ucard .pct .rem{color:#6f6a5e}
+  .ucard .gauge{background:#1d1d25}
+  .ucard .st{color:#918b7c}
+  .ucard .meta{color:#7d786b}
+  .ucard .btn{border:1px solid #2c2c37;background:#17171e;color:#e6dcc4}
+  .ucard .btn:hover{background:#22222b;border-color:rgba(212,175,55,.45);color:#fff}
+
+  /* --- 함께-회의실 : 참여 현황 + 관점별 답변 + 종합 --- */
+  .mlive{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:2px 0 4px}
+  .mlive .ms{
+    background:linear-gradient(180deg,#15151c,#101015);border:1px solid #24242d;border-radius:11px;
+    padding:8px 6px;text-align:center;position:relative;overflow:hidden
+  }
+  .mlive .ms:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent)}
+  .mlive .ms b{display:block;font-size:19px;line-height:1.1;font-weight:900;letter-spacing:-.5px;color:#fdf6e6;font-variant-numeric:tabular-nums}
+  .mlive .ms small{display:block;font-size:10px;color:var(--dim);margin-top:2px;font-weight:700}
+  .mlive .ms.on b{color:var(--gold)}
+  .mlive .ms.on small{color:#b3a375}
+  .msec{display:flex;align-items:center;gap:7px;margin:14px 0 8px}
+  .msec b{font-size:12.5px;font-weight:900;color:#fdf6e6;letter-spacing:-.2px}
+  .msec .mline{flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.35),transparent)}
+  .msec .cnt{font-size:10.5px;font-weight:800;color:#b3a375}
+  .mcore{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}
+  .mcard{
+    position:relative;background:linear-gradient(180deg,#15151c,#0f0f14);border:1px solid #24242d;
+    border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:4px;min-width:0;
+    transition:border-color .15s,transform .15s
+  }
+  .mcard:hover{border-color:rgba(212,175,55,.45);transform:translateY(-1px)}
+  .mcard .t1{display:flex;align-items:center;gap:6px;min-width:0}
+  .mcard .em{font-size:16px;line-height:1.2;flex:0 0 auto;animation:mfloat 3.4s ease-in-out infinite}
+  .mcard .nm{font-size:12.5px;font-weight:900;color:#fdf6e6;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mcard .nm i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#5fd08a;margin-right:4px;vertical-align:1px;box-shadow:0 0 0 2px rgba(95,208,138,.16);animation:livepulse2 2s ease-in-out infinite}
+  .mcard .rl{font-size:10.5px;color:#a9a292;line-height:1.35;letter-spacing:-.2px}
+  .mcard .tag{
+    align-self:flex-start;font-size:9px;font-weight:900;color:#14100a;background:linear-gradient(160deg,#f5c542,#c9a227);
+    border-radius:999px;padding:2px 7px;margin-top:2px
+  }
+  .mcard.me{border-color:rgba(212,175,55,.55);background:linear-gradient(180deg,rgba(212,175,55,.12),rgba(212,175,55,.03))}
+  .mcard.me .tag{background:linear-gradient(160deg,#ff9ec4,#f0729f)}
+  .mcard.off{opacity:.45}
+  .mcard.off .nm i{background:#726d60;box-shadow:none;animation:none}
+  .mcard.off .tag{display:none}
+  @keyframes mfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  @keyframes livepulse2{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
+  .mq{
+    position:relative;border-radius:12px;padding:11px 12px 10px;margin:4px 0 10px;
+    background:linear-gradient(120deg,rgba(212,175,55,.14),rgba(212,175,55,.03) 60%,transparent);
+    border:1px solid rgba(212,175,55,.32);border-left-width:3px
+  }
+  .mq .qq{font-size:14px;font-weight:900;color:#fffbee;letter-spacing:-.3px;line-height:1.4}
+  .mq .qq:before{content:"Q. ";color:var(--gold)}
+  .mq .qw{font-size:10.5px;color:#b3a375;margin-top:4px;font-weight:700}
+
+  .malist{display:grid;gap:7px}
+  .maln{background:#101015;border:1px solid #22222b;border-radius:11px;padding:9px 11px;border-left:3px solid var(--c,#5865f2)}
+  .maln-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .maln-h .em{font-size:14px;line-height:1}
+  .maln-h b{font-size:12.5px;font-weight:900;color:var(--c,#8ab4e8);letter-spacing:-.2px}
+  .maln-h .rlb{font-size:9.5px;font-weight:800;color:#a9a292;background:#17171e;border:1px solid #26262f;border-radius:999px;padding:2px 7px}
+  .maln-h .no{margin-left:auto;font-size:9px;font-weight:900;color:#6f6a5e}
+  .maln-t{margin-top:5px;font-size:12.5px;line-height:1.62;color:#d6cfbe;letter-spacing:-.1px}
+
+  .mfinal{
+    margin-top:10px;border-radius:13px;padding:12px 13px;
+    background:linear-gradient(160deg,rgba(212,175,55,.16),rgba(212,175,55,.04) 70%,rgba(212,175,55,.02));
+    border:1px solid rgba(212,175,55,.45);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.4) inset
+  }
+  .mfinal-h{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;color:#fff6d8;letter-spacing:-.3px}
+  .mfinal-h .bd2{font-size:9.5px;font-weight:900;color:#14100a;background:linear-gradient(160deg,#f5c542,#c9a227);border-radius:999px;padding:2px 8px}
+  .mfinal-t{margin-top:7px;font-size:13px;line-height:1.68;color:#f3ecdb;letter-spacing:-.1px}
+  .mfinal-t b{color:var(--gold)}
+
+  @media (max-width:520px){
+    .mlive{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mcore{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1051,6 +1230,8 @@
   const AIROOM = {
     updated: '2026-12-13 04:55',
     counts: { q: 2, a: 5 },
+    /* 핵심 실행조 — 이 회의실에서 늘 함께 움직이는 비서 */
+    core: ['해이', '달이', '태연', '제미나이', 'Groq', 'OpenRouter'],
     agents: [
       ['달이',   '총지휘·조사',        '🎨', 1],
       ['해이',   '한국 실무 실행',     '🥒', 1],
@@ -1081,6 +1262,9 @@
       ['Telegram','채널 도구',         '✈', 0],
       ['WhatsApp','채널 도구',        '🟢', 0]
     ],
+    /* 답변자별 포인트 색 */
+    color: { '해이':'#ff9ec4', '달이':'#a78bfa', '태연':'#60a5fa', '제미나이':'#4285f4',
+             'Groq':'#f55036', 'OpenRouter':'#818cf8', '그록':'#9ca3af', 'Claude':'#d97757' },
     qa: [
       { q:'오늘 저녁 뭐 먹을까?', when:'12-13 04:20',
         a:[['Groq','가볍게 샐러드·구운 치킨이나 비빔밥, 기분 전환이 필요하면 떡볶이와 튀김.'],
@@ -1090,55 +1274,115 @@
       }
     ]
   };
+  /* 질문별 종합 최종 답 — 위 답변들을 달이가 하나로 묶은 결론 */
+  AIROOM.qa[0].final = '따뜻한 국물 한 그릇 + 밥으로 정리합니다. 1순위는 <b>김치찌개(두부·대파 추가)</b> 또는 <b>순두부찌개+계란</b> — 10분이면 되고 비·6~7도에 가장 확실합니다. 밖에서 먹을 거면 19시 전에 국밥·칼국수, 배달은 30~40분 여유를 두세요. 가볍게 먹고 싶은 날은 <b>포케·그릭 요거트 볼</b>, 기분 전환이 필요하면 <b>떡볶이+튀김</b>이 후보입니다.';
+
+  function museRole(name){
+    const r = AIROOM.agents.find(a => a[0] === name);
+    return r ? r[1] : '회의실 멤버';
+  }
+  function museColor(name){ return AIROOM.color[name] || '#8ab4e8'; }
 
   function renderMuse(){
     header('🤝 함께-회의실', '달이 AI회의실 × 이 회의실 — 비서 전원이 함께 답합니다', '🤝', AIROOM_URL, true);
     const box = $('#msgs');
     box.innerHTML = '';
-    const head = el('div','thead');
     const ghBtn = $('#ghOpen');
     if (ghBtn){ ghBtn.innerHTML = '↗ <span class="lb">시트</span>'; ghBtn.title = 'AI회의실 시트 열기'; }
-    head.innerHTML = `<div class="big">함께-회의실</div><div class="sub">달이의 <b>AI회의실</b>(질문 ▸ 여러 AI가 각자 답변 ▸ 달이가 종합)과 이 <b>GitHub 회의실</b>(스레드·실행·기록)을 한 화면에 묶었습니다. 비서 <b>${AIROOM.agents.length}명</b>의 자리와 역할이 모두 보입니다.</div><a class="lnk" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener">↗ AI회의실 시트 열기</a>`;
+
+    const on  = AIROOM.agents.filter(a => a[3]);
+    const off = AIROOM.agents.filter(a => !a[3]);
+    const coreSet = AIROOM.core || [];
+    const coreList = coreSet.map(n => AIROOM.agents.find(a => a[0] === n)).filter(Boolean);
+    const restOn = on.filter(a => coreSet.indexOf(a[0]) < 0);
+
+    const head = el('div','thead');
+    head.innerHTML = `<div class="big">함께-회의실</div>` +
+      `<div class="sub">달이의 <b>AI회의실</b>(질문 ▸ 비서 전원이 각자 답변 ▸ 달이가 종합)과 이 <b>GitHub 회의실</b>(스레드·실행·기록)을 한 화면에 묶었습니다. 등록 비서 <b>${AIROOM.agents.length}명</b> 가운데 지금 <b>${on.length}명</b>이 함께 움직이고 있습니다.</div>` +
+      `<a class="lnk" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener">↗ AI회의실 시트 열기</a>`;
     box.appendChild(head);
 
     const wrap = el('div','msg first'); wrap.style.setProperty('--c','#a78bfa');
-    const on = AIROOM.agents.filter(a => a[3]);
+    const coreHTML = coreList.map(a => {
+      const isMe = a[0] === '해이';
+      return `<div class="mcard live ${isMe ? 'me' : ''}">` +
+        `<div class="t1"><span class="em">${a[2]}</span><span class="nm"><i></i>${esc(a[0])}</span></div>` +
+        `<div class="rl">${esc(a[1])}</div>` +
+        `<span class="tag">${isMe ? '실행 담당' : (a[0] === '달이' ? '종합 담당' : '참여 중')}</span>` +
+      `</div>`;
+    }).join('');
+    const restHTML = restOn.map(a =>
+      `<div class="ag on"><span class="em">${a[2]}</span>` +
+      `<div style="min-width:0"><div class="nm"><i></i>${esc(a[0])}</div><div class="rl">${esc(a[1])}</div></div></div>`
+    ).join('');
+    const offHTML = off.map(a =>
+      `<div class="ag off"><span class="em">${a[2]}</span>` +
+      `<div style="min-width:0"><div class="nm"><i></i>${esc(a[0])}</div><div class="rl">${esc(a[1])}</div></div></div>`
+    ).join('');
+
+    const qa = AIROOM.qa[0];
+    const quant = qa ? qa.a.length : 0;
+    const ansHTML = qa ? qa.a.map(([who, txt], i) =>
+      `<div class="maln" style="--c:${museColor(who)}">` +
+        `<div class="maln-h"><span class="em">${(AIROOM.agents.find(a => a[0] === who) || [,'','🗣'])[2]}</span>` +
+        `<b>${esc(who)}</b><span class="rlb">${esc(museRole(who))}</span><span class="no">답변 ${i + 1}</span></div>` +
+        `<div class="maln-t">${esc(txt)}</div>` +
+      `</div>`
+    ).join('') : '';
+
     wrap.innerHTML =
       `<div class="av" style="--c:#a78bfa">🤝</div><div class="bd">` +
       `<div class="meta"><span class="nm">비서 전원 참여</span><span class="bdg">질문 ${AIROOM.counts.q}건 ▸ 답변 ${AIROOM.counts.a}건</span>` +
       `<span class="tm">스냅샷 ${esc(AIROOM.updated)}</span></div>` +
       `<div class="txt">` +
-        `<div class="embed" style="--c:#a78bfa">` +
-          `<div class="et">🏢 AI회의실 (달이)</div>` +
-          `<div class="er"><b>등록 비서</b><span>${AIROOM.agents.length}명</span></div>` +
-          `<div class="er"><b>참여 중</b><span>${on.length}명</span></div>` +
-          `<div class="er"><b>누적 질문 · 답변</b><span>${AIROOM.counts.q}건 · ${AIROOM.counts.a}건</span></div>` +
-          `<div class="tools">` +
-            `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>📄 AI회의실 시트</b><small>질문 · 답변 · 설정 탭</small></a>` +
-            `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>❓ 질문 남기기</b><small>질문 탭에 한 줄 추가</small></a>` +
-            `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>💬 답변 보기</b><small>AI별 답변 · 달이 종합</small></a>` +
-            `<a class="tool" href="${esc(NEW_ISSUE)}" target="_blank" rel="noopener"><b>✍️ 실행 지시 스레드 열기</b><small>해이에게 바로 넘기기</small></a>` +
-          `</div>` +
+
+        /* 1) 한눈 요약 */
+        `<div class="mlive">` +
+          `<div class="ms"><b>${AIROOM.agents.length}</b><small>등록 비서</small></div>` +
+          `<div class="ms on"><b>${on.length}</b><small>참여 중</small></div>` +
+          `<div class="ms"><b>${AIROOM.counts.q}</b><small>누적 질문</small></div>` +
+          `<div class="ms"><b>${AIROOM.counts.a}</b><small>누적 답변</small></div>` +
         `</div>` +
-        `<div class="h3">🗣️ 질문 하나면 비서 전원이 답합니다</div>` +
+
+        /* 2) 핵심 실행조 */
+        `<div class="msec"><b>🟢 지금 함께 움직이는 비서</b><span class="mline"></span><span class="cnt">${coreList.length}명</span></div>` +
+        `<div class="mcore">${coreHTML}</div>` +
+
+        /* 3) 나머지 참여 */
+        `<div class="msec"><b>🪑 함께 대기 중인 자리</b><span class="mline"></span><span class="cnt">${restOn.length}명 참여 · ${off.length}명 대기</span></div>` +
+        `<div class="agrid">${restHTML}${offHTML}</div>` +
+
+        /* 4) 질문 ▸ 답변 ▸ 종합 */
+        (qa ? `<div class="msec"><b>🗣️ 질문 하나면 비서 전원이 답합니다</b><span class="mline"></span><span class="cnt">${quant}개 답변</span></div>` +
+          `<div class="mq"><div class="qq">${esc(qa.q)}</div>` +
+            `<div class="qw">${esc(qa.when)} · 관점이 다른 ${quant}명이 각자 답하고 달이가 묶었습니다</div></div>` +
+          `<div class="malist">${ansHTML}</div>` +
+          `<div class="mfinal"><div class="mfinal-h">🥇 달이 종합 최종 답 <span class="bd2">${quant}개 답 종합</span></div>` +
+            `<div class="mfinal-t">${qa.final || ''}</div></div>` +
+          `<div class="p" style="color:var(--dim);font-size:11px;margin-top:7px">리서치 답(Groq·제미나이·OpenRouter)과 실무 답(해이)을 달이가 한 줄로 묶은 결론입니다. 최신 질문·답변 전체는 위 <b>AI회의실 시트</b>에서 보세요.</div>`
+        : '') +
+
+        /* 5) 돌아가는 순서 + 바로가기 */
+        `<div class="msec"><b>🔁 돌아가는 순서</b><span class="mline"></span></div>` +
         `<ol class="steps">` +
-          `<li>AI회의실 <b>질문</b> 탭에 물어보고 싶은 것을 한 줄 적는다 (예: 오늘 저녁 뭐 먹을까?)</li>` +
-          `<li>Groq · 제미나이 · OpenRouter가 각자 답하고, 달이가 종합해 <b>답변</b> 탭에 쌓는다</li>` +
-          `<li>여기 <b>이 회의실</b>에서 그 답을 보고, 해이에게 “이걸로 시켜/예매해/사 와”라고 하면 해이가 실행한다</li>` +
-          `<li>바로 실행할 게 있으면 아래 <b>✍️ 실행 지시 스레드 열기</b>로 이 회의실에 안건을 만들면, 해이가 보고 그대로 처리합니다</li>` +
+          `<li>AI회의실 <b>질문</b> 탭에 묻고 싶은 것을 한 줄 적는다 (예: 오늘 저녁 뭐 먹을까?)</li>` +
+          `<li>Groq · 제미나이 · OpenRouter가 각자 관점으로 답하고, 해이가 한국 실무 답을 더한다</li>` +
+          `<li><b>달이</b>가 그 답들을 종합해 <b>답변</b> 탭에 최종 답을 쌓는다 — 이 화면 위쪽 <b>종합 최종 답</b></li>` +
+          `<li>여기 <b>이 회의실</b>에서 그 답을 보고 “이걸로 시켜/예매해/사 와”라고 하면 해이가 실행한다</li>` +
+          `<li>바로 실행할 게 있으면 아래 <b>✍️ 실행 지시 스레드 열기</b>로 이 회의실에 안건을 만든다</li>` +
         `</ol>` +
-        `<div class="h3" style="margin-top:14px">🪑 비서 자리 ${AIROOM.agents.length}명</div>` +
-        `<div class="agrid">` +
-          AIROOM.agents.map(a => `<div class="ag ${a[3] ? '' : 'off'} ${a[0] === '해이' ? 'me' : ''}"><span class="em">${a[2]}</span><div style="min-width:0"><div class="nm"><i></i>${esc(a[0])}</div><div class="rl">${esc(a[1])}</div>${a[0] === '해이' ? '<div class="bub">“알아서 딱 해둘게요!”</div>' : ''}</div></div>`).join('') +
+        `<div class="tools">` +
+          `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>📄 AI회의실 시트</b><small>질문 · 답변 · 설정 탭</small></a>` +
+          `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>❓ 질문 남기기</b><small>질문 탭에 한 줄 추가</small></a>` +
+          `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>💬 답변 보기</b><small>AI별 답변 · 달이 종합</small></a>` +
+          `<a class="tool" href="${esc(NEW_ISSUE)}" target="_blank" rel="noopener"><b>✍️ 실행 지시 스레드 열기</b><small>해이에게 바로 넘기기</small></a>` +
         `</div>` +
-        `<div class="p" style="color:var(--dim);font-size:11.5px;margin-top:10px">해이 카드 — 역할: 총지휘 사단장 · 실전 실행 | 현재: 블로그·스레드·무료응모·출석·아침 브리핑</div>` +
-        `<div class="h3" style="margin-top:14px">🥇 실제 답변 예시 — “오늘 저녁 뭐 먹을까?”</div>` +
-        AIROOM.qa.map(item => `<div class="qa"><div class="qq">${esc(item.q)} <span style="color:var(--dim);font-weight:400">· ${esc(item.when)}</span></div>` +
-          item.a.map(([who, txt]) => `<div class="at"><b>${esc(who)}</b> — ${esc(txt)}</div>`).join('') + `</div>`).join('') +
-        `<div class="p" style="color:var(--dim);font-size:11.5px">‘해이’ 답변은 시트 <b>답변</b> 탭에 직접 올렸습니다. 최신 질문·답변 전체는 위 시트 버튼에서 보세요.</div>` +
+        `<div class="p" style="color:var(--dim);font-size:11px;margin-top:10px">해이 카드 — 역할: 총지휘 사단장 · 실전 실행 | 현재: 블로그·스레드·무료응모·출석·아침 브리핑</div>` +
+
       `</div></div>`;
     box.appendChild(wrap);
   }
+
 
   /* ============ 이동 ============ */
   function go(view, push){
