@@ -425,6 +425,22 @@
     #main{max-width:100%}
     #msgs{padding-top:16px}
   }
+  /* ================= 함께-회의실 (달이 AI회의실) ================= */
+  .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px;margin-top:8px}
+  .ag{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 9px;display:flex;gap:7px;align-items:flex-start;min-width:0}
+  .ag .em{font-size:15px;line-height:1.25;flex:0 0 auto}
+  .ag .nm{font-size:12.5px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:5px;line-height:1.25}
+  .ag .nm i{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:0 0 auto}
+  .ag .rl{font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.35;letter-spacing:-.2px}
+  .ag.off{opacity:.42}
+  .ag.off .nm i{background:var(--dim2)}
+  .ag.me{border-color:#ff9ec4;background:linear-gradient(180deg,rgba(255,158,196,.12),rgba(255,158,196,.04))}
+  .ag .bub{font-size:10.5px;color:#ffb8d4;margin-top:3px;letter-spacing:-.2px}
+  .qa{border-left:3px solid var(--line2);padding:2px 0 2px 10px;margin:9px 0}
+  .qa .qq{font-size:12.5px;font-weight:700;color:var(--txt);letter-spacing:-.2px}
+  .qa .at{font-size:12px;color:var(--txt2);margin-top:4px;line-height:1.45}
+  .qa .at b{color:var(--gold)}
+  .steps{margin:8px 0 0;padding-left:16px;font-size:12px;color:var(--txt2);line-height:1.6}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -450,6 +466,7 @@
       <div class="cat" style="margin-top:8px">🧭 한곳에 모아보기</div>
       <button class="ch sm" data-ch="status"><span class="ico">📊</span><span class="lbl">지휘실-현황</span></button>
       <button class="ch sm" data-ch="tools"><span class="ico">🧰</span><span class="lbl">모든-도구-모음</span></button>
+      <button class="ch sm" data-ch="muse"><span class="ico">🤝</span><span class="lbl">함께-회의실 (달이)</span></button>
       <a class="ch sm" href="./work-log.html"><span class="ico">📋</span><span class="lbl">업무별-작업-일지</span></a>
 
       <div class="cat" style="margin-top:8px">⚙️ 연결</div>
@@ -523,6 +540,10 @@
       <div class="quick qm" aria-label="멘션 칩">
         <button class="mchip all" type="button" data-mention="@전체">@전체</button>
         <button class="mchip" type="button" data-mention="@해이">@해이</button>
+        <button class="mchip" type="button" data-mention="@달이">@달이</button>
+        <button class="mchip" type="button" data-mention="@제미나이">@제미나이</button>
+        <button class="mchip" type="button" data-mention="@Groq">@Groq</button>
+        <button class="mchip" type="button" data-mention="@OpenRouter">@OpenRouter</button>
         <button class="mchip" type="button" data-mention="@클로드">@클로드</button>
         <button class="mchip" type="button" data-mention="@뮤즈">@뮤즈</button>
         <button class="mchip" type="button" data-mention="@인스팅트">@인스팅트</button>
@@ -532,8 +553,14 @@
         <select id="roleSel" aria-label="발언 역할 선택">
           <option value="해이">🥒 해이</option>
           <option value="gene">👔 대표</option>
+          <option value="뮤즈">🎨 달이(Muse)</option>
+          <option value="제미나이">✨ Gemini</option>
+          <option value="Groq">⚡ Groq</option>
+          <option value="OpenRouter">🔀 OpenRouter</option>
+          <option value="태연">🗂 태연</option>
+          <option value="그록">🛰 Grok</option>
+          <option value="Manus">🛠 Manus</option>
           <option value="클로드">🧠 Claude</option>
-          <option value="뮤즈">🎨 Muse</option>
           <option value="인스팅트">⚡ Instinct</option>
           <option value="챗지피티">💬 ChatGPT</option>
         </select>
@@ -618,9 +645,15 @@
     '해이':     { name:'해이',        av:'🥒', c:'#ff9ec4', badge:'피클 · 총괄 지휘관', keys:['해이','haei','사단장','지휘관'] },
     'gene':     { name:'gene · 대표', av:'👔', c:'#f2c14e', badge:'대표 (CEO)',       keys:['gene','대표','ceo','진근'] },
     '클로드':   { name:'Claude',      av:'🧠', c:'#d97757', badge:'전략 · 코드',        keys:['클로드','claude','전략'] },
-    '뮤즈':     { name:'Muse',        av:'🎨', c:'#a78bfa', badge:'리서치 · 감성',      keys:['뮤즈','muse','리서치'] },
+    '뮤즈':     { name:'Muse',        av:'🎨', c:'#a78bfa', badge:'리서치 · 감성',      keys:['뮤즈','muse','달이','리서치'] },
     '인스팅트': { name:'Instinct',    av:'⚡', c:'#34d399', badge:'기동 비서',          keys:['인스팅트','instinct','기동'] },
-    '챗지피티': { name:'ChatGPT',     av:'💬', c:'#10a37f', badge:'기획 · 초안',        keys:['chatgpt','챗지피티','gpt'] }
+    '챗지피티': { name:'ChatGPT',     av:'💬', c:'#10a37f', badge:'기획 · 초안',        keys:['chatgpt','챗지피티','gpt'] },
+    '제미나이': { name:'Gemini',      av:'✨', c:'#4285f4', badge:'트렌드 분석',        keys:['제미나이','gemini'] },
+    'Groq':     { name:'Groq',        av:'⚡', c:'#f55036', badge:'빠른 리서치·요약',    keys:['groq'] },
+    'OpenRouter':{ name:'OpenRouter', av:'🔀', c:'#6366f1', badge:'모델 라우팅·백업',    keys:['openrouter'] },
+    '태연':     { name:'태연',        av:'🗂', c:'#60a5fa', badge:'개인 비서',          keys:['태연'] },
+    '그록':     { name:'Grok',        av:'🛰', c:'#9ca3af', badge:'실시간 이슈',        keys:['그록','grok'] },
+    'Manus':    { name:'Manus',       av:'🛠', c:'#22d3ee', badge:'웹 작업',            keys:['manus'] }
   };
   const GUEST = { name:'팀원', av:'👤', c:'#8b95a5', badge:'게스트' };
 
@@ -993,6 +1026,7 @@
       ['./?tab=chat', '💬 합동채팅', 'AI 역할별 의견 한 방에서'],
       ['./?tab=voice', '🎤 음성 지휘', '말로 지시하고 실행'],
       ['./dashboard/', '🎛️ gene 덱', '폰용 스트림덱'],
+      ['https://docs.google.com/spreadsheets/d/18A_5DU6EiVASsGS2ZGGQZgpqyEUOak7wPFncNm1prAU/edit', '🤝 AI회의실 (달이)', '비서 전원 질문·답변 시트'],
       ['./event-assistant/', '📋 체험단 비서', '체험단·이벤트 D-day'],
       ['./tools.html', '🛠️ 7종 유틸', '사진·PDF·링크 손질'],
       ['./trends.html', '📊 트렌드 뷰어', '유튜브·구글·뉴스 매일 모음'],
@@ -1008,6 +1042,100 @@
       items.map(([u,t,s]) => `<a class="tool" href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}><b>${t}</b><small>${s}</small></a>`).join('') +
       `</div><div class="p" style="color:var(--dim);font-size:11.5px;margin-top:10px">노션 페이지는 새 창에서 열립니다. 나머지는 이 앱 안에서 바로 이동해요.</div></div></div>`;
     box.appendChild(w);
+  }
+
+  /* ============ 함께-회의실 (달이 AI회의실 연동) ============ */
+  const AIROOM_URL = 'https://docs.google.com/spreadsheets/d/18A_5DU6EiVASsGS2ZGGQZgpqyEUOak7wPFncNm1prAU/edit';
+  /* ▼ 달이 ‘AI회의실’ 시트 스냅샷 — 시트 내용이 바뀌면 이 블록만 고치면 됩니다.
+     ※ 공개 저장소라 개인정보(주소·연락처·계정·개인 일정)는 절대 넣지 않습니다. */
+  const AIROOM = {
+    updated: '2026-12-13 04:55',
+    counts: { q: 2, a: 5 },
+    agents: [
+      ['달이',   '총지휘·조사',        '🎨', 1],
+      ['해이',   '한국 실무 실행',     '🥒', 1],
+      ['태연',   '개인 비서',          '🗂', 1],
+      ['제미나이','트렌드 분석',        '✨', 1],
+      ['Groq',   '빠른 리서치·요약',   '⚡', 1],
+      ['OpenRouter','모델 라우팅·백업','🔀', 1],
+      ['뿌이',   '아이디어·대화',      '💡', 1],
+      ['팔리',   '텔레그램 대화',      '📨', 1],
+      ['큐',     '텔레그램 봇',        '🤖', 1],
+      ['그록',   '실시간 이슈',        '🛰', 1],
+      ['하크',   '회의실 멤버',        '🧩', 1],
+      ['훅축',   '회의실 멤버',        '🧩', 1],
+      ['키핑',   '회의실 멤버',        '🧩', 1],
+      ['인스팅트','기동 비서',         '⚡', 1],
+      ['ChatGPT','범용 상담',         '💬', 1],
+      ['Claude', '긴 글·분석 상담',    '🧠', 1],
+      ['Meta AI','일상 질문',          '📘', 1],
+      ['Buddy',  '일상 대화',          '🐤', 1],
+      ['Manus',  '웹 작업',            '🛠', 1],
+      ['클릭',   '폰 앱 직접 조작 (추천권 대기)', '👆', 0],
+      ['StarDesk','PC 원격',          '🖥', 0],
+      ['GenA',   '역할 확인 필요',     '❔', 0],
+      ['Runyour Bot','역할 확인 필요', '❔', 0],
+      ['키링',   '역할 확인 필요',     '❔', 0],
+      ['르네',   '커리어 (정리 예정)', '❔', 0],
+      ['Tailscale','사설망 도구',      '🔒', 0],
+      ['Telegram','채널 도구',         '✈', 0],
+      ['WhatsApp','채널 도구',        '🟢', 0]
+    ],
+    qa: [
+      { q:'오늘 저녁 뭐 먹을까?', when:'12-13 04:20',
+        a:[['Groq','가볍게 샐러드·구운 치킨이나 비빔밥, 기분 전환이 필요하면 떡볶이와 튀김.'],
+           ['제미나이','헬시플레저로 그릭 요거트 볼·포케, 따뜻한 게 당기면 샤브샤브.'],
+           ['OpenRouter','따뜻한 김치찌개 — 밥 한 공기면 든든하고 속이 플린다.'],
+           ['해이','오늘은 비·6~7도라 “따뜻한 국물 + 10분 요리”가 정답. 순두부찌개+계란, 김치찌개에 두부·대파 추가. 나가 먹을 거면 19시 전에 국밥·칼국수, 배달은 30~40분 여유.']]
+      }
+    ]
+  };
+
+  function renderMuse(){
+    header('🤝 함께-회의실', '달이 AI회의실 × 이 회의실 — 비서 전원이 함께 답합니다', '🤝', AIROOM_URL, true);
+    const box = $('#msgs');
+    box.innerHTML = '';
+    const head = el('div','thead');
+    head.innerHTML = `<div class="big">함께-회의실</div><div class="sub">달이의 <b>AI회의실</b>(질문 ▸ 여러 AI가 각자 답변 ▸ 달이가 종합)과 이 <b>GitHub 회의실</b>(스레드·실행·기록)을 한 화면에 묶었습니다. 비서 <b>${AIROOM.agents.length}명</b>의 자리와 역할이 모두 보입니다.</div><a class="lnk" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener">↗ AI회의실 시트 열기</a>`;
+    box.appendChild(head);
+
+    const wrap = el('div','msg first'); wrap.style.setProperty('--c','#a78bfa');
+    const on = AIROOM.agents.filter(a => a[3]);
+    wrap.innerHTML =
+      `<div class="av" style="--c:#a78bfa">🤝</div><div class="bd">` +
+      `<div class="meta"><span class="nm">비서 전원 참여</span><span class="bdg">질문 ${AIROOM.counts.q}건 ▸ 답변 ${AIROOM.counts.a}건</span>` +
+      `<span class="tm">스냅샷 ${esc(AIROOM.updated)}</span></div>` +
+      `<div class="txt">` +
+        `<div class="embed" style="--c:#a78bfa">` +
+          `<div class="et">🏢 AI회의실 (달이)</div>` +
+          `<div class="er"><b>등록 비서</b><span>${AIROOM.agents.length}명</span></div>` +
+          `<div class="er"><b>참여 중</b><span>${on.length}명</span></div>` +
+          `<div class="er"><b>누적 질문 · 답변</b><span>${AIROOM.counts.q}건 · ${AIROOM.counts.a}건</span></div>` +
+          `<div class="tools">` +
+            `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>📄 AI회의실 시트</b><small>질문 · 답변 · 설정 탭</small></a>` +
+            `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>❓ 질문 남기기</b><small>질문 탭에 한 줄 추가</small></a>` +
+            `<a class="tool" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener"><b>💬 답변 보기</b><small>AI별 답변 · 달이 종합</small></a>` +
+            `<a class="tool" href="${esc(NEW_ISSUE)}" target="_blank" rel="noopener"><b>✍️ 실행 지시 스레드 열기</b><small>해이에게 바로 넘기기</small></a>` +
+          `</div>` +
+        `</div>` +
+        `<div class="h3">🗣️ 질문 하나면 비서 전원이 답합니다</div>` +
+        `<ol class="steps">` +
+          `<li>AI회의실 <b>질문</b> 탭에 물어보고 싶은 것을 한 줄 적는다 (예: 오늘 저녁 뭐 먹을까?)</li>` +
+          `<li>Groq · 제미나이 · OpenRouter가 각자 답하고, 달이가 종합해 <b>답변</b> 탭에 쌓는다</li>` +
+          `<li>여기 <b>이 회의실</b>에서 그 답을 보고, 해이에게 “이걸로 시켜/예매해/사 와”라고 하면 해이가 실행한다</li>` +
+          `<li>바로 실행할 게 있으면 아래 <b>✍️ 실행 지시 스레드 열기</b>로 이 회의실에 안건을 만들면, 해이가 보고 그대로 처리합니다</li>` +
+        `</ol>` +
+        `<div class="h3" style="margin-top:14px">🪑 비서 자리 ${AIROOM.agents.length}명</div>` +
+        `<div class="agrid">` +
+          AIROOM.agents.map(a => `<div class="ag ${a[3] ? '' : 'off'} ${a[0] === '해이' ? 'me' : ''}"><span class="em">${a[2]}</span><div style="min-width:0"><div class="nm"><i></i>${esc(a[0])}</div><div class="rl">${esc(a[1])}</div>${a[0] === '해이' ? '<div class="bub">“알아서 딱 해둘게요!”</div>' : ''}</div></div>`).join('') +
+        `</div>` +
+        `<div class="p" style="color:var(--dim);font-size:11.5px;margin-top:10px">해이 카드 — 역할: 총지휘 사단장 · 실전 실행 | 현재: 블로그·스레드·무료응모·출석·아침 브리핑</div>` +
+        `<div class="h3" style="margin-top:14px">🥇 실제 답변 예시 — “오늘 저녁 뭐 먹을까?”</div>` +
+        AIROOM.qa.map(item => `<div class="qa"><div class="qq">${esc(item.q)} <span style="color:var(--dim);font-weight:400">· ${esc(item.when)}</span></div>` +
+          item.a.map(([who, txt]) => `<div class="at"><b>${esc(who)}</b> — ${esc(txt)}</div>`).join('') + `</div>`).join('') +
+        `<div class="p" style="color:var(--dim);font-size:11.5px">‘해이’ 답변은 시트 <b>답변</b> 탭에 직접 올렸습니다. 최신 질문·답변 전체는 위 시트 버튼에서 보세요.</div>` +
+      `</div></div>`;
+    box.appendChild(wrap);
   }
 
   /* ============ 이동 ============ */
@@ -1029,6 +1157,10 @@
       document.querySelector('.ch[data-ch="tools"]').classList.add('on');
       $('#comp').style.display = 'none';
       renderTools();
+    } else if (view.k === 'muse'){
+      document.querySelector('.ch[data-ch="muse"]').classList.add('on');
+      $('#comp').style.display = 'none';
+      renderMuse();
     }
     if (push !== false){
       const h = view.k === 'thread' ? `#t=${view.n}` : `#c=${view.k}`;
@@ -1548,7 +1680,7 @@
 
     // 해시로 들어온 경우
     const m = location.hash.match(/^#t=(\d+)/);
-    const c = location.hash.match(/^#c=(status|tools)/);
+    const c = location.hash.match(/^#c=(status|tools|muse)/);
     if (m) S.view = { k:'thread', n:+m[1] };
     else if (c) S.view = { k:c[1] };
 
@@ -1569,7 +1701,7 @@
     });
 
     window.addEventListener('hashchange', () => {
-      const mm = location.hash.match(/^#t=(\d+)/), cc = location.hash.match(/^#c=(status|tools)/);
+      const mm = location.hash.match(/^#t=(\d+)/), cc = location.hash.match(/^#c=(status|tools|muse)/);
       if (mm) go({ k:'thread', n:+mm[1] }, false);
       else if (cc) go({ k:cc[1] }, false);
     });
