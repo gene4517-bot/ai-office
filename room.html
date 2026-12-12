@@ -1096,6 +1096,8 @@
     const box = $('#msgs');
     box.innerHTML = '';
     const head = el('div','thead');
+    const ghBtn = $('#ghOpen');
+    if (ghBtn){ ghBtn.innerHTML = '↗ <span class="lb">시트</span>'; ghBtn.title = 'AI회의실 시트 열기'; }
     head.innerHTML = `<div class="big">함께-회의실</div><div class="sub">달이의 <b>AI회의실</b>(질문 ▸ 여러 AI가 각자 답변 ▸ 달이가 종합)과 이 <b>GitHub 회의실</b>(스레드·실행·기록)을 한 화면에 묶었습니다. 비서 <b>${AIROOM.agents.length}명</b>의 자리와 역할이 모두 보입니다.</div><a class="lnk" href="${esc(AIROOM_URL)}" target="_blank" rel="noopener">↗ AI회의실 시트 열기</a>`;
     box.appendChild(head);
 
@@ -1685,6 +1687,7 @@
     else if (c) S.view = { k:c[1] };
 
     updateComposer();
+    if (S.view.k !== 'thread') go(S.view, false);   // 딥링크(#c=muse·status·tools)로 바로 그 채널을 그림
     loadIssues();
 
     // 자동 갱신 (화면 보일 때만)
