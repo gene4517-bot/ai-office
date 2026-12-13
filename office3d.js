@@ -1064,7 +1064,7 @@
     } catch (e) { return { failed: true }; }
     if (!renderer || !renderer.getContext()) return { failed: true };
 
-    var dpr = Math.min(opts.mini ? 1.4 : 1.6, global.devicePixelRatio || 1);
+    var dpr = Math.min(opts.mini ? 1.4 : 1.5, global.devicePixelRatio || 1);
     renderer.setPixelRatio(dpr);
     renderer.setClearAlpha(0);
     if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
