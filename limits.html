@@ -934,8 +934,8 @@
   $('#shModeBtn').addEventListener('click', function(){
     S.pend.mode = (S.pend.mode === 'dual') ? 'single' : 'dual';
     if (S.pend.mode === 'dual'){
-      if (!S.pend.cycle) S.pend.cycle = '5h';
-      if (!S.pend.cycle2) S.pend.cycle2 = '주간';
+      S.pend.cycle = '5h';
+      S.pend.cycle2 = '주간';
     }
     paintPend();
   });
