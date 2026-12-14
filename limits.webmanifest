@@ -1,6 +1,6 @@
 {
-  "name": "비서 한도",
-  "short_name": "비서 한도",
+  "name": "AI 사용량",
+  "short_name": "AI 사용량",
   "description": "AI 비서들의 남은 한도와 리셋 시간을 한눈에 — 값은 이 기기 안에만 저장됩니다.",
   "lang": "ko",
   "dir": "ltr",
