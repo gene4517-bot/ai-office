@@ -60,12 +60,12 @@
   }
   :root[data-theme="gold"] .widget{border-color:#2c2513}
 
-  .whead{display:flex; align-items:flex-start; gap:6px; padding:0 5px 10px}
+  .whead{display:flex; align-items:flex-start; gap:6px; padding:0 5px 13px}
   .wtitle{min-width:0}
   .wtitle h1{margin:0; font-size:21px; font-weight:800; letter-spacing:-.7px; line-height:1.15}
-  .wsub{display:block; margin-top:2px; font-size:9.5px; font-weight:700; color:var(--dim2); letter-spacing:.1px}
+  .wsub{display:block; margin-top:2px; font-size:10px; font-weight:700; color:var(--dim2); letter-spacing:.1px}
   .wmeta{margin-left:auto; display:flex; align-items:center; gap:6px; flex:0 0 auto; padding-top:1px}
-  .stamp{font-size:9.5px; font-weight:700; color:var(--dim); white-space:nowrap; letter-spacing:-.15px}
+  .stamp{font-size:10.5px; font-weight:700; color:var(--dim); white-space:nowrap; letter-spacing:-.15px}
   .icobtn{
     width:27px; height:27px; flex:0 0 auto; display:grid; place-items:center; cursor:pointer;
     border:1px solid var(--line); background:var(--chip); color:var(--txt2);
@@ -74,7 +74,7 @@
   .icobtn:active{transform:scale(.94)}
   #addBtn{font-size:16px; font-weight:700}
 
-  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px 2px}
+  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px 2px}
 
   .cell{
     display:flex; flex-direction:column; align-items:center; gap:0; min-width:0;
@@ -91,19 +91,19 @@
   .trk{stroke:var(--track)}
   .prg{transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1)}
   .pct{
-    position:relative; font-size:19px; font-weight:800; letter-spacing:-1.1px; line-height:1;
+    position:relative; font-size:21px; font-weight:800; letter-spacing:-1.1px; line-height:1;
     font-variant-numeric:tabular-nums; color:var(--txt); white-space:nowrap;
   }
   .pct i{font-style:normal; font-size:.72em; font-weight:800; letter-spacing:-.4px; margin-left:.5px}
-  .pct.sm{font-size:16.5px}
+  .pct.sm{font-size:18px}
   .pct.unk{color:var(--dim2)}
 
-  .nm{font-size:12.5px; font-weight:800; letter-spacing:-.3px; line-height:1.25; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .nm{font-size:13px; font-weight:800; letter-spacing:-.3px; line-height:1.25; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .dls{margin-top:2px; display:flex; flex-direction:column; align-items:center; gap:1px}
-  .dl{font-size:10.5px; font-weight:600; color:var(--txt2); line-height:1.3; white-space:nowrap}
+  .dl{font-size:11px; font-weight:600; color:var(--txt2); line-height:1.3; white-space:nowrap}
   .dl b{font-weight:700; font-variant-numeric:tabular-nums}
-  .memo{font-size:9.5px; font-weight:600; color:var(--dim2); line-height:1.3; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .rst{margin-top:3px; font-size:9.5px; font-weight:600; color:var(--dim); line-height:1.3; white-space:nowrap; letter-spacing:-.3px}
+  .memo{font-size:10px; font-weight:600; color:var(--dim2); line-height:1.3; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rst{margin-top:3px; font-size:10px; font-weight:600; color:var(--dim); line-height:1.3; white-space:nowrap; letter-spacing:-.3px}
   .rst.none{color:var(--dim2); opacity:.75}
 
   .empty{
@@ -205,18 +205,18 @@
 
   @media (max-width:360px){
     :root{--rs:80px}
-    .pct{font-size:17px}
-    .nm{font-size:11.5px}
-    .dl{font-size:10px}
-    .rst{font-size:9px}
+    .pct{font-size:19px}
+    .nm{font-size:12px}
+    .dl{font-size:10.5px}
+    .rst{font-size:9.5px}
     .wtitle h1{font-size:19px}
   }
   @media (min-width:420px){
-    :root{--rs:96px}
-    .pct{font-size:21px}
-    .nm{font-size:13px}
-    .dl{font-size:11px}
-    .rst{font-size:10px}
+    :root{--rs:98px}
+    .pct{font-size:23px}
+    .nm{font-size:13.5px}
+    .dl{font-size:11.5px}
+    .rst{font-size:10.5px}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important}
@@ -489,7 +489,7 @@
   function defaults(){
     var now = Date.now();
     return [
-      { id:'haei',     name:'해이',    full:'해이 (피클)', color:'#22c55e', mode:'single', cycle:'일일', cycle2:'', rem:100, rem2:null, at:now, resetAt:nextDailyKST(PICKLE_H), auto:true,  memo:'매일 04:00 자동 리셋', builtin:true },
+      { id:'haei',     name:'해이',    full:'해이 (피클)', color:'#22c55e', mode:'single', cycle:'일일', cycle2:'', rem:100, rem2:null, at:now, resetAt:nextDailyKST(PICKLE_H), auto:true,  memo:'', builtin:true },
       { id:'muse',     name:'Muse',    full:'Muse (달이)', color:'#7c5cff', mode:'single', cycle:'주간', cycle2:'', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'시트 협업', builtin:true },
       { id:'claude',   name:'Claude',  full:'Claude',      color:'#e67746', mode:'dual',   cycle:'5h',   cycle2:'주간', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'', builtin:true },
       { id:'chatgpt',  name:'GPT',     full:'ChatGPT',     color:'#10a37f', mode:'dual',   cycle:'5h',   cycle2:'주간', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'', builtin:true },
@@ -523,7 +523,7 @@
       at: (typeof x.at === 'number' && x.at > 0) ? x.at : 0,
       resetAt: (typeof x.resetAt === 'number' && x.resetAt > 0) ? x.resetAt : null,
       auto: !!x.auto,
-      memo: String(x.memo || '').slice(0, 40),
+      memo: (id === 'haei' && /자동 리셋/.test(String(x.memo || ''))) ? '' : String(x.memo || '').slice(0, 40),
       builtin: !!x.builtin
     };
   }
@@ -596,9 +596,9 @@
   }
 
   /* ---------- 링 그리기 ---------- */
-  var R_SINGLE = 40, SW_SINGLE = 10.5;
-  var R_OUT = 45.5, SW_OUT = 6.2;
-  var R_IN = 31.5, SW_IN = 7.4;
+  var R_SINGLE = 40, SW_SINGLE = 12;
+  var R_OUT = 46, SW_OUT = 7;
+  var R_IN = 31.5, SW_IN = 8;
 
   function arc(r, sw, pct, color, delay){
     var C = 2 * Math.PI * r;
