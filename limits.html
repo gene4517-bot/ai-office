@@ -623,6 +623,7 @@
         S.refs[el.getAttribute('data-id')] = {
           el: el,
           t: el.querySelector('.rt .t'),
+          lb: el.querySelector('.rt .lb'),
           rd: el.querySelector('.rt .rd'),
           up: el.querySelector('.rt .up')
         };
@@ -652,15 +653,15 @@
   function tick(){
     var now = Date.now(), changed = false;
 
-    /* 해이처럼 자동 리셋인 비서는 리셋 시각이 지나면 100%로 채움 */
+    /* 해이처럼 자동 리셋인 비서는 리셋 시각이 지나면 100%로 채우고 다음 04:00으로 맞춤 */
     S.items.forEach(function(it){
       if (!it.auto) return;
-      if (!it.resetAt){ it.resetAt = nextDailyKST(PICKLE_H); changed = true; }
-      var guard = 0;
-      while (it.resetAt <= now && guard++ < 500){
-        it.rem = 100; it.at = now; it.resetAt += DAY; changed = true;
+      var nb = nextDailyKST(PICKLE_H);
+      if (it.rem == null || (it.resetAt && it.resetAt <= now)){
+        if (it.rem !== 100){ it.rem = 100; it.at = now; changed = true; }
       }
-      if (it.rem == null){ it.rem = 100; it.at = now; changed = true; }
+      if (it.resetAt !== nb){ it.resetAt = nb; changed = true; }
+      if (it.at === 0){ it.at = now; changed = true; }
     });
     if (changed){ save(); render(); return; }
 
@@ -673,6 +674,7 @@
           var left = it.resetAt - now;
           r.t.textContent = left > 0 ? fmtLeft(left) : '지남';
           if (r.rd) r.rd.classList.toggle('past', left <= 0);
+          if (r.lb) r.lb.textContent = left > 0 ? '리셋까지' : '리셋 시각';
         }
       }
       if (r.up) r.up.textContent = (it.rem == null) ? '갱신 기록 없음' : '갱신 ' + relTime(it.at);
