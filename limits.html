@@ -528,6 +528,7 @@
       at: (typeof x.at === 'number' && x.at > 0) ? x.at : 0,
       resetAt: (typeof x.resetAt === 'number' && x.resetAt > 0) ? x.resetAt : null,
       auto: !!x.auto,
+      preset: (['d4','5h','24h','7d','at','none'].indexOf(x.preset) >= 0) ? x.preset : null,
       memo: (LEGACY_MEMO.indexOf(String(x.memo || '')) >= 0) ? '' : String(x.memo || '').slice(0, 40),
       builtin: !!x.builtin
     };
@@ -800,7 +801,7 @@
     var it = findItem(id);
     if (!it) return;
     S.edit = id;
-    S.preset = null;
+    S.preset = (it.preset && (!it.resetAt || it.resetAt > Date.now())) ? it.preset : null;
     S.pend = {
       mode: it.mode, cycle: it.cycle, cycle2: it.cycle2,
       rem: it.rem, rem2: it.rem2,
@@ -878,7 +879,7 @@
       id: newId(), name: name.slice(0, 14), full: name.slice(0, 14), color: A.color,
       mode: A.mode, cycle: A.mode === 'dual' ? '5h' : A.cycle, cycle2: A.mode === 'dual' ? '주간' : '',
       rem: rem, rem2: rem2, at: (rem == null && rem2 == null) ? 0 : now,
-      resetAt: resetAt, auto: auto, memo: ($('#adMemo').value || '').trim().slice(0, 40), builtin: false
+      resetAt: resetAt, auto: auto, preset: A.preset, memo: ($('#adMemo').value || '').trim().slice(0, 40), builtin: false
     }));
     S.updatedAt = now;
     save(); render(); hideSheet($('#add'));
@@ -982,6 +983,7 @@
     it.cycle2 = (it.mode === 'dual') ? (S.pend.cycle2 || '주간') : '';
     it.resetAt = S.pend.resetAt || null;
     it.auto = !!S.pend.auto;
+    it.preset = S.preset || (it.auto ? 'd4' : (it.resetAt ? 'at' : 'none'));
     it.memo = (($('#shMemo').value || '').trim()).slice(0, 40);
     it.at = (it.rem == null && it.rem2 == null) ? 0 : Date.now();
     S.updatedAt = Date.now();
