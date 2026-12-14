@@ -782,17 +782,19 @@
     return 'at';
   }
   function paintPresets(){
-    var g = presetGuess(S.pend);
+    var g = S.preset || presetGuess(S.pend);
     $$('#shPresets button').forEach(function(b){
       b.classList.toggle('on', b.getAttribute('data-p') === g);
     });
     $('#shAtRow').hidden = (g !== 'at');
+    if (g === 'at' && S.pend.resetAt) $('#shAt').value = toLocalInput(S.pend.resetAt);
   }
 
   function openSheet(id){
     var it = findItem(id);
     if (!it) return;
     S.edit = id;
+    S.preset = null;
     S.pend = {
       mode: it.mode, cycle: it.cycle, cycle2: it.cycle2,
       rem: it.rem, rem2: it.rem2,
@@ -942,6 +944,7 @@
     var b = e.target.closest ? e.target.closest('button[data-p]') : null;
     if (!b) return;
     var p = b.getAttribute('data-p'), now = Date.now();
+    S.preset = p;
     if (p === 'd4'){ S.pend.resetAt = nextDailyKST(PICKLE_H); S.pend.auto = true; }
     else if (p === '5h'){ S.pend.resetAt = now + 5 * 3600000; S.pend.auto = false; }
     else if (p === '24h'){ S.pend.resetAt = now + DAY; S.pend.auto = false; }
@@ -958,7 +961,7 @@
     var v = this.value;
     if (!v) return;
     var ts = new Date(v).getTime();
-    if (isFinite(ts)){ S.pend.resetAt = ts; S.pend.auto = false; paintInfo(); }
+    if (isFinite(ts)){ S.pend.resetAt = ts; S.pend.auto = false; S.preset = 'at'; paintPresets(); paintInfo(); }
   });
 
   $('#shDel').addEventListener('click', armDelete);
