@@ -6,7 +6,7 @@
 <title>📊 AI 사용량 · gene</title>
 <meta name="robots" content="noindex, nofollow">
 <meta id="themeColor" name="theme-color" content="#f3f4f6">
-<meta name="description" content="AI 비서들의 남은 한도를 원형 링 위젯으로 한눈에 — 값은 이 기기 안에만 저장됩니다.">
+<meta name="description" content="AI 비서별로 지금까지 쓴 양(%)을 원형 링 위젯으로 한눈에 — 리셋되면 0%부터 다시 차오릅니다. 값은 이 기기 안에만 저장됩니다.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -230,11 +230,11 @@
 <body>
 
 <div class="app">
-  <section class="widget" aria-label="AI 비서 한도 위젯">
+  <section class="widget" aria-label="AI 비서 사용량 위젯">
     <header class="whead">
       <div class="wtitle">
         <h1>AI 사용량</h1>
-        <span class="wsub">비서별 남은 한도</span>
+        <span class="wsub">비서별 사용한 양</span>
       </div>
       <div class="wmeta">
         <span class="stamp" id="stamp">기준 —</span>
@@ -246,7 +246,7 @@
   </section>
 
   <p class="foot">
-    링을 탭하면 지금 값을 바로 고칠 수 있어요 · 값은 이 폰에만 저장돼요
+    링을 탭하면 지금 쓴 양을 바로 고칠 수 있어요 · 0%는 리셋 직후, 100%는 다 쓴 상태 · 값은 이 폰에만 저장돼요
     <span class="flinks"><a href="./index.html">🏢 지휘실</a><a href="./room.html">🤝 회의실</a></span>
     <br><button type="button" id="wipeBtn">전체 초기화</button>
   </p>
@@ -254,7 +254,7 @@
 
 <div class="scrim" id="scrim"></div>
 
-<!-- 한도 수정 시트 -->
+<!-- 사용량 수정 시트 -->
 <div class="sheet" id="sh" role="dialog" aria-modal="true" aria-labelledby="shName">
   <div class="sh-head">
     <div>
@@ -266,10 +266,10 @@
   <div class="sh-body">
     <div class="hero">
       <div class="prev" id="shPrev"></div>
-      <div class="big"><b id="shPct">—</b><span class="pc">%</span><span class="cap" id="shPctCap">남은 한도</span></div>
+      <div class="big"><b id="shPct">—</b><span class="pc">%</span><span class="cap" id="shPctCap">사용한 양</span></div>
     </div>
 
-    <div class="lbl" id="shMainLbl">일일 남은 한도</div>
+    <div class="lbl" id="shMainLbl">일일 사용한 양</div>
     <div class="chips q" id="shQuick" role="group" aria-label="빠른 설정">
       <button type="button" data-q="0">0</button>
       <button type="button" data-q="25">25</button>
@@ -277,11 +277,11 @@
       <button type="button" data-q="75">75</button>
       <button type="button" data-q="100">100</button>
     </div>
-    <input type="range" id="shRange" min="0" max="100" step="1" value="0" aria-label="메인 남은 한도 퍼센트">
+    <input type="range" id="shRange" min="0" max="100" step="1" value="0" aria-label="메인 사용한 양 퍼센트">
     <div class="numrow"><input type="number" id="shNum" min="0" max="100" step="1" inputmode="numeric" placeholder="0 ~ 100"><span>%</span><span style="margin-left:auto; color:var(--dim2); font-size:10px">비우면 ?</span></div>
 
     <div id="shSecBlock" hidden>
-      <div class="lbl">주간 남은 한도 <span class="sub" id="shSecLbl">보조 링 · 안쪽</span></div>
+      <div class="lbl">주간 사용한 양 <span class="sub" id="shSecLbl">보조 링 · 안쪽</span></div>
       <div class="chips q" id="shQuick2" role="group" aria-label="주간 빠른 설정">
         <button type="button" data-q="0">0</button>
         <button type="button" data-q="25">25</button>
@@ -289,11 +289,11 @@
         <button type="button" data-q="75">75</button>
         <button type="button" data-q="100">100</button>
       </div>
-      <input type="range" id="shRange2" min="0" max="100" step="1" value="0" aria-label="주간 남은 한도 퍼센트">
+      <input type="range" id="shRange2" min="0" max="100" step="1" value="0" aria-label="주간 사용한 양 퍼센트">
       <div class="numrow"><input type="number" id="shNum2" min="0" max="100" step="1" inputmode="numeric" placeholder="0 ~ 100"><span>%</span><span style="margin-left:auto; color:var(--dim2); font-size:10px">비우면 ?</span></div>
     </div>
 
-    <button type="button" class="linkbtn" id="shModeBtn">＋ 이중 한도 추가 (5시간 + 주간 링)</button>
+    <button type="button" class="linkbtn" id="shModeBtn">＋ 이중 링 추가 (5시간 + 주간)</button>
 
     <div class="lbl">리셋 시각</div>
     <div class="chips" id="shPresets">
@@ -335,7 +335,7 @@
     <div class="lbl">이름 색</div>
     <div class="sw" id="adColors"></div>
 
-    <div class="lbl">한도 개수</div>
+    <div class="lbl">링 개수</div>
     <div class="chips" id="adMode">
       <button type="button" data-m="single" class="on">하나</button>
       <button type="button" data-m="dual">두 개 (5시간 + 주간)</button>
@@ -351,10 +351,10 @@
       </div>
     </div>
 
-    <div class="lbl">지금 남은 한도 (선택)</div>
+    <div class="lbl">지금 사용한 양 (선택)</div>
     <div class="numrow"><input type="number" id="adRem" min="0" max="100" step="1" inputmode="numeric" placeholder="비우면 ?"><span>%</span></div>
     <div id="adRem2Block" hidden>
-      <div class="lbl">주간 남은 한도 (선택)</div>
+      <div class="lbl">주간 사용한 양 (선택)</div>
       <div class="numrow"><input type="number" id="adRem2" min="0" max="100" step="1" inputmode="numeric" placeholder="비우면 ?"><span>%</span></div>
     </div>
 
@@ -387,8 +387,8 @@
   </div>
   <div class="sh-body">
     <p class="tx">
-      모든 비서의 남은 한도·메모·리셋 시각을 지우고 처음 상태로 되돌려요.<br>
-      <b>해이의 매일 04:00 자동 리셋</b>은 그대로 살아 있고, 직접 추가한 비서도 지워집니다.<br>
+      모든 비서의 사용한 양·메모·리셋 시각을 지우고 처음 상태로 되돌려요.<br>
+      <b>해이의 매일 04:00 자동 리셋</b>은 그대로 살아 있고(리셋되면 0%), 직접 추가한 비서도 지워집니다.<br>
       이 기기 안의 기록만 지우고 다른 곳에는 아무 영향이 없어요.
     </p>
   </div>
@@ -494,13 +494,13 @@
   function defaults(){
     var now = Date.now();
     return [
-      { id:'haei',     name:'해이',    full:'해이 (피클)', color:'#22c55e', mode:'single', cycle:'일일', cycle2:'', rem:100, rem2:null, at:now, resetAt:nextDailyKST(PICKLE_H), auto:true,  memo:'', builtin:true },
-      { id:'muse',     name:'Muse',    full:'Muse (달이)', color:'#7c5cff', mode:'single', cycle:'주간', cycle2:'', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'시트 협업', builtin:true },
-      { id:'claude',   name:'Claude',  full:'Claude',      color:'#e67746', mode:'dual',   cycle:'5h',   cycle2:'주간', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'', builtin:true },
-      { id:'chatgpt',  name:'GPT',     full:'ChatGPT',     color:'#10a37f', mode:'dual',   cycle:'5h',   cycle2:'주간', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'', builtin:true },
-      { id:'gemini',   name:'Gemini',  full:'Gemini',      color:'#3b82f6', mode:'single', cycle:'일일', cycle2:'', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'', builtin:true },
-      { id:'instinct', name:'인스팅트', full:'인스팅트',    color:'#ec4899', mode:'single', cycle:'일일', cycle2:'', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'문자 비서', builtin:true },
-      { id:'grok',     name:'Grok',    full:'Grok',        color:'#111827', mode:'single', cycle:'일일', cycle2:'', rem:null, rem2:null, at:0, resetAt:null, auto:false, memo:'X 무료', builtin:true }
+      { id:'haei',     name:'해이',    full:'해이 (피클)', color:'#22c55e', mode:'single', cycle:'일일', cycle2:'', used:0, used2:null, at:now, resetAt:nextDailyKST(PICKLE_H), auto:true,  memo:'', builtin:true },
+      { id:'muse',     name:'Muse',    full:'Muse (달이)', color:'#7c5cff', mode:'single', cycle:'주간', cycle2:'', used:null, used2:null, at:0, resetAt:null, auto:false, memo:'시트 협업', builtin:true },
+      { id:'claude',   name:'Claude',  full:'Claude',      color:'#e67746', mode:'dual',   cycle:'5h',   cycle2:'주간', used:null, used2:null, at:0, resetAt:null, auto:false, memo:'', builtin:true },
+      { id:'chatgpt',  name:'GPT',     full:'ChatGPT',     color:'#10a37f', mode:'dual',   cycle:'5h',   cycle2:'주간', used:null, used2:null, at:0, resetAt:null, auto:false, memo:'', builtin:true },
+      { id:'gemini',   name:'Gemini',  full:'Gemini',      color:'#3b82f6', mode:'single', cycle:'일일', cycle2:'', used:null, used2:null, at:0, resetAt:null, auto:false, memo:'', builtin:true },
+      { id:'instinct', name:'인스팅트', full:'인스팅트',    color:'#ec4899', mode:'single', cycle:'일일', cycle2:'', used:null, used2:null, at:0, resetAt:null, auto:false, memo:'문자 비서', builtin:true },
+      { id:'grok',     name:'Grok',    full:'Grok',        color:'#111827', mode:'single', cycle:'일일', cycle2:'', used:null, used2:null, at:0, resetAt:null, auto:false, memo:'X 무료', builtin:true }
     ];
   }
 
@@ -515,6 +515,10 @@
     var cyc2 = String(x.cycle2 || '').slice(0, 6);
     /* 예전(단일 한도) 저장값 → 이중 링으로 옮길 때 라벨 정리 */
     if (!x.mode && DUAL_IDS[id]){ cyc = '5h'; cyc2 = '주간'; }
+    /* v2(남은 한도) → v3(쓴 양): 예전 rem 값을 100 - rem 으로 1회 변환 */
+    var u1 = x.used, u2 = x.used2;
+    if (u1 == null && typeof x['rem'] === 'number' && isFinite(x['rem'])) u1 = 100 - x['rem'];
+    if (u2 == null && typeof x['rem2'] === 'number' && isFinite(x['rem2'])) u2 = 100 - x['rem2'];
     return {
       id: id,
       name: name,
@@ -523,8 +527,8 @@
       mode: mode,
       cycle: cyc || (mode === 'dual' ? '5h' : '일일'),
       cycle2: cyc2 || (mode === 'dual' ? '주간' : ''),
-      rem: clampPct(x.rem),
-      rem2: (mode === 'dual') ? clampPct(x.rem2) : null,
+      used: clampPct(u1),
+      used2: (mode === 'dual') ? clampPct(u2) : null,
       at: (typeof x.at === 'number' && x.at > 0) ? x.at : 0,
       resetAt: (typeof x.resetAt === 'number' && x.resetAt > 0) ? x.resetAt : null,
       auto: !!x.auto,
@@ -543,14 +547,16 @@
     if (d && Array.isArray(d.items) && d.items.length){
       S.items = d.items.map(norm);
       S.updatedAt = (typeof d.at === 'number' && d.at > 0) ? d.at : Date.now();
+      if (d.v !== 3) save();   /* 옛 '남은 한도' 값 → '쓴 양'으로 1회 변환해 v:3으로 다시 저장 */
     } else {
       var items = defaults();
       var r = readJSON(ROOM_KEY);
       if (r && r.items && r.edited === true){
         items.forEach(function(it){
           var v = r.items[it.id];
-          if (v && typeof v.rem === 'number' && isFinite(v.rem)){
-            it.rem = clampPct(v.rem);
+          /* airoom.usage.v1 은 '남은 한도' 기준이므로 쓴 양(100 - rem)으로 변환해 받아옵니다 */
+          if (v && typeof v['rem'] === 'number' && isFinite(v['rem'])){
+            it.used = clampPct(100 - v['rem']);
             if (typeof v.at === 'number' && v.at > 0) it.at = v.at;
             if (!it.auto && typeof v.resetAt === 'number' && v.resetAt > 0) it.resetAt = v.resetAt;
           }
@@ -566,7 +572,7 @@
 
   function save(){
     try {
-      localStorage.setItem(KEY, JSON.stringify({ v:2, items:S.items, at:S.updatedAt || Date.now() }));
+      localStorage.setItem(KEY, JSON.stringify({ v:3, items:S.items, at:S.updatedAt || Date.now() }));
     } catch (e) {
       toast('저장 공간이 부족해요 — 브라우저 저장 설정을 확인해 주세요');
     }
@@ -580,7 +586,8 @@
       if (!d.items || typeof d.items !== 'object') d.items = {};
       S.items.forEach(function(it){
         if (ROOM_IDS.indexOf(it.id) < 0) return;
-        d.items[it.id] = { rem: it.rem, at: it.at || Date.now(), resetAt: it.resetAt || null };
+        /* 회의실은 '남은 한도' 기준이라 100 - 쓴 양 으로 되돌려 기록 */
+        d.items[it.id] = { rem: (it.used == null ? null : Math.round((100 - it.used) * 10) / 10), at: it.at || Date.now(), resetAt: it.resetAt || null };
       });
       d.edited = true; d.seeded = true;
       localStorage.setItem(ROOM_KEY, JSON.stringify(d));
@@ -624,10 +631,10 @@
     var dual = o.mode === 'dual';
     var s = '<svg viewBox="0 0 100 100" class="rsvg" aria-hidden="true">';
     if (dual){
-      s += track(R_OUT, SW_OUT) + arc(R_OUT, SW_OUT, o.rem, o.color);
-      s += track(R_IN, SW_IN) + arc(R_IN, SW_IN, o.rem2, o.color, 60, true);
+      s += track(R_OUT, SW_OUT) + arc(R_OUT, SW_OUT, o.used, o.color);
+      s += track(R_IN, SW_IN) + arc(R_IN, SW_IN, o.used2, o.color, 60, true);
     } else {
-      s += track(R_SINGLE, SW_SINGLE) + arc(R_SINGLE, SW_SINGLE, o.rem, o.color);
+      s += track(R_SINGLE, SW_SINGLE) + arc(R_SINGLE, SW_SINGLE, o.used, o.color);
     }
     return s + '</svg>';
   }
@@ -637,7 +644,7 @@
     return '<span class="pct' + wide + (cls ? ' ' + cls : '') + '">' + pnum(v) + '<i>%</i></span>';
   }
   function ringHTML(o, small){
-    return '<span class="ring" style="' + (small ? '--rs:' + small + 'px' : '') + '">' + ringSVG(o) + pctHTML(o.rem) + '</span>';
+    return '<span class="ring" style="' + (small ? '--rs:' + small + 'px' : '') + '">' + ringSVG(o) + pctHTML(o.used) + '</span>';
   }
 
   function nameColor(it){
@@ -647,17 +654,17 @@
 
   function dlHTML(it){
     if (it.mode === 'dual'){
-      return '<span class="dl">' + esc(it.cycle || '5h') + ' <b>' + (it.rem == null ? '?' : pnum(it.rem)) + '%</b></span>'
-           + '<span class="dl">' + esc(it.cycle2 || '주간') + ' <b>' + (it.rem2 == null ? '?' : pnum(it.rem2)) + '%</b></span>';
+      return '<span class="dl">' + esc(it.cycle || '5h') + ' <b>' + (it.used == null ? '?' : pnum(it.used)) + '%</b></span>'
+           + '<span class="dl">' + esc(it.cycle2 || '주간') + ' <b>' + (it.used2 == null ? '?' : pnum(it.used2)) + '%</b></span>';
     }
-    return '<span class="dl">' + esc(it.cycle || '일일') + ' <b>' + (it.rem == null ? '?' : pnum(it.rem)) + '%</b></span>';
+    return '<span class="dl">' + esc(it.cycle || '일일') + ' <b>' + (it.used == null ? '?' : pnum(it.used)) + '%</b></span>';
   }
 
   function cellHTML(it){
     var rst = fmtReset(it);
     var aria = it.name + ' ' + (it.mode === 'dual'
-      ? (it.cycle + ' ' + (it.rem == null ? '미입력' : pnum(it.rem) + '퍼센트') + ', ' + it.cycle2 + ' ' + (it.rem2 == null ? '미입력' : pnum(it.rem2) + '퍼센트'))
-      : (it.cycle + ' ' + (it.rem == null ? '미입력' : pnum(it.rem) + '퍼센트')));
+      ? (it.cycle + ' ' + (it.used == null ? '미입력' : pnum(it.used) + '퍼센트') + ', ' + it.cycle2 + ' ' + (it.used2 == null ? '미입력' : pnum(it.used2) + '퍼센트'))
+      : (it.cycle + ' ' + (it.used == null ? '미입력' : pnum(it.used) + '퍼센트')));
     return '<button type="button" class="cell" data-id="' + esc(it.id) + '" aria-label="' + esc(aria + ', 탭해서 수정') + '">'
       + ringHTML(it)
       + '<span class="nm" style="color:' + esc(nameColor(it)) + '">' + esc(it.name) + '</span>'
@@ -683,8 +690,8 @@
     S.items.forEach(function(it){
       if (!it.auto) return;
       var nb = nextDailyKST(PICKLE_H);
-      if ((it.resetAt && it.resetAt <= now) || it.rem == null){
-        if (it.rem !== 100){ it.rem = 100; it.at = now; changed = true; }
+      if ((it.resetAt && it.resetAt <= now) || it.used == null){
+        if (it.used !== 0){ it.used = 0; it.at = now; changed = true; }
       }
       if (it.resetAt !== nb){ it.resetAt = nb; changed = true; }
       if (it.at === 0){ it.at = now; changed = true; }
@@ -733,8 +740,8 @@
   function paintPrev(){
     var p = S.pend, it = findItem(S.edit);
     if (!p || !it) return;
-    var o = { mode:p.mode, rem:p.rem, rem2:p.rem2, color:it.color };
-    $('#shPrev').innerHTML = ringSVG(o) + pctHTML(p.rem);
+    var o = { mode:p.mode, used:p.used, used2:p.used2, color:it.color };
+    $('#shPrev').innerHTML = ringSVG(o) + pctHTML(p.used);
   }
 
   function paintPend(){
@@ -742,24 +749,24 @@
     if (!p) return;
     var dual = p.mode === 'dual';
     $('#shTag').textContent = dual ? (p.cycle || '5h') + ' + ' + (p.cycle2 || '주간') : (p.cycle || '일일');
-    $('#shMainLbl').textContent = dual ? (p.cycle || '5h') + ' 남은 한도 (바깥 링)' : (p.cycle || '일일') + ' 남은 한도';
-    $('#shPct').textContent = (p.rem == null) ? '—' : pnum(p.rem);
-    $('#shPctCap').textContent = (p.rem == null) ? '값 없음' : (p.rem >= 100 ? '가득' : p.rem <= 0 ? '소진' : '남음');
-    $('#shRange').value = (p.rem == null) ? 0 : p.rem;
-    $('#shNum').value = (p.rem == null) ? '' : p.rem;
+    $('#shMainLbl').textContent = dual ? (p.cycle || '5h') + ' 사용한 양 (바깥 링)' : (p.cycle || '일일') + ' 사용한 양';
+    $('#shPct').textContent = (p.used == null) ? '—' : pnum(p.used);
+    $('#shPctCap').textContent = (p.used == null) ? '값 없음' : (p.used >= 100 ? '다 씀' : p.used <= 0 ? '여유' : '사용');
+    $('#shRange').value = (p.used == null) ? 0 : p.used;
+    $('#shNum').value = (p.used == null) ? '' : p.used;
     $$('#shQuick button').forEach(function(b){
-      b.classList.toggle('on', p.rem != null && Number(b.getAttribute('data-q')) === Math.round(p.rem));
+      b.classList.toggle('on', p.used != null && Number(b.getAttribute('data-q')) === Math.round(p.used));
     });
 
     $('#shSecBlock').hidden = !dual;
     if (dual){
-      $('#shRange2').value = (p.rem2 == null) ? 0 : p.rem2;
-      $('#shNum2').value = (p.rem2 == null) ? '' : p.rem2;
+      $('#shRange2').value = (p.used2 == null) ? 0 : p.used2;
+      $('#shNum2').value = (p.used2 == null) ? '' : p.used2;
       $$('#shQuick2 button').forEach(function(b){
-        b.classList.toggle('on', p.rem2 != null && Number(b.getAttribute('data-q')) === Math.round(p.rem2));
+        b.classList.toggle('on', p.used2 != null && Number(b.getAttribute('data-q')) === Math.round(p.used2));
       });
     }
-    $('#shModeBtn').textContent = dual ? '− 한도 하나로 되돌리기' : '＋ 이중 한도 추가 (5시간 + 주간 링)';
+    $('#shModeBtn').textContent = dual ? '− 링 하나로 되돌리기' : '＋ 이중 링 추가 (5시간 + 주간)';
     paintPrev();
     paintInfo();
   }
@@ -768,7 +775,7 @@
     var p = S.pend, el = $('#shInfo');
     if (!p) return;
     if (p.auto){
-      el.innerHTML = '🔁 <b>매일 오전 4:00</b> 자동 리셋 · 지난 리셋은 100%로 채워집니다';
+      el.innerHTML = '🔁 <b>매일 오전 4:00</b> 자동 리셋 · 리셋되면 <b>0%</b>부터 다시 쌓입니다';
       return;
     }
     if (!p.resetAt){
@@ -804,7 +811,7 @@
     S.preset = (it.preset && (!it.resetAt || it.resetAt > Date.now())) ? it.preset : null;
     S.pend = {
       mode: it.mode, cycle: it.cycle, cycle2: it.cycle2,
-      rem: it.rem, rem2: it.rem2,
+      used: it.used, used2: it.used2,
       resetAt: it.resetAt, auto: it.auto, memo: it.memo || ''
     };
     $('#shName').textContent = it.full || it.name;
@@ -873,12 +880,12 @@
     else if (A.preset === '5h'){ resetAt = now + 5 * 3600000; }
     else if (A.preset === '24h'){ resetAt = now + DAY; }
     else if (A.preset === '7d'){ resetAt = now + 7 * DAY; }
-    var rem = clampPct($('#adRem').value);
-    var rem2 = A.mode === 'dual' ? clampPct($('#adRem2').value) : null;
+    var used = clampPct($('#adRem').value);
+    var used2 = A.mode === 'dual' ? clampPct($('#adRem2').value) : null;
     S.items.push(norm({
       id: newId(), name: name.slice(0, 14), full: name.slice(0, 14), color: A.color,
       mode: A.mode, cycle: A.mode === 'dual' ? '5h' : A.cycle, cycle2: A.mode === 'dual' ? '주간' : '',
-      rem: rem, rem2: rem2, at: (rem == null && rem2 == null) ? 0 : now,
+      used: used, used2: used2, at: (used == null && used2 == null) ? 0 : now,
       resetAt: resetAt, auto: auto, preset: A.preset, memo: ($('#adMemo').value || '').trim().slice(0, 40), builtin: false
     }));
     S.updatedAt = now;
@@ -911,29 +918,29 @@
   $('#shQuick').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button[data-q]') : null;
     if (!b) return;
-    S.pend.rem = Number(b.getAttribute('data-q'));
+    S.pend.used = Number(b.getAttribute('data-q'));
     paintPend();
   });
   $('#shQuick2').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button[data-q]') : null;
     if (!b) return;
-    S.pend.rem2 = Number(b.getAttribute('data-q'));
+    S.pend.used2 = Number(b.getAttribute('data-q'));
     paintPend();
   });
   $('#shRange').addEventListener('input', function(){
-    S.pend.rem = Number(this.value);
+    S.pend.used = Number(this.value);
     paintPend();
   });
   $('#shRange2').addEventListener('input', function(){
-    S.pend.rem2 = Number(this.value);
+    S.pend.used2 = Number(this.value);
     paintPend();
   });
   $('#shNum').addEventListener('input', function(){
-    S.pend.rem = clampPct(this.value);
+    S.pend.used = clampPct(this.value);
     paintPend();
   });
   $('#shNum2').addEventListener('input', function(){
-    S.pend.rem2 = clampPct(this.value);
+    S.pend.used2 = clampPct(this.value);
     paintPend();
   });
   $('#shMemo').addEventListener('input', function(){ S.pend.memo = this.value; });
@@ -977,21 +984,21 @@
     var it = findItem(S.edit);
     if (!it) return;
     it.mode = S.pend.mode;
-    it.rem = S.pend.rem;
-    it.rem2 = (it.mode === 'dual') ? S.pend.rem2 : null;
+    it.used = S.pend.used;
+    it.used2 = (it.mode === 'dual') ? S.pend.used2 : null;
     it.cycle = S.pend.cycle || (it.mode === 'dual' ? '5h' : '일일');
     it.cycle2 = (it.mode === 'dual') ? (S.pend.cycle2 || '주간') : '';
     it.resetAt = S.pend.resetAt || null;
     it.auto = !!S.pend.auto;
     it.preset = S.preset || (it.auto ? 'd4' : (it.resetAt ? 'at' : 'none'));
     it.memo = (($('#shMemo').value || '').trim()).slice(0, 40);
-    it.at = (it.rem == null && it.rem2 == null) ? 0 : Date.now();
+    it.at = (it.used == null && it.used2 == null) ? 0 : Date.now();
     S.updatedAt = Date.now();
     save(); render(); hideSheet($('#sh'));
-    var msg = (it.rem == null && it.rem2 == null) ? ' — 값 비움'
+    var msg = (it.used == null && it.used2 == null) ? ' — 값 비움'
       : (it.mode === 'dual')
-        ? ' · ' + (it.cycle || '5h') + ' ' + (it.rem == null ? '?' : pnum(it.rem)) + '% · ' + (it.cycle2 || '주간') + ' ' + (it.rem2 == null ? '?' : pnum(it.rem2)) + '% 저장'
-        : ' · ' + (it.rem == null ? '?' : pnum(it.rem)) + '% 저장';
+        ? ' · ' + (it.cycle || '5h') + ' ' + (it.used == null ? '?' : pnum(it.used)) + '% · ' + (it.cycle2 || '주간') + ' ' + (it.used2 == null ? '?' : pnum(it.used2)) + '% 저장'
+        : ' · ' + (it.used == null ? '?' : pnum(it.used)) + '% 저장';
     toast(it.name + msg);
   });
 
