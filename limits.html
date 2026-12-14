@@ -403,6 +403,7 @@
   'use strict';
 
   var KEY = 'gene.ai.limits.v1';
+  var LEGACY_MEMO = ['매일 04:00 KST 자동 리셋','주간 한도 · 시트 협업','무료 — 세션 5시간 · 주간 7일','무료 티어 한도','Google AI 무료 한도','문자 · WhatsApp 비서','X 무료 한도'];
   var ROOM_KEY = 'airoom.usage.v1';
   var THEME_KEY = 'gene.ai.limits.theme';
   var ROOM_IDS = ['haei','instinct','chatgpt','muse','claude'];
@@ -523,7 +524,7 @@
       at: (typeof x.at === 'number' && x.at > 0) ? x.at : 0,
       resetAt: (typeof x.resetAt === 'number' && x.resetAt > 0) ? x.resetAt : null,
       auto: !!x.auto,
-      memo: (id === 'haei' && /자동 리셋/.test(String(x.memo || ''))) ? '' : String(x.memo || '').slice(0, 40),
+      memo: (LEGACY_MEMO.indexOf(String(x.memo || '')) >= 0) ? '' : String(x.memo || '').slice(0, 40),
       builtin: !!x.builtin
     };
   }
@@ -600,11 +601,12 @@
   var R_OUT = 46, SW_OUT = 7;
   var R_IN = 31.5, SW_IN = 8;
 
-  function arc(r, sw, pct, color, delay){
+  function arc(r, sw, pct, color, delay, faint){
     var C = 2 * Math.PI * r;
     var p = (pct == null) ? 0 : Math.max(0, Math.min(100, pct));
     var off = C * (1 - p / 100);
     return '<circle class="prg" cx="50" cy="50" r="' + r + '" stroke-width="' + sw + '" stroke="' + color + '"'
+      + (faint ? ' stroke-opacity=".45"' : '')
       + ' stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"'
       + ' stroke-linecap="round" transform="rotate(-90 50 50)"'
       + (delay ? ' style="transition-delay:' + delay + 'ms"' : '') + '/>';
@@ -618,7 +620,7 @@
     var s = '<svg viewBox="0 0 100 100" class="rsvg" aria-hidden="true">';
     if (dual){
       s += track(R_OUT, SW_OUT) + arc(R_OUT, SW_OUT, o.rem, o.color);
-      s += track(R_IN, SW_IN) + arc(R_IN, SW_IN, o.rem2, o.color, 60);
+      s += track(R_IN, SW_IN) + arc(R_IN, SW_IN, o.rem2, o.color, 60, true);
     } else {
       s += track(R_SINGLE, SW_SINGLE) + arc(R_SINGLE, SW_SINGLE, o.rem, o.color);
     }
@@ -980,7 +982,11 @@
     it.at = (it.rem == null && it.rem2 == null) ? 0 : Date.now();
     S.updatedAt = Date.now();
     save(); render(); hideSheet($('#sh'));
-    toast(it.name + ((it.rem == null && it.rem2 == null) ? ' — 값 비움' : ' · ' + (it.rem == null ? '?' : pnum(it.rem)) + '% 저장'));
+    var msg = (it.rem == null && it.rem2 == null) ? ' — 값 비움'
+      : (it.mode === 'dual')
+        ? ' · ' + (it.cycle || '5h') + ' ' + (it.rem == null ? '?' : pnum(it.rem)) + '% · ' + (it.cycle2 || '주간') + ' ' + (it.rem2 == null ? '?' : pnum(it.rem2)) + '% 저장'
+        : ' · ' + (it.rem == null ? '?' : pnum(it.rem)) + '% 저장';
+    toast(it.name + msg);
   });
 
   $('#addBtn').addEventListener('click', openAdd);
