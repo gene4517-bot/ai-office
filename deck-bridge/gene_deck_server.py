@@ -506,31 +506,39 @@ def _media_worker():
         time.sleep(2.5)
 
 
-def _get_vol_ctl():
-    global _vol_ctl, _vol_tried
-    if _vol_ctl is not None or _vol_tried:
-        return _vol_ctl
-    _vol_tried = True
+def _vol_with(fn):
+    """COM 은 스레드마다 초기화가 필요하므로 요청 스레드 안에서 볼륨 컨트롤을 만들고 fn(ctl) 실행."""
+    if not IS_WIN:
+        return None
+    comtypes = None
     try:
+        import comtypes
+        try:
+            comtypes.CoInitialize()
+        except Exception:
+            pass
         from ctypes import cast, POINTER
         from comtypes import CLSCTX_ALL
         from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume  # type: ignore
         dev = AudioUtilities.GetSpeakers()
         itf = dev.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
-        _vol_ctl = cast(itf, POINTER(IAudioEndpointVolume))
+        ctl = cast(itf, POINTER(IAudioEndpointVolume))
+        return fn(ctl)
     except Exception:
-        _vol_ctl = None
-    return _vol_ctl
+        return None
+    finally:
+        if comtypes is not None:
+            try:
+                comtypes.CoUninitialize()
+            except Exception:
+                pass
 
 
 def volume_info():
-    ctl = _get_vol_ctl()
-    if ctl is None:
-        return {"percent": None, "muted": None}
-    try:
+    def _f(ctl):
         return {"percent": round(float(ctl.GetMasterVolumeLevelScalar()) * 100.0), "muted": bool(ctl.GetMute())}
-    except Exception:
-        return {"percent": None, "muted": None}
+    v = _vol_with(_f)
+    return v if v is not None else {"percent": None, "muted": None}
 
 
 def mic_muted():
@@ -659,17 +667,13 @@ def _send_media_key(op):
 
 
 def _set_volume(percent, muted=None):
-    ctl = _get_vol_ctl()
-    if ctl is None:
-        return False
-    try:
+    def _f(ctl):
         if percent is not None:
             ctl.SetMasterVolumeLevelScalar(_clamp(percent, 0, 100) / 100.0, None)
         if muted is not None:
             ctl.SetMute(bool(muted), None)
         return True
-    except Exception:
-        return False
+    return bool(_vol_with(_f))
 
 
 def _set_mic_muted(muted):
