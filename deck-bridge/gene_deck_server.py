@@ -908,6 +908,11 @@ class Handler(BaseHTTPRequestHandler):
         self._cors()
         self.end_headers()
         self.wfile.write(body)
+        try:
+            self.wfile.flush()
+        except Exception:
+            pass
+        _trim_memory()  # 응답을 다 보낸 뒤 작업 집합 반납
 
     def _html(self, text, code=200):
         body = text.encode("utf-8")
