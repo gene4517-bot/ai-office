@@ -679,6 +679,14 @@ var ICONS={
   naver:'<span class="ti t-text" style="background:#03c75a;color:#fff"><b>N</b></span>',
   etc:'<span class="ti" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)"><svg viewBox="0 0 48 48"><path d="M24 9 L38.5 39 H31 L24 24.5 L17 39 H9.5 Z" fill="#fff"/><path d="M19 30.5h10l2.2 4.5H16.8z" fill="#bfdbfe"/></svg></span>',
 
+  fifa16:'<span class="ti t-text col" style="background:linear-gradient(135deg,#16a34a,#065f46);color:#fff"><b style="font-size:calc(var(--isz)*.26);letter-spacing:.3px">FIFA</b><i style="font-size:calc(var(--isz)*.36);letter-spacing:0">16</i></span>',
+  fifa98:'<span class="ti t-text col" style="background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff"><b style="font-size:calc(var(--isz)*.26);letter-spacing:.3px">FIFA</b><i style="font-size:calc(var(--isz)*.36);letter-spacing:0">98</i></span>',
+  starcraft:'<span class="ti t-text col" style="background:linear-gradient(135deg,#4c1d95,#140c2c);color:#fde68a"><b style="font-size:calc(var(--isz)*.29);letter-spacing:.4px">STAR</b><i style="font-size:calc(var(--isz)*.165);letter-spacing:.2px;color:#c4b5fd">CRAFT</i></span>',
+  chrome:'<span class="ti" style="background:#fff"><svg viewBox="0 0 48 48"><path d="M24 24 L24 5 A19 19 0 0 1 40.45 33.5 Z" fill="#ea4335"/><path d="M24 24 L40.45 33.5 A19 19 0 0 1 7.55 33.5 Z" fill="#fbbc05"/><path d="M24 24 L7.55 33.5 A19 19 0 0 1 24 5 Z" fill="#34a853"/><circle cx="24" cy="24" r="9.2" fill="#fff"/><circle cx="24" cy="24" r="7.2" fill="#4285f4"/></svg></span>',
+  notion:'<span class="ti" style="background:#fff"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="4.5" fill="#fff" stroke="#111827" stroke-width="2.6"/><path d="M16.5 33.5V15.5l15 18V15.5" fill="none" stroke="#111827" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg></span>',
+  threads:'<span class="ti t-text" style="background:#0a0a0c;color:#fff"><b style="font-size:calc(var(--isz)*.5);font-weight:900">@</b></span>',
+  welaaa:'<span class="ti t-text" style="background:linear-gradient(135deg,#8b5cf6,#4f46e5);color:#fff"><b style="font-size:calc(var(--isz)*.44);letter-spacing:-.5px">W</b></span>',
+
   sky:'<span class="ti" style="background:linear-gradient(135deg,#38bdf8,#6366f1)"><svg viewBox="0 0 48 48" fill="#fff"><path opacity=".95" d="M13 32a7 7 0 0 1 .5-14A10 10 0 0 1 33 17.5a7.2 7.2 0 0 1 2 14.5z"/><path d="M24 20v10m0-10-4.4 4.4M24 20l4.4 4.4" stroke="#0369a1" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
   aigo:'<span class="ti t-text mid" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff"><b>AI</b></span>',
   claude:'<span class="ti" style="background:linear-gradient(135deg,#e08a68,#c96442)"><svg viewBox="0 0 48 48" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M24 11v26M12.7 17.5l22.6 13M35.3 17.5l-22.6 13"/></svg></span>',
@@ -698,21 +706,21 @@ var ICONS={
 
 /* ---------------- tile data ---------------- */
 var MAIN_TILES=[
-  {name:'3ds Max', icon:'max3', app:'3dsmax'},
-  {name:'Blender', icon:'blender', app:'blender'},
-  {name:'Photoshop', icon:'ps', app:'photoshop'},
-  {name:'Paint', icon:'pt', app:'paintdotnet'},
-  {name:'Design', icon:'ds', app:'affinitydesigner'},
-  {name:'Epic Games', icon:'epic', app:'epicgames'},
-  {name:'Steam', icon:'steam', app:'steam'},
-  {name:'Discord', icon:'discord', app:'discord', url:'https://discord.com/app'},
-  {name:'KakaoTalk', icon:'kakao', app:'kakaotalk'},
-  {name:'ChatGPT', icon:'chatgpt', url:'https://chatgpt.com'},
-  {name:'YouTube', icon:'youtube', url:'https://www.youtube.com'},
-  {name:'Instagram', icon:'instagram', url:'https://www.instagram.com'},
-  {name:'Edge', icon:'edge', app:'msedge'},
-  {name:'NAVER', icon:'naver', url:'https://www.naver.com'},
-  {name:'기타', icon:'etc', tab:'system'}
+  {name:'피파 16', icon:'fifa16', app:'fifa16'},
+  {name:'피파 98', icon:'fifa98', app:'fifa98'},
+  {name:'스타크래프트', icon:'starcraft', app:'starcraft'},
+  {name:'크롬', icon:'chrome', app:'chrome'},
+  {name:'YouTube', icon:'youtube', app:'youtube', url:'https://www.youtube.com'},
+  {name:'노션', icon:'notion', app:'notion', url:'https://www.notion.so'},
+  {name:'ChatGPT', icon:'chatgpt', app:'chatgpt', url:'https://chatgpt.com'},
+  {name:'Claude', icon:'claude', app:'claude', url:'https://claude.ai'},
+  {name:'Opensky', icon:'sky', app:'opensky'},
+  {name:'MuseLink', icon:'muse', app:'muselink'},
+  {name:'NAVER', icon:'naver', app:'naver', url:'https://www.naver.com'},
+  {name:'Instagram', icon:'instagram', app:'instagram', url:'https://www.instagram.com'},
+  {name:'스레드', icon:'threads', app:'threads', url:'https://www.threads.com'},
+  {name:'윌라', icon:'welaaa', app:'welaaa', url:'https://www.welaaa.com'},
+  {name:'AI:GO', icon:'aigo', app:'aigo'}
 ];
 var SYS_TILES=[
   {name:'Opensky', icon:'sky', app:'opensky'},
@@ -734,7 +742,6 @@ var SYS_TILES=[
 var QUICK=[
   {id:'downloads', label:'다운로드', path:'downloads', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'},
   {id:'notepad', label:'메모장', app:'notepad', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'},
-  {id:'calc', label:'계산기', app:'calc', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>'},
   {id:'taskmgr', label:'작업관리자', app:'taskmgr', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18V6h16v12z"/><path d="M7 14l3-5 2.5 4 2-2.5L17 14"/></svg>'},
   {id:'mic', label:'마이크끄기', mic:true, icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>'},
   {id:'power', label:'전원끄기', power:true, danger:true, icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8M6.5 6.8a8 8 0 1 0 11 0"/></svg>'}
@@ -852,13 +859,14 @@ function applyStats(s){
   }
 
   var m=s.media||{}, mv=s.volume||{};
-  mediaState.playing=m.playing!==false;
+  var hasMedia=!!m.title;
+  mediaState.playing=hasMedia && m.playing!==false;
   mediaState.level=(m.level!=null)?clamp(Number(m.level),0,1):(mediaState.playing?.72:0);
-  $('mTitle').textContent=m.title||'재생 정보 없음';
-  $('mArtist').textContent=m.artist||'';
+  $('mTitle').textContent=hasMedia?m.title:'재생 정보 없음';
+  $('mArtist').textContent=hasMedia?(m.artist||''):'';
   var badge=$('mBadge');
   badge.classList.toggle('paused',!mediaState.playing);
-  badge.querySelector('span').textContent=(mediaState.playing?'재생 중':'일시정지')+(m.source?' · '+m.source:'');
+  badge.querySelector('span').textContent=hasMedia?((mediaState.playing?'재생 중':'일시정지')+(m.source?' · '+m.source:'')):'대기 중';
   var art=$('art');
   if(m.art){
     var img=art.querySelector('img');

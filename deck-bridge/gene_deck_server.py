@@ -437,12 +437,28 @@ def power_info():
 # ----------------------------------------------------------------------------
 # 미디어(창 제목 기반, 가벼움) · 볼륨
 # ----------------------------------------------------------------------------
-_PROC_NAMES = {
+# 미디어 바에 '재생 중'으로 표시할 프로세스만 허용한다.
+# 계산기·사진·설정 같은 UWP 앱(호스트 ApplicationFrameHost.exe), 탐색기·PowerShell·메모장 같은
+# 일반 창은 여기 없으므로 '재생 정보 없음'으로 걸러진다.
+_MEDIA_SOURCES = {
+    # 브라우저 (창 제목이 실제 페이지 제목일 때만)
     "chrome.exe": "Chrome", "msedge.exe": "Edge", "firefox.exe": "Firefox", "whale.exe": "Whale",
-    "kakaotalk.exe": "KakaoTalk", "spotify.exe": "Spotify", "potplayermini64.exe": "PotPlayer",
-    "potplayermini.exe": "PotPlayer", "vlc.exe": "VLC", "music.ui.exe": "Groove",
-    "discord.exe": "Discord", "steam.exe": "Steam", "youtube.exe": "YouTube",
+    "brave.exe": "Brave", "opera.exe": "Opera", "operagx.exe": "Opera",
+    # 음악·영상 플레이어
+    "spotify.exe": "Spotify",
+    "potplayermini64.exe": "PotPlayer", "potplayermini.exe": "PotPlayer", "potplayer.exe": "PotPlayer",
+    "vlc.exe": "VLC", "youtube.exe": "YouTube", "music.ui.exe": "Groove",
+    "melon.exe": "Melon", "melonplayer.exe": "Melon", "kakaomelon.exe": "Melon",
+    "kmplayer.exe": "KMPlayer", "gomplayer.exe": "GOM Player", "mpv.exe": "mpv",
+    "foobar2000.exe": "foobar2000", "aimp.exe": "AIMP", "musicbee.exe": "MusicBee",
+    "itunes.exe": "iTunes", "amazon music.exe": "Amazon Music", "applemusic.exe": "Apple Music",
 }
+_MEDIA_BROWSERS = {"chrome.exe", "msedge.exe", "firefox.exe", "whale.exe", "brave.exe", "opera.exe", "operagx.exe"}
+_MEDIA_GENERIC_TITLES = {
+    "", "chrome", "google chrome", "microsoft edge", "microsoft\u200b edge", "mozilla firefox", "whale",
+    "about:blank", "새 탭", "new tab", "시작", "start",
+}
+_NO_MEDIA = {"title": None, "artist": None, "source": None, "playing": False, "art": None}
 
 
 def _foreground():
@@ -480,14 +496,29 @@ def _foreground():
 
 
 def _media_sample():
+    """맨 앞 창이 실제 미디어·브라우저 창일 때만 '재생 중' 정보를 만든다.
+
+    - 허용: 크롬·엣지·파이어폭스·웨일 등 브라우저, YouTube·Spotify·PotPlayer·VLC·멜론 등 플레이어
+    - 제외: ApplicationFrameHost(계산기·사진·설정 등 UWP), 탐색기·PowerShell·메모장 같은 일반 창
+    - 브라우저는 실제 페이지 제목이 있을 때만 ('새 탭'·'New Tab' 등 빈 창은 제외)
+    """
     title, proc = _foreground()
-    if not title:
-        return {"title": None, "artist": None, "source": None, "playing": False, "art": None}
-    src = _PROC_NAMES.get((proc or "").lower()) or (proc or "").replace(".exe", "").title() or None
-    clean = title
+    if not title or not proc:
+        return dict(_NO_MEDIA)
+    key = proc.lower()
+    src = _MEDIA_SOURCES.get(key)
+    if not src:
+        return dict(_NO_MEDIA)
+    clean = title.strip()
     for suf in (" - Google Chrome", " - Microsoft\u200b Edge", " - Microsoft Edge", " - Mozilla Firefox", " - Whale"):
         if clean.endswith(suf):
-            clean = clean[: -len(suf)]
+            clean = clean[: -len(suf)].strip()
+            break
+    low = clean.lower()
+    if low in _MEDIA_GENERIC_TITLES or low.startswith("새 탭") or low.startswith("new tab") or low.startswith("about:"):
+        return dict(_NO_MEDIA)
+    if key in _MEDIA_BROWSERS and len(clean) < 2:
+        return dict(_NO_MEDIA)
     parts = [p.strip() for p in clean.split(" - ") if p.strip()]
     t = parts[0] if parts else clean
     artist = parts[1] if len(parts) > 1 else src

@@ -1,8 +1,18 @@
 {
-  "_설명": "앱 id 별 실행 경로를 직접 지정하고 싶을 때만 추가하세요. 기본 목록(크롬·엣지·스팀·카톡·블렌더 등)은 gene_deck_server.py 안에 들어 있습니다. 앱 id는 deck-studio.html 타일의 app 값과 같습니다.",
-  "_예시": {
-    "aigo": { "path": "C:\\AI:GO\\AI-GO.exe" },
-    "opensky": { "path": "C:\\Muse\\Opensky\\Opensky.exe" },
-    "muselink": { "path": "C:\\MuseLink\\MuseLink.exe" }
-  }
+  "_설명": "DeckPad Studio 메인 15칸 타일(app) → 실제 실행 경로·주소. 2026-12-20 원격 PC gene4517의 바탕화면(C:\\Users\\HP\\Desktop) · C:\\Muse · C:\\MuseLink 실제 파일 기준으로 연결. 경로가 바뀌면 이 파일만 고치면 됩니다. 'chrome'·'notepad'·'calc'·'taskmgr' 같은 기본 앱은 여기에 없어도 gene_deck_server.py 기본 목록으로 실행됩니다.",
+  "fifa16": { "path": "C:\\Users\\HP\\Desktop\\FIFA 16 (25-26).lnk" },
+  "fifa98": { "path": "C:\\Users\\HP\\Desktop\\FIFA 98.lnk" },
+  "starcraft": { "path": "C:\\Users\\HP\\Desktop\\StarCraft.lnk" },
+  "chrome": { "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" },
+  "youtube": { "path": "https://www.youtube.com" },
+  "notion": { "path": "https://www.notion.so" },
+  "chatgpt": { "path": "https://chatgpt.com" },
+  "claude": { "path": "C:\\Users\\HP\\Desktop\\Claude.lnk" },
+  "opensky": { "path": "C:\\Muse\\Opensky\\Opensky.exe" },
+  "muselink": { "path": "C:\\MuseLink\\muse-connector.exe" },
+  "naver": { "path": "https://www.naver.com" },
+  "instagram": { "path": "https://www.instagram.com" },
+  "threads": { "path": "https://www.threads.com" },
+  "welaaa": { "path": "C:\\Users\\HP\\Desktop\\Welaaa.lnk" },
+  "aigo": { "path": "C:\\Users\\HP\\Desktop\\AI-GO.lnk" }
 }
