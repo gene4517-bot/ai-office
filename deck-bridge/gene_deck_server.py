@@ -525,6 +525,12 @@ def _vol_with(fn):
         ctl = cast(itf, POINTER(IAudioEndpointVolume))
         return fn(ctl)
     except Exception:
+        try:
+            import traceback
+            with open(os.path.join(BASE_DIR, "vol_error.log"), "a", encoding="utf-8") as _lf:
+                _lf.write(time.strftime("%Y-%m-%d %H:%M:%S ") + traceback.format_exc() + "\n")
+        except Exception:
+            pass
         return None
     finally:
         if comtypes is not None:
