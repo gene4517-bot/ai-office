@@ -54,6 +54,7 @@ _state = {
     "gpu": {"percent": None, "temp_c": None, "short": None, "model": None, "ts": 0.0},
     "media": {"title": None, "artist": None, "source": None, "playing": False, "art": None, "ts": 0.0},
     "gpu_busy": False,
+    "stats_ts": 0.0,
     "started": time.time(),
 }
 _vol_ctl = None
@@ -288,7 +289,9 @@ def _net_bytes():
         if rc == 0:
             for line in out.splitlines():
                 s = line.strip()
-                if s.lower().startswith("bytes"):
+                low = s.lower()
+                # Windows 표시 언어마다 다름: Bytes / 바이트 / バイト
+                if low.startswith("bytes") or s.startswith("바이트") or s.startswith("バイト"):
                     nums = re.findall(r"\d+", s)
                     if len(nums) >= 2:
                         # netstat -e: Bytes = 수신, 송신
@@ -374,19 +377,23 @@ def _gpu_sample():
 def _gpu_worker():
     while True:
         try:
-            g = _gpu_sample()
-            with _lock:
-                prev = _state["gpu"]
-                gv = dict(g)
-                gv["ts"] = time.time()
-                if gv.get("percent") is None and prev.get("percent") is not None and time.time() - prev.get("ts", 0) < 12:
-                    gv["percent"] = prev["percent"]
-                if not gv.get("model") and prev.get("model"):
-                    gv["model"] = prev["model"]
-                _state["gpu"] = gv
+            # 폰이 보고 있을 때만 GPU 샘플링 (8GB PC 경량화: 안 볼 땐 PowerShell 안 씀)
+            if time.time() - _state.get("stats_ts", 0) < 25:
+                g = _gpu_sample()
+                with _lock:
+                    prev = _state["gpu"]
+                    gv = dict(g)
+                    gv["ts"] = time.time()
+                    if gv.get("percent") is None and prev.get("percent") is not None and time.time() - prev.get("ts", 0) < 45:
+                        gv["percent"] = prev["percent"]
+                        gv["temp_c"] = gv.get("temp_c") if gv.get("temp_c") is not None else prev.get("temp_c")
+                        gv["short"] = gv.get("short") or prev.get("short")
+                    if not gv.get("model") and prev.get("model"):
+                        gv["model"] = prev["model"]
+                    _state["gpu"] = gv
         except Exception:
             pass
-        time.sleep(6.0)
+        time.sleep(12.0)
 
 
 if IS_WIN:
@@ -762,27 +769,36 @@ def do_action(payload):
 # ----------------------------------------------------------------------------
 # stats 조립
 # ----------------------------------------------------------------------------
+_boot_cache = {"ts": 0.0, "up": None}
+
+
+def uptime_seconds():
+    """PC 부팅 후 경과 초. Windows 는 GetTickCount64(무비용)."""
+    try:
+        if IS_WIN:
+            ms = ctypes.windll.kernel32.GetTickCount64()
+            if ms is not None:
+                return int(ms // 1000)
+        if sys.platform.startswith("linux"):
+            with open("/proc/uptime") as f:
+                return int(float(f.read().split()[0]))
+        if psutil is not None:
+            return int(time.time() - psutil.boot_time())
+    except Exception:
+        pass
+    return int(time.time() - _t0)
+
+
 def build_stats():
     with _lock:
         g = dict(_state["gpu"])
         m = dict(_state["media"])
+        _state["stats_ts"] = time.time()
     gpu = {"percent": g.get("percent"), "temp_c": g.get("temp_c"), "short": g.get("short"), "model": g.get("model")}
     if gpu["percent"] is not None:
         gpu["percent"] = round(float(gpu["percent"]), 1)
     mem = mem_info()
-    up = int(time.time() - _t0 - (0))  # 서버 가동 시간 기준 (PC 부팅시간은 아님)
-    try:
-        if psutil is not None:
-            up = int(time.time() - psutil.boot_time())
-        elif sys.platform.startswith("linux"):
-            with open("/proc/uptime") as f:
-                up = int(float(f.read().split()[0]))
-        elif IS_WIN:
-            rc, out = _powershell("(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime | %%{ [int]$_.TotalSeconds }", timeout=4.0)
-            if rc == 0 and out.strip().isdigit():
-                up = int(out.strip())
-    except Exception:
-        pass
+    up = uptime_seconds()
     vol = volume_info()
     return {
         "ok": True,
@@ -840,9 +856,12 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "DeckBridge/" + VERSION
 
     def log_message(self, fmt, *args):  # 조용하게
-        if _QUIET:
+        if _QUIET or sys.stderr is None:
             return
-        sys.stderr.write("[%s] %s\n" % (time.strftime("%H:%M:%S"), fmt % args))
+        try:
+            sys.stderr.write("[%s] %s\n" % (time.strftime("%H:%M:%S"), fmt % args))
+        except Exception:
+            pass
 
     def _cors(self):
         self.send_header("Access-Control-Allow-Origin", "*")
@@ -946,8 +965,26 @@ def _local_ips():
     return ips
 
 
+class _NullOut(object):
+    def write(self, *a):
+        pass
+
+    def flush(self):
+        pass
+
+
 def main(argv=None):
     global _HTML_PATH, _NO_WEB, _QUIET
+    # pythonw(창 없는 실행)에서는 stdout/stderr 가 None
+    if sys.stdout is None:
+        sys.stdout = _NullOut()
+    if sys.stderr is None:
+        sys.stderr = _NullOut()
+    for _st in (sys.stdout, sys.stderr):
+        try:
+            _st.reconfigure(errors="replace")  # cp949 콘솔에서 특수문자 깨짐 방지
+        except Exception:
+            pass
     ap = argparse.ArgumentParser(description="DeckPad Studio PC bridge " + VERSION)
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=DEFAULT_PORT)
@@ -977,7 +1014,7 @@ def main(argv=None):
     srv.daemon_threads = True
     print("=" * 56)
     print(" DeckPad Studio PC 브릿지 v%s  (%s)" % (VERSION, platform.node()))
-    print(" HTML :", _HTML_PATH or "(없음 — API만)")
+    print(" HTML :", _HTML_PATH or "(none - API only)")
     print(" 폰에서 열 주소:")
     for ip in _local_ips():
         print("   http://%s:%d" % (ip, a.port))
