@@ -521,8 +521,12 @@ def _vol_with(fn):
         from comtypes import CLSCTX_ALL
         from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume  # type: ignore
         dev = AudioUtilities.GetSpeakers()
-        itf = dev.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
-        ctl = cast(itf, POINTER(IAudioEndpointVolume))
+        # pycaw 신버전: AudioDevice.EndpointVolume / 구버전: IMMDevice.Activate
+        if hasattr(dev, "EndpointVolume"):
+            ctl = dev.EndpointVolume
+        else:
+            itf = dev.Activate(IAudioEndpointVolume._iid_, CLSCTX_ALL, None)
+            ctl = cast(itf, POINTER(IAudioEndpointVolume))
         return fn(ctl)
     except Exception:
         try:
