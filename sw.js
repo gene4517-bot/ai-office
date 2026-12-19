@@ -2,7 +2,7 @@
    - 설치 요건 충족용 최소 구현
    - 네트워크 우선: 항상 최신 파일을 먼저 시도하고, 실패했을 때만 캐시로 대체
    - status.json 은 캐시에 저장하지 않아 화면이 항상 최신 상태를 읽습니다 */
-const CACHE = 'ai-office-v35';
+const CACHE = 'ai-office-v36';
 const PRECACHE = [
   './',
   './index.html',
@@ -16,6 +16,13 @@ const PRECACHE = [
   './invites.html',
   './limits.html',
   './limits.webmanifest',
+  './gudocam.html',
+  './manifest-gudocam.json',
+  './assets/gudocam-180.png',
+  './assets/gudocam-192.png',
+  './assets/gudocam-512.png',
+  './assets/gudocam-maskable-192.png',
+  './assets/gudocam-maskable-512.png',
   './assets/limits-180.png',
   './assets/limits-192.png',
   './assets/limits-512.png',

@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>📸 gene 구도캠</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050507">
+<meta name="description" content="gene 구도캠 — 3분할·황금나선·수평계·필름 색감·구도 분석까지, 0원 온디바이스 카메라 구도 코치. 카메라를 열자마자 바로 촬영.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="gene 구도캠">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest-gudocam.json">
+<link rel="icon" href="./assets/gudocam-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./assets/gudocam-180.png">
+<script>/* 화면 진단용: 스크립트 오류를 조용히 모아 둠 */window.__err=[];addEventListener('error',function(e){window.__err.push(String(e.message||e.type))});addEventListener('unhandledrejection',function(e){window.__err.push('promise:'+e.reason)});</script>
+<style>
+:root{
+  --bg:#050507; --panel:#0e0e12; --panel2:#15151b; --line:#23201a; --line2:#2f2715;
+  --gold:#d4af37; --gold2:#f5c542; --gold-dim:#a8934f;
+  --txt:#f6f3ec; --txt2:#cfc8b8; --dim:#9a9383; --dim2:#6f6a5e;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
+html{overflow-x:hidden}
+body{
+  min-height:100dvh; -webkit-text-size-adjust:100%;
+  font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:calc(96px + var(--sb));
+}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+body.lock{overflow:hidden}
+.app{max-width:460px;margin:0 auto;padding:calc(8px + var(--st)) 10px 10px}
+
+/* ---------- 상단 ---------- */
+.topbar{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
+.brand{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800;letter-spacing:-.4px;color:var(--gold2);line-height:1.1}
+.brand .bicon{font-size:16px}
+.brand small{font-size:9.5px;font-weight:700;color:var(--dim2);letter-spacing:0;margin-left:2px}
+.topspacer{flex:1}
+.hbtn{font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--gold2);background:#121006}
+.hbtn.hidden{display:none}
+
+/* ---------- 뷰파인더 ---------- */
+.viewwrap{
+  position:relative; width:100%; aspect-ratio:3/4; border-radius:24px; overflow:hidden;
+  background:#050507; border:1px solid #2c2513;
+  box-shadow:0 14px 40px rgba(0,0,0,.66), 0 0 0 1px rgba(212,175,55,.06);
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+.mediabox{position:absolute;inset:0;transform-origin:center center;will-change:transform,filter;transition:filter .25s,transform .2s}
+#cam,#fallbackBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#050507}
+#cam{opacity:0;transition:opacity .35s}
+#fallbackBg{opacity:1;transition:opacity .35s}
+.viewwrap.cam-on #cam{opacity:1}
+.viewwrap.cam-on #fallbackBg{opacity:0}
+
+#guideSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  filter:drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(0 0 3px rgba(0,0,0,.55))}
+.gsvg .g{stroke:#f5c542;stroke-width:1.5;fill:none;stroke-opacity:.95;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.gsvg .g2{stroke:#f5c542;stroke-width:1.1;fill:none;stroke-opacity:.48;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.gsvg .dot{fill:#f5c542;stroke:none}
+.gsvg .t{fill:#f5c542;font-size:9.5px;font-weight:700}
+
+#marker{
+  position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:3;
+  transition:left .18s ease-out, top .18s ease-out;
+}
+#marker .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold2);
+  box-shadow:0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.35), 0 0 14px rgba(245,197,66,.5);
+  animation:mpulse 2.2s ease-in-out infinite}
+#marker .ring::before,#marker .ring::after{content:"";position:absolute;background:var(--gold2);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+#marker .ring::before{left:50%;top:-7px;width:2px;height:8px;margin-left:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 47px 0 var(--gold2)}
+#marker .ring::after{top:50%;left:-7px;height:2px;width:8px;margin-top:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.4), 47px 0 0 var(--gold2)}
+#marker .core{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px rgba(245,197,66,.95)}
+#marker::after{content:"피사체";position:absolute;left:50%;top:100%;transform:translate(-50%,5px);font-size:10px;font-weight:800;color:var(--gold2);text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.8);white-space:nowrap}
+@keyframes mpulse{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.35), 0 0 0 0 rgba(245,197,66,.55)}50%{box-shadow:0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.35), 0 0 0 7px rgba(245,197,66,0)}}
+
+#levelLine{position:absolute;left:8%;right:8%;top:50%;height:0;pointer-events:none;opacity:0;
+  transform-origin:50% 50%;transition:transform .08s linear,opacity .25s;z-index:2}
+#levelLine::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg, transparent, var(--gold2) 16%, var(--gold2) 84%, transparent)}
+#levelLine.level::before{top:-1.5px;height:3px;background:linear-gradient(90deg, transparent, var(--ok) 14%, var(--ok) 86%, transparent);box-shadow:0 0 12px rgba(34,197,94,.9)}
+#levelLine::after{content:"";position:absolute;left:50%;top:-5px;width:2px;height:10px;margin-left:-1px;background:rgba(0,0,0,.7);border-radius:1px}
+
+.lvbadge{position:absolute;left:10px;top:10px;z-index:4;display:inline-flex;align-items:center;gap:5px;
+  padding:6px 11px 6px 9px;border-radius:999px;background:rgba(5,5,7,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(245,197,66,.38);color:var(--gold2);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+  letter-spacing:-.2px;white-space:nowrap;pointer-events:auto}
+.lvbadge .dotc{width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.lvbadge.level{background:var(--ok);color:#07150c;border-color:var(--ok);box-shadow:0 0 16px rgba(34,197,94,.6)}
+.lvbadge.wait{border-style:dashed;color:var(--gold2);opacity:.92}
+
+.vrt{position:absolute;right:10px;top:10px;z-index:4;display:flex;gap:6px;pointer-events:none}
+.vpill{padding:6px 10px;border-radius:999px;background:rgba(5,5,7,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(245,197,66,.3);color:var(--gold2);font-size:11.5px;font-weight:800;letter-spacing:-.1px;font-variant-numeric:tabular-nums}
+
+.vbl{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;pointer-events:none}
+.cambadge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 10px;border-radius:999px;
+  background:rgba(5,5,7,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.1);color:var(--txt2);font-size:11px;font-weight:700;pointer-events:auto;letter-spacing:-.1px}
+.cambadge .cd{width:7px;height:7px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+.cambadge.on .cd{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.cambadge.warn .cd{background:var(--warn)}
+.cambadge.on{color:#d9f7e2}
+.retry{display:none;margin-left:4px;padding:4px 9px;border-radius:999px;background:var(--gold2);color:#1b1505;font-size:11px;font-weight:800;white-space:nowrap}
+.viewwrap.fb .retry{display:inline-block}
+
+.hint{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);z-index:4;max-width:88%;text-align:center;
+  padding:6px 12px;border-radius:999px;background:rgba(5,5,7,.62);color:var(--txt2);font-size:11px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .5s}
+.hint.off{opacity:0}
+
+#timerCount{position:absolute;inset:0;z-index:6;display:grid;place-items:center;font-size:128px;font-weight:900;
+  color:var(--gold2);text-shadow:0 0 44px rgba(245,197,66,.7), 0 4px 22px rgba(0,0,0,.85);
+  opacity:0;pointer-events:none;font-variant-numeric:tabular-nums;line-height:1}
+#timerCount.show{opacity:1}
+#timerCount.pop{animation:tpop .4s ease-out}
+@keyframes tpop{from{transform:scale(1.25);opacity:.6}to{transform:scale(1);opacity:1}}
+
+.viewwrap.flash::after{content:"";position:absolute;inset:0;background:#fff;z-index:7;pointer-events:none;animation:flash .38s ease-out}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
+
+/* ---------- 컨트롤 패널 ---------- */
+.panel{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.chips-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 1px 3px}
+.chips-row::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:999px;
+  background:var(--panel);border:1px solid var(--line);color:var(--txt2);font-size:12px;font-weight:700;
+  letter-spacing:-.2px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,transform .1s}
+.chip:active{transform:scale(.97)}
+.chip.on{background:var(--gold2);color:#1b1505;border-color:var(--gold2);font-weight:800;box-shadow:0 4px 14px rgba(245,197,66,.25)}
+.chip .em{font-size:13px;line-height:1}
+.sitgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:1px;overflow:visible}
+.sitbtn{flex-direction:column;gap:1px;padding:7px 2px 6px;border-radius:14px;font-size:11px;letter-spacing:-.5px;white-space:nowrap;min-width:0}
+.sitbtn .em{font-size:15px;line-height:1.15}
+
+.tip{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:16px;
+  background:linear-gradient(135deg,#15130c,#0e0e12);border:1px solid var(--line2);
+  font-size:12.5px;line-height:1.45;color:var(--txt);letter-spacing:-.2px;min-height:44px}
+.tip .ti{flex:0 0 auto;font-size:14px;line-height:1.3}
+.tip .tt{flex:1;min-width:0}
+
+.sechead{display:flex;align-items:center;gap:6px;padding:0 3px;margin-top:1px}
+.sechead h2{margin:0;font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.5px}
+.sechead .cur{font-size:12px;font-weight:800;color:var(--gold2);letter-spacing:-.2px}
+.sechead .flips{margin-left:auto;display:flex;gap:5px}
+.sechead .flips.hide{display:none}
+.flipbtn{padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:#121006;color:var(--gold2);font-size:11px;font-weight:800}
+.flipbtn.on{background:var(--gold2);color:#1b1505;border-color:var(--gold2)}
+
+.ggrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.gbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;
+  border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--dim);transition:all .15s;min-width:0}
+.gbtn .gthumb{width:30px;height:40px;border-radius:6px;overflow:hidden;background:#08080c;border:1px solid #241f12;display:block}
+.gbtn .gthumb svg{width:100%;height:100%;display:block}
+.gbtn .gthumb .t{display:none}
+.gbtn .glabel{font-size:10px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;line-height:1.2}
+.gbtn.on{border-color:var(--gold2);background:#1a1708;color:var(--gold2);box-shadow:0 0 0 1px var(--gold2), 0 6px 16px rgba(245,197,66,.14)}
+.gbtn.on .gthumb{border-color:#5a4a1c}
+.gbtn .rec{position:absolute;top:-5px;right:-2px;font-size:8px;font-weight:800;padding:2px 5px;border-radius:999px;background:var(--gold2);color:#1b1505;display:none;line-height:1.25}
+.gbtn.rec-on .rec{display:block}
+
+.fdot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.28);flex:0 0 auto;display:inline-block}
+
+.camrow{display:flex;align-items:center;gap:8px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex:0 0 auto}
+.seg button{padding:7px 10px;border-radius:9px;font-size:12px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums;min-width:38px}
+.seg button.on{background:var(--gold2);color:#1b1505}
+.expwrap{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px 10px;min-height:38px}
+.expwrap .exl{font-size:11.5px;font-weight:800;color:var(--gold2);white-space:nowrap}
+.expwrap .exv{font-size:11px;font-weight:800;color:var(--txt2);min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:4px;border-radius:3px;background:linear-gradient(90deg,#3a3016,#f5c542,#3a3016);outline:none;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold2);border:2px solid #1b1505;box-shadow:0 2px 8px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold2);border:2px solid #1b1505}
+
+/* ---------- 셔터 바 ---------- */
+.shutterbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:22px 0 calc(10px + var(--sb));
+  background:linear-gradient(180deg, rgba(5,5,7,0) 0%, rgba(5,5,7,.92) 34%, #050507 100%)}
+.sb-in{max-width:460px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sb-mini{display:flex;flex-direction:column;align-items:center;gap:3px;width:86px;font-size:10.5px;font-weight:800;color:var(--dim);letter-spacing:-.2px}
+.sb-mini .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--panel);border:1px solid var(--line2);font-size:17px;color:var(--gold2);transition:all .15s}
+.sb-mini:active .ico{transform:scale(.94)}
+.sb-mini.on .ico{background:#1a1708;border-color:var(--gold2);box-shadow:0 0 12px rgba(245,197,66,.28)}
+.sb-mini.on span:last-child{color:var(--gold2)}
+.shutter{width:80px;height:80px;border-radius:50%;padding:5px;flex:0 0 auto;display:grid;place-items:center;transition:transform .1s;
+  background:conic-gradient(from 210deg,#f5c542,#d4af37,#8f7420,#f5c542);
+  box-shadow:0 0 0 1px #2c2513, 0 10px 26px rgba(0,0,0,.6), 0 0 26px rgba(212,175,55,.28)}
+.shutter span{display:block;width:100%;height:100%;border-radius:50%;background:#f6f3ec;border:3px solid #050507;transition:transform .12s,background .15s}
+.shutter:active{transform:scale(.96)}
+.shutter:active span{transform:scale(.9);background:var(--gold2)}
+.shutter.busy span{background:var(--gold2)}
+
+/* ---------- 토스트 ---------- */
+#toast{position:fixed;left:50%;bottom:calc(104px + var(--sb));transform:translate(-50%,10px);z-index:60;
+  background:#17140a;border:1px solid #3a3016;color:var(--gold2);font-size:12.5px;font-weight:800;
+  padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;white-space:nowrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);transition:opacity .25s,transform .25s;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 촬영 리뷰 ---------- */
+.review{position:fixed;inset:0;z-index:70;background:rgba(3,3,5,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:none;align-items:flex-end;justify-content:center;overflow-y:auto}
+.review.show{display:flex}
+.rv-card{width:100%;max-width:460px;max-height:100dvh;overflow-y:auto;background:#0d0d11;border:1px solid #2c2513;
+  border-radius:26px 26px 0 0;padding:14px 16px calc(18px + var(--sb));animation:rvup .28s cubic-bezier(.2,.9,.3,1);
+  box-shadow:0 -10px 50px rgba(0,0,0,.7)}
+@keyframes rvup{from{transform:translateY(44px);opacity:0}to{transform:none;opacity:1}}
+.rv-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rv-head h2{margin:0;font-size:16px;font-weight:800;color:var(--gold2);letter-spacing:-.4px}
+.rv-head .rvs{font-size:11px;font-weight:700;color:var(--dim)}
+.rv-head .close{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--txt2);font-size:14px;display:grid;place-items:center}
+.rv-imgwrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid #2c2513;background:#050507}
+.rv-imgwrap img{display:block;width:100%;max-height:42dvh;object-fit:contain;background:#050507}
+.rv-score{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;align-items:center;padding:8px 13px 7px;border-radius:16px;
+  background:rgba(5,5,7,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(245,197,66,.55);color:var(--gold2)}
+.rv-score b{font-size:26px;font-weight:900;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.rv-score b i{font-style:normal;font-size:12px;font-weight:800;margin-left:1px}
+.rv-score span{font-size:10px;font-weight:800;color:var(--txt2);margin-top:3px;white-space:nowrap}
+.rv-score.mid b{color:var(--warn)}
+.rv-score.low b{color:#f87171}
+.rv-score.mid{border-color:rgba(245,158,11,.55)}
+.rv-score.low{border-color:rgba(239,68,68,.5)}
+.rv-fb{margin:11px 2px 9px;font-size:13.5px;font-weight:700;color:var(--txt);line-height:1.45;letter-spacing:-.2px}
+.rv-fb .em{margin-right:4px}
+.rv-metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.metric{padding:8px 10px 9px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.metric .mt{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:800;color:var(--dim)}
+.metric .mt b{color:var(--gold2);font-weight:800;font-variant-numeric:tabular-nums}
+.metric.low .mt b{color:#f87171}
+.metric.mid .mt b{color:var(--warn)}
+.metric .mv{font-size:13px;font-weight:800;margin:1px 0 6px;font-variant-numeric:tabular-nums;color:var(--txt)}
+.mbar{height:4px;border-radius:3px;background:#22222a;overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:3px;background:var(--gold2);transition:width .5s}
+.metric.mid .mbar i{background:var(--warn)}
+.metric.low .mbar i{background:var(--bad)}
+.rv-opt{display:flex;align-items:center;gap:8px;margin:12px 2px 0;font-size:12.5px;font-weight:700;color:var(--txt2)}
+.rv-opt input{width:18px;height:18px;accent-color:var(--gold2);margin:0}
+.rv-actions{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;padding:13px 10px;border-radius:14px;font-size:14px;font-weight:800;letter-spacing:-.2px;text-align:center}
+.btn-ghost{background:var(--panel);border:1px solid var(--line2);color:var(--txt2)}
+.btn-gold{background:linear-gradient(135deg,#f5c542,#d4af37);color:#1b1505;box-shadow:0 6px 18px rgba(212,175,55,.28)}
+.btn:active{transform:scale(.98)}
+.rv-saved{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ok);text-align:center;min-height:16px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="bicon">📸</span>gene 구도캠<small>무료·온디바이스</small></div>
+    <div class="topspacer"></div>
+    <button id="installBtn" class="hbtn hidden">⬇ 설치</button>
+  </header>
+
+  <section class="viewwrap" id="viewwrap" aria-label="카메라 뷰파인더">
+    <div class="mediabox" id="mediabox">
+      <canvas id="fallbackBg" width="600" height="800"></canvas>
+      <video id="cam" playsinline autoplay muted></video>
+    </div>
+    <svg id="guideSvg" class="gsvg" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="levelLine"></div>
+    <div id="marker"><span class="ring"></span><span class="core"></span></div>
+    <button id="levelBadge" class="lvbadge wait" type="button"><span class="dotc"></span><span id="lvText">수평 센서 대기 · 탭</span></button>
+    <div class="vrt"><span class="vpill" id="zoomPill">1x</span></div>
+    <div class="vbl">
+      <div class="cambadge" id="camBadge"><span class="cd"></span>카메라 준비 중…</div>
+    </div>
+    <div class="hint" id="hint">화면을 탭하면 피사체 기준점이 움직여요</div>
+    <div id="timerCount"></div>
+  </section>
+
+  <section class="panel">
+    <div class="sitgrid" id="sitRow" role="tablist" aria-label="촬영 상황"></div>
+    <div class="tip"><span class="ti" id="tipEmoji">💡</span><span class="tt" id="tipText"></span></div>
+
+    <div class="sechead">
+      <h2>구도 가이드</h2><span class="cur" id="guideCur">3분할 가이드</span>
+      <div class="flips hide" id="flips">
+        <button class="flipbtn" id="flipXBtn" type="button">⇄ 좌우반전</button>
+        <button class="flipbtn" id="flipYBtn" type="button">⇅ 상하반전</button>
+      </div>
+    </div>
+    <div class="ggrid" id="guideGrid"></div>
+
+    <div class="sechead"><h2>필름 색감</h2><span class="cur" id="filterCur">기본</span></div>
+    <div class="chips-row" id="filterRow"></div>
+
+    <div class="sechead"><h2>카메라</h2><span class="cur">줌 · 밝기</span></div>
+    <div class="camrow">
+      <div class="seg" id="zoomSeg">
+        <button type="button" data-z="1">1x</button>
+        <button type="button" data-z="2">2x</button>
+        <button type="button" data-z="3">3x</button>
+      </div>
+      <div class="expwrap">
+        <span class="exl">☀ 밝기</span>
+        <input type="range" id="expSlider" min="-50" max="50" step="1" value="0" aria-label="밝기 보정">
+        <span class="exv" id="expVal">0</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="shutterbar">
+  <div class="sb-in">
+    <button class="sb-mini" id="timerBtn" type="button"><span class="ico">⏱</span><span id="timerLabel">타이머 해제</span></button>
+    <button class="shutter" id="shutterBtn" type="button" aria-label="촬영"><span></span></button>
+    <button class="sb-mini" id="flipBtn" type="button"><span class="ico">🔄</span><span id="flipLabel">전면으로</span></button>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<div class="review" id="review" role="dialog" aria-modal="true" aria-label="촬영 구도 분석">
+  <div class="rv-card">
+    <div class="rv-head"><h2>구도 분석</h2><span class="rvs" id="rvGuideName">3분할 가이드</span><button class="close" id="rvClose" type="button" aria-label="닫기">✕</button></div>
+    <div class="rv-imgwrap">
+      <img id="rvImg" alt="촬영한 사진">
+      <div class="rv-score" id="rvScore"><b>--</b><span id="rvGrade">분석 중</span></div>
+    </div>
+    <p class="rv-fb" id="rvFb"></p>
+    <div class="rv-metrics" id="rvMetrics"></div>
+    <label class="rv-opt"><input type="checkbox" id="rvGuideChk"> 가이드선 함께 저장</label>
+    <div class="rv-actions">
+      <button class="btn btn-ghost" id="rvRetake" type="button">↺ 다시 찍기</button>
+      <button class="btn btn-gold" id="rvSave" type="button">📥 갤러리 저장</button>
+    </div>
+    <div class="rv-saved" id="rvSaved"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+
+/* =========================================================
+   상태
+   ========================================================= */
+var S={
+  facing:'environment', zoom:1, exp:0, timer:0,
+  situation:'landscape', guide:'thirds', flipX:false, flipY:false,
+  filter:'basic',
+  marker:{x:33.33,y:33.33}, markerUser:false,
+  tilt:null, sensorSeen:false,
+  stream:null, camActive:false, camStatus:'idle', camError:'', reqId:0,
+  hintSeen:false,
+  saveGuide:false, lastShot:null, previewCanvas:null
+};
+var countdown=null, toastTimer=null, rvSeq=0, deferredPrompt=null;
+
+/* =========================================================
+   가이드 · 상황 · 필터 정의
+   ========================================================= */
+var GUIDES={
+  thirds:{label:'3분할'},
+  spiral:{label:'황금나선'},
+  diagonal:{label:'대각선'},
+  vanishing:{label:'소실점'},
+  portrait:{label:'인물비율'},
+  symmetry:{label:'중앙대칭'}
+};
+var GUIDE_IDS=['thirds','spiral','diagonal','vanishing','portrait','symmetry'];
+
+var SITUATIONS={
+  portrait:{label:'인물', emoji:'🧍', guide:'portrait', tip:'눈높이를 위쪽 3분할 선에 맞추고, 피사체를 한쪽으로 살짝 비켜 세워보세요.'},
+  landscape:{label:'풍경', emoji:'🏞️', guide:'thirds', tip:'지평선을 위 또는 아래 3분할 선에 맞추면 풍경이 훨씬 넓어 보여요.'},
+  food:{label:'음식', emoji:'🍜', guide:'spiral', tip:'접시를 살짝 비스듬히 두고 45° 위에서, 김이 오르는 순간을 담아보세요.'},
+  cafe:{label:'카페·소품', emoji:'☕', guide:'diagonal', tip:'컵과 소품을 대각선 방향으로 놓고, 여백은 40% 정도 남겨보세요.'},
+  night:{label:'야경·차박', emoji:'🌙', guide:'vanishing', tip:'불빛 줄기를 소실점으로 모으고, 폰을 차에 기대 2초 고정해서 찍으세요.'}
+};
+
+var FILTERS={
+  basic:{label:'기본', css:'', dot:'linear-gradient(135deg,#9aa1ab,#e7e3d8)'},
+  natural:{label:'필름 내추럴', css:'sepia(.16) saturate(.84) contrast(.94) brightness(1.04)', dot:'linear-gradient(135deg,#d9b98c,#7d8f7c)'},
+  warm:{label:'따뜻한 카페', css:'sepia(.28) saturate(1.16) contrast(1.03) brightness(1.05) hue-rotate(-8deg)', dot:'linear-gradient(135deg,#ffb066,#8a4218)'},
+  fresh:{label:'청량한 풍경', css:'saturate(1.25) contrast(1.08) brightness(1.03) hue-rotate(8deg)', dot:'linear-gradient(135deg,#58b6f0,#bfe9f2)'},
+  mono:{label:'흑백 시네마', css:'grayscale(1) contrast(1.32) brightness(.97)', dot:'linear-gradient(135deg,#f2f2f2,#1d1d1d)'}
+};
+
+var COMP_MSG={
+  thirds:'피사체가 3분할 교차점 밖에 있어요 — 타겟 마커 쪽으로 살짝 옮겨 담아보세요.',
+  spiral:'시선이 황금나선 초점으로 모이지 않아요 — 피사체를 나선 중심에 두고 찍어보세요.',
+  diagonal:'대각선 흐름이 약해요 — 피사체나 선을 대각선 위에 올려보세요.',
+  vanishing:'소실점이 비어 보여요 — 길·불빛 줄기가 모이는 지점을 화면 중앙에 두세요.',
+  portrait:'인물이 비율선을 벗어났어요 — 눈높이를 위쪽 선에 맞추고 다리를 화면 끝까지 담아보세요.',
+  symmetry:'좌우 균형이 조금 어긋났어요 — 화면 중앙선에 피사체를 맞춰보세요.'
+};
+
+/* =========================================================
+   DOM
+   ========================================================= */
+var viewwrap=$('viewwrap'), mediabox=$('mediabox'), video=$('cam'), fallbackBg=$('fallbackBg');
+var guideSvg=$('guideSvg'), levelLine=$('levelLine'), levelBadge=$('levelBadge'), lvText=$('lvText');
+var marker=$('marker'), zoomPill=$('zoomPill'), camBadge=$('camBadge'), hint=$('hint'), timerCount=$('timerCount');
+var sitRow=$('sitRow'), tipEmoji=$('tipEmoji'), tipText=$('tipText');
+var guideCur=$('guideCur'), flips=$('flips'), flipXBtn=$('flipXBtn'), flipYBtn=$('flipYBtn'), guideGrid=$('guideGrid');
+var filterCur=$('filterCur'), filterRow=$('filterRow'), zoomSeg=$('zoomSeg'), expSlider=$('expSlider'), expVal=$('expVal');
+var timerBtn=$('timerBtn'), timerLabel=$('timerLabel'), shutterBtn=$('shutterBtn'), flipBtn=$('flipBtn'), flipLabel=$('flipLabel');
+var toastEl=$('toast');
+var review=$('review'), rvGuideName=$('rvGuideName'), rvImg=$('rvImg'), rvScore=$('rvScore'), rvGrade=$('rvGrade');
+var rvFb=$('rvFb'), rvMetrics=$('rvMetrics'), rvGuideChk=$('rvGuideChk'), rvRetake=$('rvRetake'), rvSave=$('rvSave'), rvSaved=$('rvSaved'), rvClose=$('rvClose');
+var installBtn=$('installBtn');
+
+/* =========================================================
+   토스트
+   ========================================================= */
+function toast(msg){
+  toastEl.textContent=msg; toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove('show')},1700);
+}
+
+/* =========================================================
+   구도 가이드 SVG
+   ========================================================= */
+function spiralFocal(fx,fy){
+  var W=300,H=400;
+  var x=fx?W*0.618:W*0.382, y=fy?H*0.618:H*0.382;
+  return {x:x,y:y,px:x/W*100,py:y/H*100};
+}
+
+function guideInner(id,fx,fy){
+  var out=[];
+  function L(x1,y1,x2,y2,cls){out.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(cls||'g')+'"/>')}
+  function C(cx,cy,r,cls){out.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" class="'+(cls||'g')+'"/>')}
+  function P(d,cls){out.push('<path d="'+d+'" class="'+(cls||'g')+'"/>')}
+  function T(x,y,s,anchor){out.push('<text x="'+x+'" y="'+y+'" text-anchor="'+(anchor||'start')+'" class="t">'+s+'</text>')}
+
+  if(id==='thirds'){
+    L(100,0,100,400); L(200,0,200,400); L(0,133.33,300,133.33); L(0,266.67,300,266.67);
+    var pts=[[100,133.33],[200,133.33],[100,266.67],[200,266.67]];
+    for(var i=0;i<pts.length;i++) C(pts[i][0],pts[i][1],4,'dot');
+  }
+  else if(id==='spiral'){
+    var W=300,H=400;
+    var fxx=fx?W*0.618:W*0.382, fyy=fy?H*0.618:H*0.382;
+    var sx=fx?-1:1, sy=fy?-1:1;
+    var phi=(1+Math.sqrt(5))/2, rmax=520, r0=1.2;
+    var turns=Math.log(rmax/r0)/Math.log(phi);
+    var thMax=turns*Math.PI/2;
+    var th0=Math.PI/4-thMax;
+    var d='', N=200;
+    for(var k=0;k<=N;k++){
+      var t=thMax*k/N, r=r0*Math.pow(phi,t/(Math.PI/2));
+      var x=fxx+sx*r*Math.cos(t+th0), y=fyy+sy*r*Math.sin(t+th0);
+      d+=(k?' L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    P(d,'g');
+    L(fxx.toFixed(1),0,fxx.toFixed(1),H,'g2');
+    L(0,fyy.toFixed(1),W,fyy.toFixed(1),'g2');
+    var rx=Math.min(fxx,fxx+sx*(W-fxx)), ry=Math.min(fyy,fyy+sy*(H-fyy));
+    out.push('<rect x="'+rx.toFixed(1)+'" y="'+ry.toFixed(1)+'" width="'+Math.abs(W-fxx).toFixed(1)+'" height="'+Math.abs(H-fyy).toFixed(1)+'" class="g2"/>');
+    C(fxx.toFixed(1),fyy.toFixed(1),4.4,'dot');
+  }
+  else if(id==='diagonal'){
+    L(0,400,300,0,'g'); L(0,0,300,400,'g2');
+    P('M150 42 L38 358 L262 358 Z','g');
+    C(150,42,4,'dot'); C(38,358,4,'dot'); C(262,358,4,'dot'); C(150,253,4,'dot');
+    L(150,0,150,400,'g2');
+  }
+  else if(id==='vanishing'){
+    var vx=150, vy=205;
+    L(0,vy,300,vy,'g');
+    var bs=[0,55,110,190,245,300];
+    for(var b=0;b<bs.length;b++) L(vx,vy,bs[b],400,'g2');
+    var ts=[0,75,150,225,300];
+    for(var q=0;q<ts.length;q++) L(vx,vy,ts[q],0,'g2');
+    var es=[0,100,300,400];
+    for(var e=0;e<es.length;e++){ L(vx,vy,0,es[e],'g2'); L(vx,vy,300,es[e],'g2'); }
+    var hs=[216,232,254,286,330,390];
+    for(var h=0;h<hs.length;h++) L(0,hs[h],300,hs[h],'g2');
+    C(vx,vy,5,'dot'); L(vx-12,vy,vx+12,vy,'g'); L(vx,vy-12,vx,vy+12,'g');
+  }
+  else if(id==='portrait'){
+    L(150,0,150,400,'g2');
+    out.push('<ellipse cx="150" cy="76" rx="27" ry="30" class="g"/>');
+    P('M118 116 Q150 106 182 116 L196 210 Q196 300 190 400 L110 400 Q104 300 104 210 Z','g');
+    L(38,46,262,46,'g'); T(266,49,'정수리');
+    L(38,106,262,106,'g'); T(266,109,'턱 1/8');
+    L(38,200,262,200,'g2'); T(266,203,'허리 4/8');
+    L(38,300,262,300,'g2'); T(266,303,'무릎 6/8');
+  }
+  else if(id==='symmetry'){
+    L(150,0,150,400,'g'); L(0,200,300,200,'g');
+    C(150,200,52,'g2'); C(150,200,104,'g2');
+    out.push('<circle cx="150" cy="200" r="168" class="g2" stroke-dasharray="4 6"/>');
+    C(150,200,4.5,'dot');
+    P('M22 60 V22 H60','g'); P('M240 22 H278 V60','g'); P('M22 340 V378 H60','g'); P('M240 378 H278 V340','g');
+  }
+  return out.join('');
+}
+
+function defaultMarker(){
+  if(S.guide==='spiral'){ var f=spiralFocal(S.flipX,S.flipY); return {x:f.px,y:f.py}; }
+  if(S.guide==='thirds') return {x:33.33,y:33.33};
+  if(S.guide==='diagonal') return {x:50,y:63};
+  if(S.guide==='vanishing') return {x:50,y:51.25};
+  if(S.guide==='portrait') return {x:50,y:19};
+  return {x:50,y:50};
+}
+
+function updateMarker(){
+  marker.style.left=S.marker.x+'%';
+  marker.style.top=S.marker.y+'%';
+}
+
+function refreshGuideUI(moveMarker){
+  var gb=guideGrid.children;
+  for(var i=0;i<gb.length;i++){
+    var b=gb[i];
+    b.classList.toggle('on', b.dataset.g===S.guide);
+    b.classList.toggle('rec-on', SITUATIONS[S.situation].guide===b.dataset.g);
+  }
+  guideCur.textContent=GUIDES[S.guide].label+' 가이드';
+  rvGuideName.textContent=GUIDES[S.guide].label+' 가이드';
+  flips.classList.toggle('hide', S.guide!=='spiral');
+  flipXBtn.classList.toggle('on', S.flipX);
+  flipYBtn.classList.toggle('on', S.flipY);
+  guideSvg.innerHTML=guideInner(S.guide,S.flipX,S.flipY);
+  if(moveMarker) updateMarker();
+}
+
+/* =========================================================
+   상황 · 가이드 · 필터 UI
+   ========================================================= */
+function buildSitChips(){
+  Object.keys(SITUATIONS).forEach(function(key){
+    var sit=SITUATIONS[key];
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip sitbtn'+(S.situation===key?' on':'');
+    b.dataset.sit=key;
+    b.innerHTML='<span class="em">'+sit.emoji+'</span>'+sit.label;
+    b.addEventListener('click',function(){selectSituation(key)});
+    sitRow.appendChild(b);
+  });
+}
+function selectSituation(key){
+  S.situation=key;
+  var sit=SITUATIONS[key];
+  S.guide=sit.guide; S.flipX=false; S.flipY=false;
+  S.marker=defaultMarker(); S.markerUser=false;
+  var ch=sitRow.children;
+  for(var i=0;i<ch.length;i++) ch[i].classList.toggle('on', ch[i].dataset.sit===key);
+  tipEmoji.textContent=sit.emoji;
+  tipText.textContent=sit.tip;
+  refreshGuideUI(true);
+  toast('추천 구도 · '+GUIDES[S.guide].label);
+}
+
+function buildGuideGrid(){
+  GUIDE_IDS.forEach(function(id){
+    var b=document.createElement('button');
+    b.type='button'; b.className='gbtn'; b.dataset.g=id;
+    b.innerHTML='<span class="gthumb"><svg class="gsvg" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true">'+guideInner(id,false,false)+'</svg></span>'+
+                '<span class="glabel">'+GUIDES[id].label+'</span><span class="rec">추천</span>';
+    b.addEventListener('click',function(){selectGuide(id)});
+    guideGrid.appendChild(b);
+  });
+}
+function selectGuide(id){
+  if(S.guide===id) return;
+  S.guide=id;
+  if(id!=='spiral'){ S.flipX=false; S.flipY=false; }
+  S.marker=defaultMarker(); S.markerUser=false;
+  refreshGuideUI(true);
+  hint.classList.add('off');
+}
+flipXBtn.addEventListener('click',function(e){
+  e.stopPropagation();
+  S.flipX=!S.flipX;
+  if(!S.markerUser) S.marker=defaultMarker();
+  refreshGuideUI(true);
+});
+flipYBtn.addEventListener('click',function(e){
+  e.stopPropagation();
+  S.flipY=!S.flipY;
+  if(!S.markerUser) S.marker=defaultMarker();
+  refreshGuideUI(true);
+});
+
+function buildFilterChips(){
+  Object.keys(FILTERS).forEach(function(key){
+    var f=FILTERS[key];
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip fchip'+(S.filter===key?' on':'');
+    b.dataset.f=key;
+    b.innerHTML='<span class="fdot" style="background:'+f.dot+'"></span>'+f.label;
+    b.addEventListener('click',function(){selectFilter(key)});
+    filterRow.appendChild(b);
+  });
+}
+function selectFilter(key){
+  S.filter=key;
+  var ch=filterRow.children;
+  for(var i=0;i<ch.length;i++) ch[i].classList.toggle('on', ch[i].dataset.f===key);
+  filterCur.textContent=FILTERS[key].label;
+  applyPreviewStyles();
+}
+
+zoomSeg.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  S.zoom=+b.dataset.z;
+  applyPreviewStyles();
+});
+expSlider.addEventListener('input',function(){
+  S.exp=+expSlider.value;
+  applyPreviewStyles();
+});
+expVal.addEventListener('click',function(){ S.exp=0; expSlider.value=0; applyPreviewStyles(); });
+
+function applyPreviewStyles(){
+  var f=FILTERS[S.filter];
+  var b=(1+S.exp/100).toFixed(2);
+  mediabox.style.filter=((f.css?f.css+' ':'')+'brightness('+b+')').trim();
+  var mirror=(S.camActive && S.facing==='user')?-1:1;
+  mediabox.style.transform='scale('+(S.zoom*mirror).toFixed(3)+', '+S.zoom+')';
+  zoomPill.textContent=S.zoom+'x';
+  expVal.textContent=(S.exp>0?'+':'')+S.exp;
+  var zb=zoomSeg.children;
+  for(var i=0;i<zb.length;i++) zb[i].classList.toggle('on', +zb[i].dataset.z===S.zoom);
+}
+
+/* =========================================================
+   뷰파인더 탭 → 피사체 기준점 이동
+   ========================================================= */
+viewwrap.addEventListener('pointerdown',function(e){
+  if(e.target.closest('button')) return;
+  var r=viewwrap.getBoundingClientRect();
+  var x=Math.min(94,Math.max(6,(e.clientX-r.left)/r.width*100));
+  var y=Math.min(94,Math.max(6,(e.clientY-r.top)/r.height*100));
+  S.marker={x:x,y:y}; S.markerUser=true;
+  updateMarker();
+  if(!S.hintSeen){ S.hintSeen=true; hint.classList.add('off'); }
+  try{ if(navigator.vibrate) navigator.vibrate(8); }catch(_){}
+});
+
+/* =========================================================
+   샘플 배경(카메라 없음/권한 거부 폴백)
+   ========================================================= */
+function drawFallback(){
+  var c=fallbackBg, W=600, H=800;
+  c.width=W; c.height=H;
+  var g=c.getContext('2d');
+  var sky=g.createLinearGradient(0,0,0,480);
+  sky.addColorStop(0,'#2a3f74'); sky.addColorStop(.42,'#5d68a0'); sky.addColorStop(.72,'#d8876a'); sky.addColorStop(.9,'#f9b96e'); sky.addColorStop(1,'#ffe2a0');
+  g.fillStyle=sky; g.fillRect(0,0,W,480);
+  g.fillStyle='rgba(255,255,255,.5)';
+  var stars=[[60,60,1.2],[140,100,1],[520,50,1.3],[430,90,1],[300,40,1],[220,140,.9],[480,160,.9]];
+  for(var s=0;s<stars.length;s++){ g.beginPath(); g.arc(stars[s][0],stars[s][1],stars[s][2],0,7); g.fill(); }
+  var sg=g.createRadialGradient(392,372,8,392,372,260);
+  sg.addColorStop(0,'rgba(255,240,190,.95)'); sg.addColorStop(.22,'rgba(255,196,104,.6)'); sg.addColorStop(.55,'rgba(255,150,80,.22)'); sg.addColorStop(1,'rgba(255,140,70,0)');
+  g.fillStyle=sg; g.fillRect(0,0,W,H);
+  g.beginPath(); g.arc(392,372,40,0,7); g.fillStyle='#ffe9a8'; g.fill();
+  g.fillStyle='#3a3c68'; g.beginPath(); g.moveTo(0,480); g.lineTo(0,412); g.lineTo(86,362); g.lineTo(168,414); g.lineTo(262,372); g.lineTo(352,430); g.lineTo(468,388); g.lineTo(600,432); g.lineTo(600,480); g.closePath(); g.fill();
+  g.fillStyle='#2a2c52'; g.beginPath(); g.moveTo(0,480); g.lineTo(0,444); g.lineTo(118,420); g.lineTo(240,450); g.lineTo(372,424); g.lineTo(512,454); g.lineTo(600,440); g.lineTo(600,480); g.closePath(); g.fill();
+  var gr=g.createLinearGradient(0,480,0,H);
+  gr.addColorStop(0,'#8c7ba0'); gr.addColorStop(.3,'#69638a'); gr.addColorStop(1,'#45435f');
+  g.fillStyle=gr; g.fillRect(0,480,W,H-480);
+  var rg=g.createRadialGradient(392,486,4,392,486,230);
+  rg.addColorStop(0,'rgba(255,196,110,.55)'); rg.addColorStop(.4,'rgba(255,160,90,.18)'); rg.addColorStop(1,'rgba(255,150,80,0)');
+  g.save(); g.translate(0,480); g.scale(1,.38); g.translate(0,-480); g.fillStyle=rg; g.beginPath(); g.arc(392,486,230,0,7); g.fill(); g.restore();
+  var vp={x:300,y:492};
+  g.beginPath(); g.moveTo(vp.x-11,vp.y); g.lineTo(vp.x+11,vp.y); g.lineTo(472,800); g.lineTo(128,800); g.closePath();
+  var road=g.createLinearGradient(0,492,0,800); road.addColorStop(0,'#a394b8'); road.addColorStop(1,'#5a5573'); g.fillStyle=road; g.fill();
+  g.strokeStyle='rgba(245,197,66,.55)'; g.lineWidth=3;
+  g.beginPath(); g.moveTo(vp.x-11,vp.y); g.lineTo(128,800); g.stroke();
+  g.beginPath(); g.moveTo(vp.x+11,vp.y); g.lineTo(472,800); g.stroke();
+  g.strokeStyle='rgba(245,197,66,.8)'; g.lineCap='round';
+  for(var i=0;i<7;i++){
+    var t0=i/7, t1=Math.min(1,t0+0.07);
+    var y0=494+(800-494)*Math.pow(t0,1.85), y1=494+(800-494)*Math.pow(t1,1.85);
+    g.lineWidth=1.5+t0*13;
+    g.beginPath(); g.moveTo(300,y0); g.lineTo(300,y1); g.stroke();
+  }
+  function pine(x,baseY,h,w){
+    g.fillStyle='#1c1c2e';
+    for(var k=0;k<4;k++){
+      var topY=baseY-h+(h*0.62)*(k/4);
+      var botY=topY+h*0.30;
+      var ww=w*(0.45+k*0.18);
+      g.beginPath(); g.moveTo(x,topY); g.lineTo(x+ww/2,botY); g.lineTo(x-ww/2,botY); g.closePath(); g.fill();
+    }
+    g.fillRect(x-w*0.03, baseY-h*0.1, w*0.06, h*0.1+2);
+  }
+  pine(52,650,300,130); pine(124,600,190,86); pine(556,620,230,100);
+  var vg=g.createRadialGradient(W/2,H*0.46,180,W/2,H*0.5,560);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(.72,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.42)');
+  g.fillStyle=vg; g.fillRect(0,0,W,H);
+}
+
+/* =========================================================
+   카메라 — 페이지 로드 즉시 후면 카메라 자동 시작
+   ========================================================= */
+function stopCamera(){
+  if(S.stream){ try{ S.stream.getTracks().forEach(function(t){t.stop()}); }catch(_){} }
+  S.stream=null; S.camActive=false;
+}
+
+function updateCamUI(){
+  viewwrap.classList.toggle('cam-on', S.camActive);
+  viewwrap.classList.toggle('fb', !S.camActive && S.camStatus==='fallback');
+  camBadge.className='cambadge '+(S.camStatus==='on'?'on':S.camStatus==='fallback'?'warn':'');
+  if(S.camStatus==='on'){
+    camBadge.innerHTML='<span class="cd"></span>'+(S.facing==='environment'?'후면':'전면')+' 카메라 · 실시간';
+  } else if(S.camStatus==='starting'){
+    camBadge.innerHTML='<span class="cd"></span>카메라 연결 중…';
+  } else if(S.camStatus==='fallback'){
+    var map={NotAllowedError:'권한 필요',PermissionDeniedError:'권한 필요',NotFoundError:'카메라 없음',NotReadableError:'사용 중',SecurityError:'HTTPS 필요',TimeoutError:'응답 없음'};
+    var reason=map[S.camError]||'카메라 없음';
+    camBadge.innerHTML='<span class="cd"></span>샘플 화면 · '+reason+'<button id="retryBtn" class="retry" type="button">카메라 켜기</button>';
+    var rb=document.getElementById('retryBtn');
+    if(rb) rb.addEventListener('click',function(ev){ ev.stopPropagation(); startCamera(); });
+  }
+  flipLabel.textContent=S.facing==='environment'?'전면으로':'후면으로';
+  hint.textContent=S.camActive?'화면을 탭하면 피사체 기준점이 움직여요':'샘플 화면이에요 · 화면을 탭하면 피사체 기준점이 움직여요';
+  hint.classList.toggle('off', S.hintSeen);
+}
+
+function startCamera(){
+  stopCamera();
+  var reqId=++S.reqId;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    S.camStatus='fallback'; S.camError='NotSupported';
+    updateCamUI(); applyPreviewStyles(); drawFallback();
+    return;
+  }
+  S.camStatus='starting'; S.camError='';
+  updateCamUI(); applyPreviewStyles();
+
+  var timer=setTimeout(function(){
+    if(reqId===S.reqId && S.camStatus==='starting'){
+      S.camStatus='fallback'; S.camError='TimeoutError';
+      updateCamUI(); applyPreviewStyles(); drawFallback();
+    }
+  }, 6000);
+
+  (async function(){
+    var stream=null;
+    try{
+      try{
+        stream=await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:S.facing}, width:{ideal:1920}, height:{ideal:1440}}});
+      }catch(err){
+        if(err && (err.name==='OverconstrainedError' || err.name==='TypeError')){
+          stream=await navigator.mediaDevices.getUserMedia({audio:false, video:true});
+        } else { throw err; }
+      }
+      clearTimeout(timer);
+      if(reqId!==S.reqId){ try{stream.getTracks().forEach(function(t){t.stop()})}catch(_){} return; }
+      S.stream=stream; S.camActive=true; S.camStatus='on';
+      if(video.srcObject!==stream) video.srcObject=stream;
+      try{ await video.play(); }catch(_){}
+      updateCamUI(); applyPreviewStyles();
+      keepAwake();
+    }catch(err){
+      clearTimeout(timer);
+      if(reqId!==S.reqId) return;
+      S.camActive=false; S.camStatus='fallback';
+      S.camError=(err && err.name) ? err.name : 'Error';
+      updateCamUI(); applyPreviewStyles(); drawFallback();
+    }
+  })();
+}
+
+var wakeLock=null;
+function keepAwake(){
+  try{
+    if('wakeLock' in navigator && document.visibilityState==='visible'){
+      navigator.wakeLock.request('screen').then(function(l){wakeLock=l}).catch(function(){});
+    }
+  }catch(_){}
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible'){
+    if(S.camActive && video.paused){ video.play().catch(function(){}); }
+    keepAwake();
+  }
+});
+
+/* =========================================================
+   수평·기울기 센서
+   ========================================================= */
+function tiltFromEvent(e){
+  var g=(typeof e.gamma==='number')?e.gamma:null;
+  var b=(typeof e.beta==='number')?e.beta:null;
+  if(g===null && b===null) return null;
+  var ang=0;
+  try{
+    if(screen.orientation && typeof screen.orientation.angle==='number') ang=screen.orientation.angle;
+    else if(typeof window.orientation==='number') ang=window.orientation;
+  }catch(_){}
+  var t;
+  if(ang===90) t=-(b||0);
+  else if(ang===270) t=(b||0);
+  else if(ang===180) t=-(g||0);
+  else t=(g||0);
+  return t;
+}
+function onOrientation(e){
+  var t=tiltFromEvent(e);
+  if(t===null || !isFinite(t)) return;
+  S.sensorSeen=true;
+  S.tilt = (S.tilt===null) ? t : (S.tilt*0.75 + t*0.25);
+  updateLevel();
+}
+function updateLevel(){
+  if(S.tilt===null){
+    levelBadge.className='lvbadge wait';
+    lvText.textContent='수평 센서 대기 · 탭';
+    levelLine.style.opacity=0; levelLine.classList.remove('level');
+    return;
+  }
+  var t=S.tilt, lvl=Math.abs(t)<=1.5;
+  levelLine.style.opacity='1';
+  levelLine.style.transform='rotate('+(-t).toFixed(2)+'deg)';
+  levelLine.classList.toggle('level', lvl);
+  levelBadge.className='lvbadge'+(lvl?' level':'');
+  var abs=Math.abs(t).toFixed(1);
+  lvText.textContent = lvl ? ('수평 ✓ '+abs+'°') : ('∠ '+t.toFixed(1).replace('-','−')+'°');
+}
+function enableSensor(){
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+      DeviceOrientationEvent.requestPermission().then(function(r){
+        if(r==='granted') toast('기울기 센서를 켰어요');
+        else toast('센서 권한을 허용해 주세요');
+      }).catch(function(){ toast('센서를 켤 수 없어요'); });
+    } else if(typeof DeviceOrientationEvent==='undefined'){
+      toast('이 기기에는 기울기 센서가 없어요');
+    } else {
+      toast(S.sensorSeen?'기울기 센서 작동 중':'센서 신호를 기다리는 중이에요');
+    }
+  }catch(_){ toast('센서를 켤 수 없어요'); }
+}
+levelBadge.addEventListener('click',function(e){ e.stopPropagation(); enableSensor(); });
+
+function setupTilt(){
+  if(typeof DeviceOrientationEvent!=='undefined'){
+    window.addEventListener('deviceorientation', onOrientation, true);
+  }
+  updateLevel();
+}
+
+/* =========================================================
+   타이머 · 셔터
+   ========================================================= */
+function cycleTimer(){
+  S.timer = (S.timer===0)?3:(S.timer===3?5:0);
+  timerLabel.textContent = S.timer===0?'타이머 해제':('타이머 '+S.timer+'초');
+  timerBtn.classList.toggle('on', S.timer>0);
+  toast(S.timer===0?'타이머 해제':S.timer+'초 뒤에 촬영해요');
+}
+timerBtn.addEventListener('click',cycleTimer);
+
+function startCountdown(n){
+  var left=n;
+  countdown={id:null};
+  timerCount.textContent=left;
+  timerCount.classList.add('show');
+  countdown.id=setInterval(function(){
+    left--;
+    if(left<=0){
+      clearInterval(countdown.id); countdown=null;
+      timerCount.classList.remove('show','pop');
+      doCapture();
+      return;
+    }
+    timerCount.textContent=left;
+    timerCount.classList.remove('pop'); void timerCount.offsetWidth; timerCount.classList.add('pop');
+  },1000);
+}
+function cancelCountdown(){
+  if(countdown){ clearInterval(countdown.id); countdown=null; }
+  timerCount.classList.remove('show','pop');
+}
+shutterBtn.addEventListener('click',function(){
+  if(countdown){ cancelCountdown(); toast('타이머를 취소했어요'); return; }
+  if(S.timer>0) startCountdown(S.timer);
+  else doCapture();
+});
+
+flipBtn.addEventListener('click',function(){
+  S.facing=(S.facing==='environment')?'user':'environment';
+  applyPreviewStyles();
+  startCamera();
+  toast(S.facing==='environment'?'후면 카메라로 전환':'전면 카메라로 전환');
+});
+
+/* =========================================================
+   필터(픽셀 연산) · 캡처
+   ========================================================= */
+function applyFilterToCanvas(ctx,w,h){
+  var img=ctx.getImageData(0,0,w,h);
+  var d=img.data;
+  var gain=1+S.exp/100;
+  var id=S.filter;
+  if(id==='basic'){
+    for(var i=0;i<d.length;i+=4){
+      d[i]=d[i]*gain; d[i+1]=d[i+1]*gain; d[i+2]=d[i+2]*gain;
+    }
+    ctx.putImageData(img,0,0);
+    return;
+  }
+  var cx=w/2, cy=h/2, maxR=Math.sqrt(cx*cx+cy*cy);
+  var x,y,r,g,b,l,n,s,dx,dy,dist;
+  for(y=0;y<h;y++){
+    for(x=0;x<w;x++){
+      i=(y*w+x)*4;
+      r=d[i]*gain; g=d[i+1]*gain; b=d[i+2]*gain;
+      if(id==='natural'){
+        l=0.299*r+0.587*g+0.114*b;
+        r=l+(r-l)*0.86; g=l+(g-l)*0.86; b=l+(b-l)*0.86;
+        r=16+r*0.86; g=15+g*0.87; b=14+b*0.84;
+        r=128+(r-128)*0.96; g=128+(g-128)*0.96; b=128+(b-128)*0.94;
+        r-=0.00012*r*r; g-=0.00012*g*g; b-=0.00010*b*b;
+        r*=1.02; b*=0.97;
+      } else if(id==='warm'){
+        l=0.299*r+0.587*g+0.114*b;
+        r=l+(r-l)*1.12; g=l+(g-l)*1.12; b=l+(b-l)*1.12;
+        r=r*1.10+8; g=g*1.03+3; b=b*0.88;
+        r+=5; g+=3; b+=1;
+      } else if(id==='fresh'){
+        l=0.299*r+0.587*g+0.114*b;
+        r=l+(r-l)*1.22; g=l+(g-l)*1.22; b=l+(b-l)*1.22;
+        r=128+(r-128)*1.08; g=128+(g-128)*1.08; b=128+(b-128)*1.10;
+        b=b*1.07+4; g=g*1.02; r=r*0.975;
+      } else if(id==='mono'){
+        l=0.299*r+0.587*g+0.114*b;
+        l=128+(l-128)*1.34;
+        n=l/255; n=n<0?0:n>1?1:n;
+        s=(n<0.5)?(2*n*n):(1-Math.pow(-2*n+2,2)/2);
+        l=(0.35*s+0.65*n)*255;
+        dx=x-cx; dy=y-cy; dist=Math.sqrt(dx*dx+dy*dy)/maxR;
+        l*=1-0.34*Math.pow(dist,2.2);
+        l+=(Math.random()-0.5)*9;
+        r=l; g=l; b=l;
+      }
+      d[i]=r<0?0:r>255?255:r;
+      d[i+1]=g<0?0:g>255?255:g;
+      d[i+2]=b<0?0:b>255?255:b;
+    }
+  }
+  ctx.putImageData(img,0,0);
+}
+
+function doCapture(){
+  var outW=1080, outH=1440;
+  var raw=document.createElement('canvas'); raw.width=outW; raw.height=outH;
+  var rg=raw.getContext('2d',{willReadFrequently:true});
+  var useVideo=(S.camActive && video.videoWidth>0 && video.readyState>=2);
+  if(useVideo){
+    var vw=video.videoWidth, vh=video.videoHeight, cw, ch;
+    if(vw/vh > 3/4){ ch=vh; cw=vh*3/4; } else { cw=vw; ch=vw*4/3; }
+    cw/=S.zoom; ch/=S.zoom;
+    var sx=(vw-cw)/2, sy=(vh-ch)/2;
+    if(S.facing==='user'){ rg.translate(outW,0); rg.scale(-1,1); }
+    rg.drawImage(video, sx, sy, cw, ch, 0,0,outW,outH);
+    rg.setTransform(1,0,0,1,0,0);
+  } else {
+    var fw=fallbackBg.width, fh=fallbackBg.height;
+    var cw2=fw/S.zoom, ch2=fh/S.zoom;
+    rg.drawImage(fallbackBg, (fw-cw2)/2, (fh-ch2)/2, cw2, ch2, 0,0,outW,outH);
+  }
+  applyFilterToCanvas(rg, outW, outH);
+
+  viewwrap.classList.remove('flash'); void viewwrap.offsetWidth; viewwrap.classList.add('flash');
+  try{ if(navigator.vibrate) navigator.vibrate(18); }catch(_){}
+
+  var analysis=analyze(raw);
+  S.lastShot={canvas:raw, analysis:analysis};
+  showReview();
+}
+
+/* =========================================================
+   온디바이스 구도 분석
+   ========================================================= */
+function analyze(canvas){
+  var aw=120, ah=160;
+  var sc=document.createElement('canvas'); sc.width=aw; sc.height=ah;
+  var sg=sc.getContext('2d',{willReadFrequently:true});
+  sg.drawImage(canvas,0,0,aw,ah);
+  var d=sg.getImageData(0,0,aw,ah).data;
+  var gray=new Float32Array(aw*ah);
+  var sum=0, sum2=0, clipH=0, clipL=0, p, i;
+  for(p=0,i=0;p<gray.length;p++,i+=4){
+    var l=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;
+    gray[p]=l; sum+=l; sum2+=l*l;
+    if(l>0.96) clipH++; if(l<0.04) clipL++;
+  }
+  var n=aw*ah;
+  var mean=sum/n;
+  var sd=Math.sqrt(Math.max(0, sum2/n-mean*mean));
+
+  var gw=12, gh=16, cell=new Float32Array(gw*gh);
+  for(var y=1;y<ah-1;y++){
+    for(var x=1;x<aw-1;x++){
+      var idx=y*aw+x;
+      var lx=gray[idx+1]-gray[idx-1];
+      var ly=gray[idx+aw]-gray[idx-aw];
+      var mag=Math.abs(lx)+Math.abs(ly);
+      var gx0=Math.min(gw-1,(x*gw/aw)|0), gy0=Math.min(gh-1,(y*gh/ah)|0);
+      cell[gy0*gw+gx0]+=mag;
+    }
+  }
+  var csum=0;
+  for(i=0;i<cell.length;i++){ cell[i]/=100; csum+=cell[i]; }
+  var cmean=(csum/cell.length)||1e-6;
+
+  function energyAt(u,v){
+    var gx=Math.min(gw-1,Math.max(0,Math.floor(u*gw)));
+    var gy=Math.min(gh-1,Math.max(0,Math.floor(v*gh)));
+    var s=0,c=0;
+    for(var dy=-1;dy<=1;dy++) for(var dx=-1;dx<=1;dx++){
+      var xx=gx+dx, yy=gy+dy;
+      if(xx<0||yy<0||xx>=gw||yy>=gh) continue;
+      s+=cell[yy*gw+xx]; c++;
+    }
+    return s/(c||1);
+  }
+
+  var targets;
+  switch(S.guide){
+    case 'thirds': targets=[[1/3,1/3],[2/3,1/3],[1/3,2/3],[2/3,2/3]]; break;
+    case 'spiral': targets=[[S.flipX?0.618:0.382, S.flipY?0.618:0.382]]; break;
+    case 'diagonal': targets=[[0.15,0.84],[0.32,0.7],[0.5,0.61],[0.68,0.3],[0.85,0.16]]; break;
+    case 'vanishing': targets=[[0.5,0.52],[0.42,0.72],[0.58,0.72]]; break;
+    case 'portrait': targets=[[0.5,0.19],[0.5,0.45]]; break;
+    default: targets=[[0.5,0.5]];
+  }
+  var maxE=0;
+  for(i=0;i<targets.length;i++) maxE=Math.max(maxE, energyAt(targets[i][0], targets[i][1]));
+  var hit=Math.min(1, maxE/(cmean*2.3));
+  var mE=energyAt(S.marker.x/100, S.marker.y/100);
+  var markerHit=Math.min(1, mE/(cmean*1.9));
+
+  var EL=0, ER=0;
+  for(y=0;y<gh;y++) for(x=0;x<gw;x++){ if(x<gw/2) EL+=cell[y*gw+x]; else ER+=cell[y*gw+x]; }
+  var bal=1-Math.abs(EL-ER)/((EL+ER)||1);
+
+  var sa=0,sb=0,sab=0,sa2=0,sb2=0,half=aw/2;
+  for(y=0;y<ah;y++) for(x=0;x<half;x++){
+    var p1=gray[y*aw+x], p2=gray[y*aw+(aw-1-x)];
+    sa+=p1; sb+=p2; sab+=p1*p2; sa2+=p1*p1; sb2+=p2*p2;
+  }
+  var n2=ah*half;
+  var va=sa2/n2-(sa/n2)*(sa/n2), vb=sb2/n2-(sb/n2)*(sb/n2);
+  var corr=(sab/n2-(sa/n2)*(sb/n2))/Math.sqrt(Math.max(1e-9,va*vb));
+  var sym=Math.max(0,Math.min(1,(corr+0.1)/1.05));
+
+  var comp;
+  if(S.guide==='symmetry') comp=0.32*hit+0.18*Math.min(1,bal*1.12)+0.22*markerHit+0.28*sym;
+  else comp=0.50*hit+0.25*Math.min(1,bal*1.12)+0.25*markerHit;
+  var compScore=Math.round(100*Math.max(0,Math.min(1,comp)));
+
+  var brightScore=Math.round(100*Math.max(0,Math.min(1,1-Math.abs(mean-0.52)/0.34)));
+  var contrastScore=Math.round(100*Math.max(0,Math.min(1,(sd-0.045)/0.16)));
+
+  var tiltScore=null;
+  if(S.tilt!==null){
+    var a=Math.abs(S.tilt);
+    tiltScore = a<=1.5 ? 100 : Math.max(0,Math.round(100-(a-1.5)*14));
+  }
+
+  var total;
+  if(tiltScore!==null) total=0.26*brightScore+0.20*contrastScore+0.30*compScore+0.24*tiltScore;
+  else total=0.34*brightScore+0.26*contrastScore+0.40*compScore;
+  var score=Math.max(0,Math.min(100,Math.round(total)));
+
+  var issues=[];
+  if(mean<0.36) issues.push({p:(0.36-mean), msg:'조금 어두워요 — 밝기 슬라이더를 +15 정도 올려보세요.'});
+  if(mean>0.68 || clipH/n>0.08) issues.push({p:Math.max(mean-0.68,clipH/n-0.08)*1.2+0.02, msg:'조금 밝아요 — 밝기를 −10 정도 낮추거나 살짝 그늘로 옮겨보세요.'});
+  if(sd<0.12) issues.push({p:(0.12-sd)*1.6, msg:'대비가 낮아요 — 빛이 옆에서 드는 방향으로 반 걸음 움직여보세요.'});
+  if(tiltScore!==null && Math.abs(S.tilt)>1.5) issues.push({p:0.06+Math.abs(S.tilt)*0.012, msg:'수평이 '+Math.abs(S.tilt).toFixed(1)+'° 기울었어요 — 초록 수평 표시에 맞춰 폰을 살짝 돌려주세요.'});
+  if(compScore<62) issues.push({p:(62-compScore)/100, msg:COMP_MSG[S.guide]});
+  issues.sort(function(a,b){return b.p-a.p});
+  var feedback, emoji;
+  if(!issues.length){ feedback='구도·수평·밝기 모두 안정적이에요. 이대로 저장해도 좋아요!'; emoji='✨'; }
+  else { feedback=issues[0].msg; emoji=score>=80?'👍':score>=60?'🙂':'🔧'; }
+
+  var metrics=[
+    {label:'밝기', score:brightScore, text: mean<0.36?'어두움':(mean>0.66?'밝음':'적정')},
+    {label:'대비', score:contrastScore, text: sd<0.12?'낮음':(sd>0.36?'강함':'선명')},
+    {label:'수평', score:tiltScore, text: tiltScore===null?'센서 없음':(Math.abs(S.tilt)<=1.5?(Math.abs(S.tilt).toFixed(1)+'° 안정'):(Math.abs(S.tilt).toFixed(1)+'° 기울어짐'))},
+    {label:'구도', score:compScore, text: compScore>=78?'좋음':(compScore>=60?'보통':'아쉬움')}
+  ];
+
+  return {score:score, feedback:feedback, emoji:emoji, metrics:metrics, mean:mean, sd:sd, compScore:compScore, tiltScore:tiltScore};
+}
+
+/* =========================================================
+   리뷰 오버레이
+   ========================================================= */
+function drawGuideOn(ctx,w,h){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" preserveAspectRatio="none" width="'+w+'" height="'+h+'">'+
+    '<style>.g{stroke:#f5c542;stroke-width:2.6;fill:none;stroke-opacity:.95;stroke-linecap:round}.g2{stroke:#f5c542;stroke-width:1.9;fill:none;stroke-opacity:.55;stroke-linecap:round}.t{fill:#f5c542;font-size:10px;font-weight:700;font-family:sans-serif}.dot{fill:#f5c542;stroke:none}</style>'+
+    guideInner(S.guide,S.flipX,S.flipY)+'</svg>';
+  return new Promise(function(res){
+    try{
+      var img=new Image();
+      img.onload=function(){ try{ ctx.drawImage(img,0,0,w,h); }catch(_){} res(true); };
+      img.onerror=function(){ res(false); };
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    }catch(_){ res(false); }
+  });
+}
+
+function renderReviewImg(){
+  var shot=S.lastShot; if(!shot) return;
+  var seq=++rvSeq;
+  if(S.saveGuide){
+    var out=document.createElement('canvas'); out.width=shot.canvas.width; out.height=shot.canvas.height;
+    var ctx=out.getContext('2d'); ctx.drawImage(shot.canvas,0,0);
+    drawGuideOn(ctx,out.width,out.height).then(function(){
+      if(seq!==rvSeq) return;
+      S.previewCanvas=out;
+      rvImg.src=out.toDataURL('image/jpeg',0.9);
+    });
+  } else {
+    S.previewCanvas=shot.canvas;
+    rvImg.src=shot.canvas.toDataURL('image/jpeg',0.9);
+  }
+}
+
+function renderAnalysis(a){
+  rvScore.className='rv-score '+(a.score>=85?'':(a.score>=62?'mid':'low'));
+  rvScore.innerHTML='<b>'+a.score+'<i>점</i></b><span id="rvGrade">'+ (a.score>=85?'명작 각':(a.score>=70?'좋은 사진':(a.score>=55?'괜찮아요':'한 번 더'))) +'</span>';
+  rvFb.innerHTML='<span class="em">'+a.emoji+'</span>'+a.feedback;
+  var html='';
+  for(var i=0;i<a.metrics.length;i++){
+    var m=a.metrics[i];
+    var cls=(m.score===null)?'':(m.score>=75?'':(m.score>=50?'mid':'low'));
+    var wd=(m.score===null)?0:Math.max(4,Math.round(m.score));
+    html+='<div class="metric '+cls+'"><div class="mt"><span>'+m.label+'</span><b>'+(m.score===null?'–':m.score)+'</b></div>'+
+          '<div class="mv">'+m.text+'</div><div class="mbar"><i style="width:'+wd+'%"></i></div></div>';
+  }
+  rvMetrics.innerHTML=html;
+}
+
+function showReview(){
+  var shot=S.lastShot; if(!shot) return;
+  S.saveGuide=false; rvGuideChk.checked=false; rvSaved.textContent='';
+  rvGuideName.textContent=GUIDES[S.guide].label+' 가이드';
+  renderReviewImg();
+  renderAnalysis(shot.analysis);
+  review.classList.add('show');
+  document.body.classList.add('lock');
+}
+function closeReview(){
+  review.classList.remove('show');
+  document.body.classList.remove('lock');
+  rvSaved.textContent='';
+}
+rvGuideChk.addEventListener('change',function(){
+  S.saveGuide=rvGuideChk.checked;
+  renderReviewImg();
+});
+rvClose.addEventListener('click',closeReview);
+rvRetake.addEventListener('click',function(){ closeReview(); toast('좋은 구도로 다시 찍어보세요'); });
+
+rvSave.addEventListener('click',function(){
+  var shot=S.lastShot; if(!shot) return;
+  var out=S.previewCanvas;
+  if(!out || (S.saveGuide && out===shot.canvas)){
+    out=document.createElement('canvas'); out.width=shot.canvas.width; out.height=shot.canvas.height;
+    var octx=out.getContext('2d'); octx.drawImage(shot.canvas,0,0);
+    var go=function(){
+      out.toBlob(function(blob){ finishSave(blob); },'image/jpeg',0.92);
+    };
+    if(S.saveGuide) drawGuideOn(octx,out.width,out.height).then(go); else go();
+    return;
+  }
+  out.toBlob(function(blob){ finishSave(blob); },'image/jpeg',0.92);
+});
+function finishSave(blob){
+  if(!blob){ rvSaved.textContent='저장에 실패했어요. 다시 시도해 주세요.'; return; }
+  var now=new Date();
+  var p=function(v){return String(v).padStart(2,'0')};
+  var name='gene-gudocam-'+now.getFullYear()+p(now.getMonth()+1)+p(now.getDate())+'-'+p(now.getHours())+p(now.getMinutes())+p(now.getSeconds())+'.jpg';
+  try{
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=name; a.style.display='none';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },5000);
+    rvSaved.textContent='✅ 갤러리(다운로드)에 저장했어요 · '+name;
+    toast('갤러리에 저장했어요');
+  }catch(e){
+    rvSaved.textContent='저장을 시작하지 못했어요. 사진을 길게 눌러 저장해 보세요.';
+  }
+}
+
+/* =========================================================
+   PWA 설치 · 서비스 워커
+   ========================================================= */
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); deferredPrompt=e;
+  installBtn.classList.remove('hidden');
+});
+installBtn.addEventListener('click',function(){
+  if(!deferredPrompt){ toast('브라우저 메뉴의 "홈 화면에 추가"를 이용해 주세요'); return; }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt=null; installBtn.classList.add('hidden'); });
+});
+window.addEventListener('appinstalled',function(){ installBtn.classList.add('hidden'); toast('gene 구도캠을 설치했어요'); });
+
+/* =========================================================
+   초기화 — 인트로 없이 바로 카메라 · 3분할 · 수평계
+   ========================================================= */
+function init(){
+  drawFallback();
+  buildSitChips();
+  buildGuideGrid();
+  buildFilterChips();
+  var ch=sitRow.children;
+  for(var i=0;i<ch.length;i++) ch[i].classList.toggle('on', ch[i].dataset.sit===S.situation);
+  tipEmoji.textContent=SITUATIONS[S.situation].emoji;
+  tipText.textContent=SITUATIONS[S.situation].tip;
+  S.marker=defaultMarker();
+  refreshGuideUI(true);
+  selectFilter('basic');
+  applyPreviewStyles();
+  updateLevel();
+  setupTilt();
+  startCamera();
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+  if(navigator.serviceWorker && navigator.serviceWorker.register){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  }
+  // 테스트/디버그용 훅
+  window.__gudo={state:S, tilt:function(deg){ S.sensorSeen=true; S.tilt=deg; updateLevel(); }, capture:doCapture};
+}
+init();
+})();
+</script>
+</body>
+</html>

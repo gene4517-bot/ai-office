@@ -1,0 +1,65 @@
+{
+  "name": "gene 구도캠",
+  "short_name": "구도캠",
+  "description": "gene 구도캠 — 3분할·황금나선·수평계·필름 색감·구도 분석까지, 0원 온디바이스 카메라 구도 코치. 열자마자 바로 촬영.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./gudocam.html",
+  "scope": "./gudocam.html",
+  "id": "./gudocam.html",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "background_color": "#050507",
+  "theme_color": "#d4af37",
+  "categories": [
+    "photo",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "assets/gudocam-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/gudocam-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/gudocam-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/gudocam-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/gudocam-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "구도캠 열기",
+      "url": "./gudocam.html"
+    },
+    {
+      "name": "AI 사용량",
+      "url": "./limits.html"
+    }
+  ]
+}
