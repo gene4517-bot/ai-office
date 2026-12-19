@@ -786,6 +786,16 @@ def do_action(payload):
 _boot_cache = {"ts": 0.0, "up": None}
 
 
+def _trim_memory():
+    """8GB PC 경량화: 요청 처리 직후 안 쓰는 작업 집합 페이지를 OS 에 반납."""
+    if not IS_WIN:
+        return
+    try:
+        ctypes.windll.psapi.EmptyWorkingSet(ctypes.windll.kernel32.GetCurrentProcess())
+    except Exception:
+        pass
+
+
 def uptime_seconds():
     """PC 부팅 후 경과 초. Windows 는 GetTickCount64(무비용)."""
     try:
@@ -814,6 +824,10 @@ def build_stats():
     mem = mem_info()
     up = uptime_seconds()
     vol = volume_info()
+    try:
+        _trim_memory()
+    except Exception:
+        pass
     return {
         "ok": True,
         "app": APP_NAME,
@@ -836,6 +850,7 @@ def build_stats():
         "caps": {"volume": vol.get("percent") is not None, "psutil": psutil is not None},
         "ts": int(time.time()),
     }
+    # 호출자(build_stats) 쪽에서 _trim_memory 호출
 
 
 # ----------------------------------------------------------------------------
