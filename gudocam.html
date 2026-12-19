@@ -31,7 +31,7 @@ html{overflow-x:hidden}
 body{
   min-height:100dvh; -webkit-text-size-adjust:100%;
   font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,"Helvetica Neue",Arial,sans-serif;
-  padding-bottom:calc(96px + var(--sb));
+  padding-bottom:calc(132px + var(--sb));
 }
 button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 body.lock{overflow:hidden}
@@ -48,27 +48,27 @@ body.lock{overflow:hidden}
 
 /* ---------- 뷰파인더 ---------- */
 .viewwrap{
-  position:relative; width:100%; aspect-ratio:3/4; border-radius:24px; overflow:hidden;
+  position:relative; width:min(100%, 35.5dvh); margin:0 auto; aspect-ratio:3/4; border-radius:24px; overflow:hidden;
   background:#050507; border:1px solid #2c2513;
   box-shadow:0 14px 40px rgba(0,0,0,.66), 0 0 0 1px rgba(212,175,55,.06);
+  isolation:isolate;
   touch-action:manipulation; user-select:none; -webkit-user-select:none;
 }
-.mediabox{position:absolute;inset:0;transform-origin:center center;will-change:transform,filter;transition:filter .25s,transform .2s}
-#cam,#fallbackBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#050507}
-#cam{opacity:0;transition:opacity .35s}
-#fallbackBg{opacity:1;transition:opacity .35s}
+.mediabox{position:absolute;inset:0;z-index:1;transform-origin:center center;transition:filter .25s,transform .2s}
+#cam,#fallbackBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#cam{background:transparent;opacity:0;transition:opacity .35s}
+#fallbackBg{background:#050507;opacity:1;transition:opacity .35s}
 .viewwrap.cam-on #cam{opacity:1}
 .viewwrap.cam-on #fallbackBg{opacity:0}
 
-#guideSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-  filter:drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(0 0 3px rgba(0,0,0,.55))}
+#guideSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .gsvg .g{stroke:#f5c542;stroke-width:1.5;fill:none;stroke-opacity:.95;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .gsvg .g2{stroke:#f5c542;stroke-width:1.1;fill:none;stroke-opacity:.48;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .gsvg .dot{fill:#f5c542;stroke:none}
 .gsvg .t{fill:#f5c542;font-size:9.5px;font-weight:700}
 
 #marker{
-  position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:3;
+  position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;z-index:4;
   transition:left .18s ease-out, top .18s ease-out;
 }
 #marker .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold2);
@@ -82,13 +82,13 @@ body.lock{overflow:hidden}
 @keyframes mpulse{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.35), 0 0 0 0 rgba(245,197,66,.55)}50%{box-shadow:0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.35), 0 0 0 7px rgba(245,197,66,0)}}
 
 #levelLine{position:absolute;left:8%;right:8%;top:50%;height:0;pointer-events:none;opacity:0;
-  transform-origin:50% 50%;transition:transform .08s linear,opacity .25s;z-index:2}
+  transform-origin:50% 50%;transition:transform .08s linear,opacity .25s;z-index:3}
 #levelLine::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;border-radius:2px;
   background:linear-gradient(90deg, transparent, var(--gold2) 16%, var(--gold2) 84%, transparent)}
 #levelLine.level::before{top:-1.5px;height:3px;background:linear-gradient(90deg, transparent, var(--ok) 14%, var(--ok) 86%, transparent);box-shadow:0 0 12px rgba(34,197,94,.9)}
 #levelLine::after{content:"";position:absolute;left:50%;top:-5px;width:2px;height:10px;margin-left:-1px;background:rgba(0,0,0,.7);border-radius:1px}
 
-.lvbadge{position:absolute;left:10px;top:10px;z-index:4;display:inline-flex;align-items:center;gap:5px;
+.lvbadge{position:absolute;left:10px;top:10px;z-index:5;display:inline-flex;align-items:center;gap:5px;
   padding:6px 11px 6px 9px;border-radius:999px;background:rgba(5,5,7,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border:1px solid rgba(245,197,66,.38);color:var(--gold2);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
   letter-spacing:-.2px;white-space:nowrap;pointer-events:auto}
@@ -96,11 +96,11 @@ body.lock{overflow:hidden}
 .lvbadge.level{background:var(--ok);color:#07150c;border-color:var(--ok);box-shadow:0 0 16px rgba(34,197,94,.6)}
 .lvbadge.wait{border-style:dashed;color:var(--gold2);opacity:.92}
 
-.vrt{position:absolute;right:10px;top:10px;z-index:4;display:flex;gap:6px;pointer-events:none}
+.vrt{position:absolute;right:10px;top:10px;z-index:5;display:flex;gap:6px;pointer-events:none}
 .vpill{padding:6px 10px;border-radius:999px;background:rgba(5,5,7,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border:1px solid rgba(245,197,66,.3);color:var(--gold2);font-size:11.5px;font-weight:800;letter-spacing:-.1px;font-variant-numeric:tabular-nums}
 
-.vbl{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;pointer-events:none}
+.vbl{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;pointer-events:none}
 .cambadge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 10px;border-radius:999px;
   background:rgba(5,5,7,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.1);color:var(--txt2);font-size:11px;font-weight:700;pointer-events:auto;letter-spacing:-.1px}
@@ -111,7 +111,7 @@ body.lock{overflow:hidden}
 .retry{display:none;margin-left:4px;padding:4px 9px;border-radius:999px;background:var(--gold2);color:#1b1505;font-size:11px;font-weight:800;white-space:nowrap}
 .viewwrap.fb .retry{display:inline-block}
 
-.hint{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);z-index:4;max-width:88%;text-align:center;
+.hint{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);z-index:5;max-width:88%;text-align:center;
   padding:6px 12px;border-radius:999px;background:rgba(5,5,7,.62);color:var(--txt2);font-size:11px;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .5s}
 .hint.off{opacity:0}
@@ -196,6 +196,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .shutter:active span{transform:scale(.9);background:var(--gold2)}
 .shutter.busy span{background:var(--gold2)}
 
+/* ---------- 짧은 화면(주소창 보임) 여백 압축 ---------- */
+@media (max-height:760px){
+  .app{padding-top:calc(4px + var(--st))}
+  .topbar{padding-bottom:4px}
+  .panel{gap:7px}
+  .shutterbar{padding-top:16px}
+}
+
 /* ---------- 토스트 ---------- */
 #toast{position:fixed;left:50%;bottom:calc(104px + var(--sb));transform:translate(-50%,10px);z-index:60;
   background:#17140a;border:1px solid #3a3016;color:var(--gold2);font-size:12.5px;font-weight:800;
@@ -260,7 +268,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   <section class="viewwrap" id="viewwrap" aria-label="카메라 뷰파인더">
     <div class="mediabox" id="mediabox">
       <canvas id="fallbackBg" width="600" height="800"></canvas>
-      <video id="cam" playsinline autoplay muted></video>
+      <video id="cam" playsinline webkit-playsinline autoplay muted></video>
     </div>
     <svg id="guideSvg" class="gsvg" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div id="levelLine"></div>
@@ -617,7 +625,10 @@ expVal.addEventListener('click',function(){ S.exp=0; expSlider.value=0; applyPre
 function applyPreviewStyles(){
   var f=FILTERS[S.filter];
   var b=(1+S.exp/100).toFixed(2);
-  mediabox.style.filter=((f.css?f.css+' ':'')+'brightness('+b+')').trim();
+  var fx=[];
+  if(f.css) fx.push(f.css);
+  if(S.exp!==0) fx.push('brightness('+b+')');
+  mediabox.style.filter=fx.join(' ');
   var mirror=(S.camActive && S.facing==='user')?-1:1;
   mediabox.style.transform='scale('+(S.zoom*mirror).toFixed(3)+', '+S.zoom+')';
   zoomPill.textContent=S.zoom+'x';
@@ -753,6 +764,11 @@ function startCamera(){
       clearTimeout(timer);
       if(reqId!==S.reqId){ try{stream.getTracks().forEach(function(t){t.stop()})}catch(_){} return; }
       S.stream=stream; S.camActive=true; S.camStatus='on';
+      try{
+        var vt=stream.getVideoTracks()[0];
+        var actualFacing=(vt && vt.getSettings) ? vt.getSettings().facingMode : '';
+        if(S.facing==='environment' && actualFacing==='user'){ S.facing='user'; }
+      }catch(_){}
       if(video.srcObject!==stream) video.srcObject=stream;
       try{ await video.play(); }catch(_){}
       updateCamUI(); applyPreviewStyles();
