@@ -1,0 +1,62 @@
+{
+  "name": "gene 문서함",
+  "short_name": "gene 문서함",
+  "description": "PDF·엑셀·한글(HWPX/HWP)·텍스트 문서를 폰 안에서 바로 여는 로컬 문서 뷰어 — 광고 0 · 로그인 0 · 외부 전송 0.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./docs.html",
+  "scope": "./",
+  "id": "./docs.html",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "any",
+  "background_color": "#F0F0E0",
+  "theme_color": "#F0F0E0",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "docs-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/docs-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/docs-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/docs-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/docs-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "문서 열기",
+      "short_name": "문서 열기",
+      "url": "./docs.html#open"
+    }
+  ]
+}
