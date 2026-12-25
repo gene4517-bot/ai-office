@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="gene 문서함">
+  <rect width="512" height="512" rx="116" fill="#3E481D"/>
+  <path d="M164 104h136l64 64v236a22 22 0 0 1-22 22H164a22 22 0 0 1-22-22V126a22 22 0 0 1 22-22z" fill="#F0F0E0"/>
+  <path d="M300 104l64 64h-48a16 16 0 0 1-16-16z" fill="#C0CBA9"/>
+  <rect x="188" y="232" width="136" height="18" rx="9" fill="#3E481D"/>
+  <rect x="188" y="274" width="136" height="18" rx="9" fill="#5C6B30"/>
+  <rect x="188" y="316" width="96" height="18" rx="9" fill="#5C6B30"/>
+  <rect x="188" y="358" width="112" height="30" rx="15" fill="#3D7A00"/>
+</svg>
