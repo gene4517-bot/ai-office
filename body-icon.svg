@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="gene 바디케어">
+  <rect width="512" height="512" rx="116" fill="#3E481D"/>
+  <ellipse cx="256" cy="238" rx="98" ry="15" fill="none" stroke="#C0CBA9" stroke-width="6" stroke-dasharray="14 10" opacity=".9"/>
+  <ellipse cx="256" cy="300" rx="86" ry="14" fill="none" stroke="#C0CBA9" stroke-width="6" stroke-dasharray="14 10" opacity=".9"/>
+  <circle cx="256" cy="112" r="44" fill="#F0F0E0"/>
+  <path d="M256 168c-32 0-54 18-58 46l-14 96c-3 22 8 34 26 34h92c18 0 29-12 26-34l-14-96c-4-28-26-46-58-46z" fill="#F0F0E0"/>
+  <path d="M212 204l-44 118" stroke="#F0F0E0" stroke-width="30" stroke-linecap="round" fill="none"/>
+  <path d="M300 204l44 118" stroke="#F0F0E0" stroke-width="30" stroke-linecap="round" fill="none"/>
+  <path d="M232 336l-10 132" stroke="#F0F0E0" stroke-width="42" stroke-linecap="round" fill="none"/>
+  <path d="M280 336l10 132" stroke="#F0F0E0" stroke-width="42" stroke-linecap="round" fill="none"/>
+  <circle cx="256" cy="238" r="15" fill="#C0CBA9"/>
+  <circle cx="256" cy="300" r="13" fill="#3D7A00"/>
+</svg>

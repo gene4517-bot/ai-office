@@ -2,7 +2,7 @@
    - 설치 요건 충족용 최소 구현
    - 네트워크 우선: 항상 최신 파일을 먼저 시도하고, 실패했을 때만 캐시로 대체
    - status.json 은 캐시에 저장하지 않아 화면이 항상 최신 상태를 읽습니다 */
-const CACHE = 'ai-office-v44';
+const CACHE = 'ai-office-v45';
 const PRECACHE = [
   './',
   './index.html',
@@ -56,6 +56,14 @@ const PRECACHE = [
   './assets/office-real-night.jpg',
   './office3d.js',
   './assets/vendor/three.min.js',
+  './body.html',
+  './body-manifest.json',
+  './body-icon.svg',
+  './assets/body-180.png',
+  './assets/body-192.png',
+  './assets/body-512.png',
+  './assets/body-maskable-192.png',
+  './assets/body-maskable-512.png',
   './docs.html',
   './docs-manifest.json',
   './docs-icon.svg',

@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-palette="matcha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<title>🧍 gene 바디케어</title>
+<meta name="robots" content="noindex, nofollow">
+<meta id="themeColor" name="theme-color" content="#F0F0E0">
+<meta name="description" content="gene 바디케어 v1.0 — 3D 체형 확인 · 카메라 전신 촬영 · 자세 각도 분석 · 맞춤 운동 추천. 광고 0 · 로그인 0 · 외부 전송 0.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="gene 바디케어">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./body-manifest.json">
+<link rel="icon" type="image/svg+xml" href="./body-icon.svg">
+<link rel="icon" href="./assets/body-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./assets/body-180.png">
+<script>
+/* 첫 페인트 전에 저장된 테마 적용 (gene_body_theme_v1) */
+try{
+  var __t = JSON.parse(localStorage.getItem('gene_body_theme_v1') || 'null');
+  if (__t && typeof __t === 'object') {
+    if (__t.palette === 'neutral' || __t.palette === 'matcha') document.documentElement.setAttribute('data-palette', __t.palette);
+    if (__t.mode === 'light' || __t.mode === 'dark') document.documentElement.setAttribute('data-theme', __t.mode);
+  }
+}catch(e){}
+</script>
+<style>
+  /* ============================================================
+     gene 바디케어 v1.0 — gene 올인원 v1.2 / 문서함 디자인 토큰 계승 (무빌드 · 순수 CSS)
+     - 팔레트: html[data-palette="matcha"(기본) | "neutral"]
+     - 모드:   html[data-theme="light"(기본) | "dark"]
+     ============================================================ */
+  :root{
+    --sp-0-5:2px; --sp-1:4px; --sp-1-5:6px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
+    --radius-inner:8px; --radius-element:12px; --radius-container:16px; --radius-sheet:24px; --radius-full:9999px;
+    --dur-fast:175ms; --ease-standard:cubic-bezier(.24,1,.4,1);
+    --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+    --focus-ring:0 0 0 3px var(--accent-muted);
+  }
+
+  /* ---------- 🍃 Matcha · 라이트 (기본) ---------- */
+  :root, :root[data-palette="matcha"]{
+    --bg:#F0F0E0; --bg2:#E8EAD8; --card:#FFFFFF; --card2:#F4F5E9; --txt:#3E481D; --txt2:#5C6B30; --dim:#687350;
+    --line:#DCE3CE; --line-strong:#B7C29E; --press:#E8EBDC;
+    --accent:#3E481D; --accentTx:#FFFFFF; --accent-muted:rgba(62,72,29,.085); --accent-soft:#C0CBA9;
+    --green:#3D7A00; --red:#B42318; --blue:#2E4A6E;
+    --nav:rgba(240,240,224,.88);
+    --shadow:0 1px 2px rgba(62,72,29,.05), 0 4px 12px rgba(62,72,29,.07);
+    --shadow-low:0 1px 2px rgba(62,72,29,.06);
+    --shadow-high:0 -10px 36px rgba(62,72,29,.16);
+    --toastBg:#3E481D; --toastTx:#F0F0E0; --toastAct:#C0CBA9;
+    --scrim:rgba(46,54,22,.46);
+    --bc-body:#BFC9A6; --bc-over:#E07A5F; --bc-under:#5B8FC9; --bc-goal:#3F6DB5; --bc-shadow:rgba(62,72,29,.16);
+    --warn:#8A5B00; --warn-bg:#FBF0D2; --good:#2F6B00; --good-bg:#E5F2DA; --bad-bg:#FBE4E1;
+    color-scheme:light;
+  }
+  /* ---------- 🍃 Matcha · 다크 ---------- */
+  :root[data-palette="matcha"][data-theme="dark"], :root[data-theme="dark"]:not([data-palette]){
+    --bg:#12140E; --bg2:#1A1C14; --card:#1E2016; --card2:#262A1C; --txt:#C0CBA9; --txt2:#A3B085; --dim:#8E9C74;
+    --line:rgba(192,203,169,.16); --line-strong:#5A6440; --press:#2C3220;
+    --accent:#C0CBA9; --accentTx:#3E481D; --accent-muted:rgba(192,203,169,.12); --accent-soft:#3E481D;
+    --green:#6DBF2A; --red:#FF7A7A; --blue:#8DB4DC;
+    --nav:rgba(18,20,14,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.24), 0 6px 18px rgba(0,0,0,.22);
+    --shadow-low:0 1px 2px rgba(0,0,0,.28);
+    --shadow-high:0 -10px 40px rgba(0,0,0,.5);
+    --toastBg:#C0CBA9; --toastTx:#1A1C14; --toastAct:#3E481D;
+    --scrim:rgba(0,0,0,.62);
+    --bc-body:#7C8A62; --bc-over:#F08A6E; --bc-under:#7FA9E0; --bc-goal:#9CC0F5; --bc-shadow:rgba(0,0,0,.35);
+    --warn:#E5B95C; --warn-bg:rgba(229,185,92,.14); --good:#8FD46A; --good-bg:rgba(143,212,106,.14); --bad-bg:rgba(255,122,122,.16);
+    color-scheme:dark;
+  }
+  /* ---------- ⚫ Neutral · 라이트 ---------- */
+  :root[data-palette="neutral"]{
+    --bg:#F1F1F1; --bg2:#E7E7E7; --card:#FFFFFF; --card2:#F5F5F5; --txt:#171717; --txt2:#474747; --dim:#6B6B6B;
+    --line:rgba(0,0,0,.08); --line-strong:#D4D4D4; --press:#E9E9E9;
+    --accent:#1B1B1B; --accentTx:#FFFFFF; --accent-muted:rgba(0,0,0,.06); --accent-soft:#E5E5E5;
+    --green:#198100; --red:#C9303A; --blue:#0074E2;
+    --nav:rgba(241,241,241,.9);
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.06);
+    --shadow-low:0 1px 2px rgba(0,0,0,.05);
+    --shadow-high:0 -10px 36px rgba(0,0,0,.18);
+    --toastBg:#1B1B1B; --toastTx:#FFFFFF; --toastAct:#FFCE2F;
+    --scrim:rgba(0,0,0,.42);
+    --bc-body:#C9C9C9; --bc-over:#D97757; --bc-under:#4F86C6; --bc-goal:#2B65B0; --bc-shadow:rgba(0,0,0,.14);
+    --warn:#8A5B00; --warn-bg:#FBF0D2; --good:#1F7A00; --good-bg:#E3F2DC; --bad-bg:#FBE3E3;
+    color-scheme:light;
+  }
+  /* ---------- ⚫ Neutral · 다크 ---------- */
+  :root[data-palette="neutral"][data-theme="dark"]{
+    --bg:#1B1B1B; --bg2:#171717; --card:#262626; --card2:#303030; --txt:#FAFAFA; --txt2:#C4C4C4; --dim:#9E9E9E;
+    --line:rgba(255,255,255,.10); --line-strong:#525252; --press:#353535;
+    --accent:#F1F1F1; --accentTx:#111111; --accent-muted:rgba(255,255,255,.10); --accent-soft:#3A3A3A;
+    --green:#64AF4C; --red:#FF705D; --blue:#6D9CFE;
+    --nav:rgba(27,27,27,.88);
+    --shadow:0 1px 2px rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.22);
+    --shadow-low:0 1px 2px rgba(0,0,0,.28);
+    --shadow-high:0 -10px 40px rgba(0,0,0,.55);
+    --toastBg:#F1F1F1; --toastTx:#111111; --toastAct:#1B1B1B;
+    --scrim:rgba(0,0,0,.66);
+    --bc-body:#7A7A7A; --bc-over:#EE9075; --bc-under:#7BA7E6; --bc-goal:#9FC1F7; --bc-shadow:rgba(0,0,0,.4);
+    --warn:#E5B95C; --warn-bg:rgba(229,185,92,.14); --good:#8FD46A; --good-bg:rgba(143,212,106,.14); --bad-bg:rgba(255,112,93,.16);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--txt);}
+  body{
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    font-size:16px; line-height:1.5; min-height:100vh; overflow-x:hidden;
+    font-feature-settings:"tnum"; font-variant-numeric:tabular-nums;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    transition:background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  }
+  [hidden]{display:none !important;}
+  button,input,textarea,select{font:inherit; color:inherit;}
+  button{cursor:pointer; background:none; border:0; padding:0;}
+  a{color:var(--blue);}
+  h1,h2,h3,h4,p{margin:0;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  ::selection{background:var(--accent-soft); color:var(--txt);}
+
+  /* ---------- App bar ---------- */
+  .appbar{
+    position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:calc(6px + var(--st)) var(--sp-4) 6px; min-height:52px;
+    background:var(--nav); backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:8px; min-width:0;}
+  .brand-ico{
+    width:34px; height:34px; border-radius:10px; display:grid; place-items:center; flex:none;
+    font-size:19px; line-height:1; background:var(--accent-muted); border:1px solid var(--line);
+  }
+  .brand h1{font-size:17px; font-weight:800; letter-spacing:-.025em; white-space:nowrap;}
+  .ver{font-size:11px; font-weight:700; color:var(--txt2); background:var(--accent-muted); border:1px solid var(--line); border-radius:var(--radius-full); padding:2px 8px; white-space:nowrap;}
+  .appbar-actions{display:flex; align-items:center; gap:6px; flex:none;}
+  .priv{font-size:11.5px; font-weight:700; color:var(--txt2); background:var(--card); border:1px solid var(--line); border-radius:var(--radius-full); padding:4px 10px; white-space:nowrap;}
+  .iconbtn{
+    width:44px; height:44px; border-radius:var(--radius-element); display:inline-grid; place-items:center; font-size:19px;
+    color:var(--txt2); flex:none; border:1px solid transparent;
+    transition:background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);
+  }
+  .iconbtn:active{background:var(--press);}
+  #btnTheme{border-color:var(--line); background:var(--card);}
+  .iconbtn.sm{width:38px; height:38px; min-height:38px; font-size:14px; color:var(--dim); border-radius:10px;}
+
+  /* ---------- Tab bar ---------- */
+  .tabbar{
+    position:sticky; top:calc(52px + var(--st)); z-index:25; display:flex; gap:6px; padding:8px var(--sp-4);
+    overflow-x:auto; scrollbar-width:none; background:var(--nav); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .tabbar::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:none; min-height:40px; padding:0 14px; border-radius:var(--radius-full); font-weight:700; font-size:14px;
+    color:var(--txt2); background:var(--card); border:1px solid var(--line); white-space:nowrap; letter-spacing:-.01em;
+    display:inline-flex; align-items:center; gap:5px; transition:background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  }
+  .tab.on{background:var(--accent); color:var(--accentTx); border-color:transparent; font-weight:800;}
+  .tab:active{background:var(--press);}
+  .tab.on:active{background:var(--accent);}
+
+  .disc{
+    margin:0; padding:7px var(--sp-4); font-size:12.5px; font-weight:700; line-height:1.5; text-align:center; word-break:keep-all;
+    color:var(--warn); background:var(--warn-bg); border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- Layout ---------- */
+  main{max-width:1460px; margin:0 auto; padding:14px var(--sp-4) calc(40px + var(--sb));}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-container); padding:var(--sp-4); box-shadow:var(--shadow);}
+  .card + .card{margin-top:12px;}
+  .cardh{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;}
+  .cardh h2{font-size:16px; font-weight:800; letter-spacing:-.025em;}
+  .cardh h3{font-size:15px; font-weight:800; letter-spacing:-.02em;}
+  .row{display:flex; align-items:center; gap:10px;}
+  .row.wrap{flex-wrap:wrap;}
+  .grow{flex:1; min-width:0;}
+  .dim{color:var(--dim);}
+  .small{font-size:12.5px;}
+  .hint{line-height:1.6; word-break:keep-all; margin-top:8px;}
+  .empty{text-align:center; color:var(--dim); padding:22px 14px; font-size:13.5px; line-height:1.75; border:1px dashed var(--line-strong); border-radius:var(--radius-container); background:var(--card2); word-break:keep-all;}
+  .foot{text-align:center; padding:4px 16px 10px; font-size:12px; color:var(--dim); line-height:1.7; word-break:keep-all;}
+  .foot b{color:var(--txt2);}
+
+  /* ---------- Buttons / chips ---------- */
+  .btn{
+    min-height:44px; padding:0 16px; border-radius:var(--radius-element); background:var(--card2); border:1px solid var(--line);
+    font-weight:700; font-size:14.5px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    white-space:nowrap; color:var(--txt); text-decoration:none; letter-spacing:-.01em;
+    transition:background var(--dur-fast) var(--ease-standard), transform var(--dur-fast) var(--ease-standard), opacity var(--dur-fast) var(--ease-standard);
+  }
+  .btn:active{background:var(--press); transform:scale(.985);}
+  .btn.primary{background:var(--accent); color:var(--accentTx); border-color:transparent; font-weight:800;}
+  .btn.primary:active{opacity:.85;}
+  .btn.ghost{background:transparent;}
+  .btn.xs{min-height:36px; padding:0 12px; font-size:13px; border-radius:10px; font-weight:700;}
+  .btn.on{background:var(--accent); color:var(--accentTx); border-color:transparent;}
+  .btn.primary.on{background:var(--accent); color:var(--accentTx);}
+  .btn.danger{color:var(--red); border-color:var(--line-strong); background:var(--card);}
+  .btn.danger.armed{background:var(--red); color:#fff; border-color:transparent;}
+  .btn[disabled]{opacity:.45;}
+  .btn.big{min-height:52px; font-size:16px; padding:0 20px; border-radius:14px; width:100%;}
+  @media (hover:hover){
+    .btn:hover{background:var(--press);}
+    .btn.ghost:hover{background:var(--accent-muted);}
+    .btn.primary:hover{opacity:.9;}
+    .iconbtn:hover{background:var(--press);}
+  }
+  .seg{display:flex; gap:4px; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:4px;}
+  .seg button{
+    flex:1; min-height:40px; border-radius:10px; font-weight:700; font-size:14px; color:var(--dim); padding:0 8px;
+    display:inline-flex; align-items:center; justify-content:center; gap:5px; letter-spacing:-.01em; white-space:nowrap;
+    transition:background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  }
+  .seg button.on{background:var(--accent); color:var(--accentTx); font-weight:800;}
+  .seg.seg-sm button{min-height:36px; font-size:13px;}
+  .chips{display:flex; gap:6px; flex-wrap:wrap;}
+  .chips button{
+    min-height:36px; padding:0 12px; border-radius:var(--radius-full); background:var(--card2); border:1px solid var(--line);
+    font-size:13px; font-weight:700; color:var(--txt2); white-space:nowrap; letter-spacing:-.01em;
+  }
+  .chips button.on{background:var(--accent); color:var(--accentTx); border-color:transparent; font-weight:800;}
+
+  /* ---------- tone chips ---------- */
+  .tone-good{color:var(--good); background:var(--good-bg);}
+  .tone-warn{color:var(--warn); background:var(--warn-bg);}
+  .tone-bad{color:var(--red); background:var(--bad-bg);}
+  .tone-bal{color:var(--txt2); background:var(--accent-muted);}
+
+  /* ---------- Dashboard grid ---------- */
+  .dash{display:grid; gap:14px; grid-template-areas:"model" "analysis" "input";}
+  .col{min-width:0; display:flex; flex-direction:column; gap:12px;}
+  .col .card + .card{margin-top:0;}
+  @media (min-width:900px){
+    .dash{grid-template-columns:290px minmax(0,1fr); grid-template-areas:"input model" "input analysis"; align-items:start;}
+  }
+  @media (min-width:1200px){
+    .dash{grid-template-columns:300px minmax(0,1fr) 350px; grid-template-areas:"input model analysis"; align-items:start;}
+  }
+
+  /* ---------- Measure inputs ---------- */
+  .mlist{display:flex; flex-direction:column; gap:2px; margin-top:10px;}
+  .mrow{display:grid; grid-template-columns:74px 70px minmax(0,1fr); align-items:center; gap:6px; min-height:38px;}
+  .mname{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--txt2); white-space:nowrap; cursor:pointer;}
+  .mdot{width:8px; height:8px; border-radius:50%; flex:none; background:var(--line-strong);}
+  .mdot.over{background:var(--bc-over);} .mdot.under{background:var(--bc-under);} .mdot.bal{background:var(--good);}
+  .mvalwrap{display:flex; align-items:center; gap:2px;}
+  .mnum{
+    width:52px; text-align:right; background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:4px 5px;
+    font-size:13.5px; font-weight:800; min-height:32px; color:var(--txt); outline:none; appearance:textfield; -moz-appearance:textfield;
+  }
+  .mnum::-webkit-outer-spin-button, .mnum::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+  .mnum:focus{border-color:var(--accent); box-shadow:var(--focus-ring);}
+  .munit{font-size:11px; color:var(--dim); flex:none;}
+  .mrange{width:100%; min-width:0; accent-color:var(--accent); height:32px; margin:0; cursor:pointer;}
+  #sexSeg{margin-top:2px;}
+
+  /* ---------- Model card ---------- */
+  .modelcard{padding-bottom:12px;}
+  .viewchips button{min-height:34px; padding:0 11px;}
+  .stage{position:relative; width:100%; height:380px; border-radius:var(--radius-container); background:
+      radial-gradient(ellipse at 50% 88%, var(--bg2) 0%, transparent 62%), var(--card2);
+    border:1px solid var(--line); overflow:hidden;}
+  @media (min-height:820px) and (min-width:1200px){ .stage{height:430px;} }
+  #bodyCanvas{display:block; width:100%; height:100%; cursor:grab; touch-action:none;}
+  #bodyCanvas.grabbing{cursor:grabbing;}
+  .stagehint{position:absolute; left:10px; top:8px; font-size:11.5px; font-weight:700; color:var(--txt2); background:var(--card); border:1px solid var(--line); border-radius:var(--radius-full); padding:3px 9px; pointer-events:none;}
+  .stagehint.right{left:auto; right:10px;}
+  .modelctrl{display:flex; align-items:center; flex-wrap:wrap; gap:6px 16px; margin-top:10px;}
+  .switchline{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:var(--txt2); cursor:pointer; min-height:36px; white-space:nowrap;}
+  .switch{
+    appearance:none; -webkit-appearance:none; width:44px; height:26px; border-radius:999px; background:var(--line-strong);
+    position:relative; flex:none; cursor:pointer; transition:background var(--dur-fast) var(--ease-standard); margin:0; border:0; min-height:0;
+  }
+  .switch::after{content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.3); transition:transform var(--dur-fast) var(--ease-standard);}
+  .switch:checked{background:var(--accent);}
+  .switch:checked::after{transform:translateX(18px);}
+  .legend{display:flex; gap:10px; font-size:12px; color:var(--txt2); margin-left:auto;}
+  .legend span{display:inline-flex; align-items:center; gap:4px;}
+  .lg{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .lg.over{background:var(--bc-over);} .lg.bal{background:var(--bc-body);} .lg.under{background:var(--bc-under);}
+  .goaldet{margin-top:10px; border-top:1px solid var(--line); padding-top:8px;}
+  .goaldet summary{cursor:pointer; font-size:13.5px; font-weight:800; color:var(--txt2); min-height:36px; display:flex; align-items:center; gap:8px; list-style:none;}
+  .goaldet summary::-webkit-details-marker{display:none;}
+  .goaldet summary::before{content:'▸'; color:var(--dim); transition:transform var(--dur-fast) var(--ease-standard);}
+  .goaldet[open] summary::before{transform:rotate(90deg);}
+  #goalList{margin-top:4px;}
+  #btnGoalAuto{margin-top:8px;}
+
+  /* ---------- Analysis ---------- */
+  .stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+  .stat{background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:9px 10px; display:flex; flex-direction:column; gap:3px; min-width:0;}
+  .slabel{font-size:11.5px; font-weight:700; color:var(--dim); letter-spacing:.02em;}
+  .svalrow{display:flex; align-items:baseline; gap:3px;}
+  .sval{font-size:21px; font-weight:800; letter-spacing:-.03em; line-height:1.15; color:var(--txt);}
+  .sunit{font-size:10.5px; color:var(--dim); font-weight:700;}
+  .schip{font-size:11px; font-weight:800; border-radius:6px; padding:2px 5px; align-self:flex-start; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .mini-bar{position:relative; height:6px; border-radius:999px; background:var(--line); margin-top:3px; overflow:visible;}
+  .mini-bar i{position:absolute; top:-3px; width:12px; height:12px; margin-left:-6px; border-radius:50%; background:var(--accent); border:2px solid var(--card2); box-shadow:0 1px 2px rgba(0,0,0,.25);}
+  .mini-bar u{position:absolute; top:-2px; width:2px; height:10px; background:var(--red); border-radius:1px; opacity:.8;}
+
+  .shapecard{display:flex; gap:12px; align-items:flex-start;}
+  .shapeico{width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:28px; flex:none; background:var(--accent-muted); border:1px solid var(--line);}
+  .shapebody{min-width:0;}
+  .shapebody h3{font-size:20px; font-weight:800; letter-spacing:-.025em; line-height:1.25; margin:1px 0 4px;}
+  .shapebody p{color:var(--txt2); line-height:1.55; word-break:keep-all;}
+  .shapechips{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px;}
+  .chip2{font-size:11.5px; font-weight:700; color:var(--txt2); background:var(--card2); border:1px solid var(--line); border-radius:var(--radius-full); padding:2px 8px; white-space:nowrap;}
+
+  .plist{display:flex; flex-direction:column; gap:5px;}
+  .prow{display:grid; grid-template-columns:66px minmax(0,1fr) 86px 78px; align-items:center; gap:6px; min-height:30px;}
+  .pname{font-size:12.5px; font-weight:700; color:var(--txt2); white-space:nowrap;}
+  .pbar{position:relative; height:6px; border-radius:999px; background:linear-gradient(90deg, var(--accent-muted) 0 45%, transparent 45% 55%, var(--accent-muted) 55% 100%); border:1px solid var(--line);}
+  .pbar .pc{position:absolute; top:-1px; bottom:-1px; left:50%; width:2px; margin-left:-1px; background:var(--line-strong);}
+  .pbar b{position:absolute; top:50%; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--accent); border:2px solid var(--card); box-shadow:0 1px 2px rgba(0,0,0,.25);}
+  .prow.over .pbar b{background:var(--bc-over);} .prow.under .pbar b{background:var(--bc-under);}
+  .pnum{font-size:12.5px; font-weight:800; text-align:right; white-space:nowrap;}
+  .pnum small{font-weight:600; color:var(--dim); font-size:11px;}
+  .pchip{font-size:11px; font-weight:800; border-radius:7px; padding:3px 5px; text-align:center; white-space:nowrap;}
+  .pchip.over{color:#fff; background:var(--bc-over);} .pchip.under{color:#fff; background:var(--bc-under);} .pchip.bal{color:var(--good); background:var(--good-bg);}
+
+  .rectop{display:flex; flex-direction:column; gap:8px;}
+  .rtitem{display:flex; align-items:center; gap:9px; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:8px 10px;}
+  .rtrank{width:24px; height:24px; border-radius:8px; display:grid; place-items:center; flex:none; background:var(--accent); color:var(--accentTx); font-weight:800; font-size:12.5px;}
+  .rtico{font-size:20px; flex:none;}
+  .rtbody{display:flex; flex-direction:column; min-width:0; gap:1px;}
+  .rtbody b{font-size:13.5px; font-weight:800; letter-spacing:-.01em;}
+  .rwhy{color:var(--bc-under); font-weight:700;}
+
+  /* ---------- Camera tab ---------- */
+  .camgrid{display:grid; gap:12px; grid-template-columns:1fr;}
+  @media (min-width:1080px){ .camgrid{grid-template-columns:minmax(0,1fr) 330px; align-items:start;} .camgrid > .card + .card{margin-top:0;} }
+  .camchip{font-size:11.5px; font-weight:800; border-radius:var(--radius-full); padding:3px 10px; background:var(--accent-muted); color:var(--txt2); border:1px solid var(--line); white-space:nowrap;}
+  .camchip.on{color:var(--good); background:var(--good-bg);}
+  .camstage{position:relative; width:100%; aspect-ratio:16/9; max-width:min(100%, calc(40vh * 16 / 9)); margin:0 auto; background:#0c0e09; border-radius:16px; overflow:hidden; border:1px solid var(--line);}
+  .camstage:fullscreen{aspect-ratio:auto; width:100vw; max-width:none; height:100vh; border-radius:0; border:0;}
+  .camstage video{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000;}
+  .camstage.mirror video{transform:scaleX(-1);}
+  #camGuide{position:absolute; inset:0; width:100%; height:100%; pointer-events:none;}
+  .camoverlay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 40%, rgba(34,40,22,.86), rgba(10,12,7,.94)); color:#F0F0E0; padding:16px; text-align:center; overflow:auto;}
+  .cammsg{max-width:460px; display:flex; flex-direction:column; align-items:center; gap:9px;}
+  .cammsg .camico{font-size:42px; line-height:1;}
+  .cammsg b{font-size:17px; letter-spacing:-.02em;}
+  .cammsg .dim{color:#C0CBA9; line-height:1.65; word-break:keep-all;}
+  .camerr{color:#FFB9AD; font-size:12.5px; line-height:1.65; font-weight:700; background:rgba(180,35,24,.28); border:1px solid rgba(255,130,110,.45); border-radius:12px; padding:9px 12px; word-break:keep-all; text-align:left;}
+  .camcount{position:absolute; inset:0; display:grid; place-items:center; font-size:clamp(88px,18vw,180px); font-weight:900; color:#fff; text-shadow:0 4px 34px rgba(0,0,0,.65); pointer-events:none; line-height:1;}
+  .camflash{position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none;}
+  .camflash.go{animation:camflash .38s ease-out;}
+  @keyframes camflash{0%{opacity:.92}100%{opacity:0}}
+  .camctrl{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-top:10px;}
+  .camctrl .seg{flex:1 1 190px; max-width:260px;}
+  .camshoot{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; margin-top:10px; padding-top:10px; border-top:1px solid var(--line);}
+  .camshoot .btn.primary{flex:1 1 160px;}
+  .shotlist{display:flex; flex-direction:column; gap:10px; margin-top:6px;}
+  .shot{display:flex; gap:10px; align-items:flex-start; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:8px;}
+  .shot img{width:92px; flex:none; height:auto; border-radius:8px; border:1px solid var(--line); background:#000;}
+  .shbody{flex:1; min-width:0; display:flex; flex-direction:column; gap:5px;}
+  .shbody b{font-size:13.5px; font-weight:800;}
+
+  /* ---------- Posture tab ---------- */
+  .posthead{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+  .posthead h2{font-size:18px; font-weight:800; letter-spacing:-.02em; margin-bottom:4px;}
+  .posthead p{line-height:1.6; word-break:keep-all; max-width:760px;}
+  .scorebox{display:flex; align-items:center; gap:12px; background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:10px 14px; min-width:230px;}
+  .scoring{width:56px; height:56px; border-radius:50%; display:grid; place-items:center; flex:none; font-size:18px; font-weight:900; letter-spacing:-.02em; background:var(--accent-muted); color:var(--txt); border:3px solid var(--line-strong);}
+  .scoring.good{border-color:var(--good); color:var(--good);} .scoring.warn{border-color:var(--warn); color:var(--warn);} .scoring.bad{border-color:var(--red); color:var(--red);}
+  .scoretxt{display:flex; flex-direction:column; gap:1px;}
+  .scoretxt b{font-size:14px; font-weight:800;}
+  .postgrid{display:grid; gap:12px; grid-template-columns:1fr; margin-top:12px;}
+  @media (min-width:1000px){ .postgrid{grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start;} .postgrid > .card + .card{margin-top:0;} }
+  .cwrap{display:flex; justify-content:center; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:6px; overflow:hidden;}
+  .cwrap canvas{display:block; max-width:100%; border-radius:10px; touch-action:none; cursor:crosshair;}
+  .cwrap canvas.grabbing{cursor:grabbing;}
+  .mlist2{display:flex; flex-direction:column; gap:6px; margin-top:10px;}
+  .metarow{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; align-items:center; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:8px 10px;}
+  .metarow .mtop{display:flex; align-items:baseline; gap:6px; min-width:0;}
+  .metarow .mtop b{font-size:13px; font-weight:800; white-space:nowrap;}
+  .metarow .mtop span{font-size:12px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .mval{font-size:16px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;}
+  .mchip{font-size:11px; font-weight:800; border-radius:7px; padding:3px 6px; text-align:center; white-space:nowrap;}
+
+  /* ---------- Exercise tab ---------- */
+  .exhead{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  .exhead h2{font-size:18px; font-weight:800; letter-spacing:-.02em; margin-bottom:3px;}
+  .exprog{display:flex; flex-direction:column; gap:4px; min-width:230px; flex:1 1 230px; max-width:360px;}
+  .exprog b{font-size:14px; font-weight:800;}
+  .pbar2{height:8px; border-radius:999px; background:var(--line); overflow:hidden;}
+  .pbar2 i{display:block; height:100%; width:0; border-radius:999px; background:var(--green); transition:width var(--dur-fast) var(--ease-standard);}
+  .exgrid{display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); margin-top:12px;}
+  .exgrid > .excard + .excard{margin-top:0;}
+  .excard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius-container); padding:14px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; transition:background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard);}
+  .excard.done{border-color:var(--good); background:linear-gradient(180deg, var(--good-bg), var(--card) 70%);}
+  .extop{display:flex; align-items:center; gap:10px;}
+  .exico{font-size:26px; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; flex:none; background:var(--accent-muted); border:1px solid var(--line);}
+  .exname{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+  .exname b{font-size:15.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3;}
+  .rank{font-size:11.5px; font-weight:800; border-radius:var(--radius-full); padding:3px 9px; background:var(--accent); color:var(--accentTx); flex:none;}
+  .extags{display:flex; flex-wrap:wrap; gap:5px;}
+  .tag{font-size:11.5px; font-weight:800; border-radius:var(--radius-full); padding:3px 9px; background:var(--card2); border:1px solid var(--line); color:var(--txt2); white-space:nowrap;}
+  .tag.t-stretch{color:var(--blue);} .tag.t-strength{color:var(--green);} .tag.t-cardio{color:var(--bc-over);}
+  .exdesc{font-size:13.5px; line-height:1.65; color:var(--txt); word-break:keep-all;}
+  .excaut{font-size:12px; line-height:1.55; color:var(--warn); word-break:keep-all;}
+  .exwhy{display:flex; flex-wrap:wrap; gap:4px;}
+  .rchip{font-size:11px; font-weight:700; color:var(--txt2); background:var(--accent-muted); border-radius:6px; padding:2px 6px; white-space:nowrap;}
+  .exdone{width:100%; margin-top:2px;}
+  .exdone.on{background:var(--good); color:#fff; border-color:transparent;}
+
+  /* ---------- History tab ---------- */
+  .histgrid{display:grid; gap:12px; grid-template-columns:1fr;}
+  @media (min-width:960px){ .histgrid{grid-template-columns:minmax(0,1fr) 340px; align-items:start;} .histgrid > .card + .card{margin-top:0;} }
+  .trendbox{margin-bottom:10px;}
+  .trend{display:flex; align-items:flex-end; gap:6px; height:96px; padding:8px 10px 4px; background:var(--card2); border:1px solid var(--line); border-radius:12px;}
+  .tbar{flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:2px;}
+  .tbar i{display:block; width:70%; max-width:26px; border-radius:6px 6px 2px 2px; background:var(--accent-soft); min-height:4px;}
+  .tbar span{font-size:10px; font-weight:800; color:var(--txt2); line-height:1;}
+  .tbar em{font-size:9.5px; font-style:normal; color:var(--dim); line-height:1;}
+  .histlist{display:flex; flex-direction:column; gap:8px;}
+  .hitem{display:flex; align-items:center; gap:10px; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:9px 8px 9px 12px;}
+  .hdate{display:flex; flex-direction:column; min-width:112px; gap:1px;}
+  .hdate b{font-size:13px; font-weight:800;}
+  .hmid{flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:4px;}
+  .hchip{font-size:11.5px; font-weight:700; color:var(--txt2); background:var(--card); border:1px solid var(--line); border-radius:var(--radius-full); padding:2px 8px; white-space:nowrap;}
+  .histgrid .btn{width:100%; margin-top:8px;}
+  .histgrid hr{border:0; border-top:1px solid var(--line); margin:14px 0 4px;}
+
+  /* ---------- Theme modal ---------- */
+  .scrim{position:fixed; inset:0; z-index:50; background:var(--scrim); display:flex; align-items:flex-end; justify-content:center;}
+  .sheet{
+    width:100%; max-width:620px; max-height:88vh; overflow-y:auto; background:var(--card);
+    border:1px solid var(--line); border-radius:var(--radius-sheet) var(--radius-sheet) 0 0; padding:8px 18px calc(24px + var(--sb));
+    box-shadow:var(--shadow-high); -webkit-overflow-scrolling:touch;
+    animation:sheetUp var(--dur-fast) var(--ease-standard);
+  }
+  @keyframes sheetUp{from{transform:translateY(18px); opacity:.5} to{transform:none; opacity:1}}
+  .sheet-handle{width:36px; height:4px; border-radius:var(--radius-full); background:var(--line-strong); margin:2px auto 10px; opacity:.75;}
+  .sheet-h{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px;}
+  .sheet h2{font-size:18px; font-weight:800; letter-spacing:-.02em;}
+  .set-block{margin-top:14px; display:flex; flex-direction:column; gap:9px;}
+  .set-label{font-size:12.5px; color:var(--dim); font-weight:700; letter-spacing:.02em; padding-left:2px;}
+  .theme-seg button{font-size:14.5px;}
+  .sw{width:16px; height:16px; border-radius:50%; display:inline-block; flex:none; box-shadow:inset 0 0 0 1px rgba(127,127,127,.35);}
+  .sw-matcha{background:linear-gradient(135deg,#3E481D 0 50%,#C0CBA9 50% 100%);}
+  .sw-neutral{background:linear-gradient(135deg,#1B1B1B 0 50%,#F1F1F1 50% 100%);}
+  .theme-preview{margin-top:16px; border-radius:var(--radius-container); border:1px solid var(--line); background:var(--bg2); padding:12px;}
+  .tp-card{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-element); padding:12px 14px; box-shadow:var(--shadow);}
+  .tp-dot{width:34px; height:34px; border-radius:10px; background:var(--accent); color:var(--accentTx); flex:none; display:grid; place-items:center; font-weight:800; font-size:15px;}
+  .tp-card b{display:block; font-size:14px; color:var(--txt);}
+  .tp-sub{font-size:12px; color:var(--dim);}
+
+  /* ---------- Toast ---------- */
+  #toast{
+    position:fixed; left:50%; bottom:calc(24px + var(--sb)); z-index:60; transform:translateX(-50%) translateY(12px);
+    display:flex; align-items:center; gap:12px; max-width:calc(100vw - 28px); padding:11px 16px;
+    background:var(--toastBg); color:var(--toastTx); border-radius:14px; font-size:14px; font-weight:700;
+    box-shadow:0 10px 34px rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s;
+  }
+  #toast.show{opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:520px){
+    .tab{font-size:13px; padding:0 11px;}
+    .stage{height:320px;}
+    .stats{gap:6px;} .sval{font-size:19px;}
+    .prow{grid-template-columns:62px minmax(0,1fr) 76px 68px;}
+    .legend{margin-left:0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{transition:none !important; animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="brand">
+    <span class="brand-ico" aria-hidden="true">🧍</span>
+    <h1>gene 바디케어</h1>
+    <span class="ver">v1.0</span>
+  </div>
+  <div class="appbar-actions">
+    <span class="priv" title="모든 데이터는 이 기기 브라우저 안에서만 처리됩니다">🔒 로컬 전용</span>
+    <button class="iconbtn" id="btnTheme" aria-label="테마" title="테마">🎨</button>
+  </div>
+</header>
+
+<nav class="tabbar" role="tablist" aria-label="주요 화면">
+  <button class="tab on" data-tab="dash" role="tab" aria-selected="true" type="button">📊 대시보드</button>
+  <button class="tab" data-tab="camera" role="tab" aria-selected="false" type="button">📷 실시간 카메라</button>
+  <button class="tab" data-tab="posture" role="tab" aria-selected="false" type="button">🧘 자세 분석</button>
+  <button class="tab" data-tab="exercise" role="tab" aria-selected="false" type="button">🏋️ 운동 추천</button>
+  <button class="tab" data-tab="history" role="tab" aria-selected="false" type="button">🗂 기록·백업</button>
+</nav>
+
+<p class="disc" role="note">⚠️ 일반 건강관리(웰니스) 참고용 도구이며 의료 진단·치료를 대신하지 않습니다.</p>
+
+<main>
+
+  <!-- ================= 대시보드 ================= -->
+  <section id="tab-dash" class="tabpane" role="tabpanel" aria-label="대시보드">
+    <div class="dash">
+
+      <div class="col col-input" style="grid-area:input">
+        <div class="card">
+          <div class="cardh">
+            <h2>📏 내 몸 입력</h2>
+            <button class="btn xs ghost" id="btnResetMeasures" type="button">기본값</button>
+          </div>
+          <div class="seg seg-sm" id="sexSeg" role="group" aria-label="성별 기준">
+            <button type="button" data-sex="m" class="on">👨 남성</button>
+            <button type="button" data-sex="f">👩 여성</button>
+          </div>
+          <div id="measureList" class="mlist"></div>
+          <p class="hint small dim">줄자를 몸에 너무 조이지 않게 댄 둘레를 넣어 주세요. 슬라이더를 움직이면 3D 체형과 판정·운동 추천이 바로 바뀌어요.</p>
+        </div>
+      </div>
+
+      <div class="col col-model" style="grid-area:model">
+        <div class="card modelcard">
+          <div class="cardh">
+            <h2>🧍 3D 체형 입체 보기</h2>
+            <div class="chips viewchips" id="viewChips" role="group" aria-label="보는 방향">
+              <button type="button" data-yaw="0" class="on">정면</button>
+              <button type="button" data-yaw="90">측면</button>
+              <button type="button" data-yaw="180">뒤</button>
+              <button type="button" data-yaw="-90">반대 측면</button>
+            </div>
+          </div>
+          <div class="stage">
+            <canvas id="bodyCanvas" aria-label="3D 체형 인체 모델 — 끌어서 회전"></canvas>
+            <span class="stagehint" id="viewLabel">정면 · 0°</span>
+            <span class="stagehint right">↔ 끌어서 회전</span>
+          </div>
+          <div class="modelctrl">
+            <label class="switchline"><input type="checkbox" class="switch" id="chkHeat" checked><span>색상 히트맵</span></label>
+            <label class="switchline"><input type="checkbox" class="switch" id="chkGoal"><span>목표 겹쳐보기</span></label>
+            <div class="legend" aria-label="히트맵 범례">
+              <span><i class="lg over"></i>나옴</span><span><i class="lg bal"></i>균형</span><span><i class="lg under"></i>들어감</span>
+            </div>
+          </div>
+          <details class="goaldet" id="goalDet">
+            <summary>🎯 목표 체형 설정 <span class="dim small" id="goalSummary"></span></summary>
+            <div id="goalList" class="mlist"></div>
+            <button class="btn xs" id="btnGoalAuto" type="button">표준 목표로 제안</button>
+          </details>
+        </div>
+      </div>
+
+      <div class="col col-analysis" style="grid-area:analysis">
+        <div class="card">
+          <div class="cardh">
+            <h2>📊 종합 지표</h2>
+            <span class="small dim" id="stdWeight"></span>
+          </div>
+          <div class="stats" id="statTiles"></div>
+        </div>
+
+        <div class="card shapecard" id="shapeCard"></div>
+
+        <div class="card">
+          <div class="cardh">
+            <h2>🔍 부위별 판정</h2>
+            <span class="small dim">키·체중 기준 기대값 대비</span>
+          </div>
+          <div id="partList" class="plist"></div>
+        </div>
+
+        <div class="card">
+          <div class="cardh">
+            <h2>🏋️ 추천 운동 TOP 3</h2>
+            <button class="btn xs ghost" id="btnGoExercise" type="button">전체 보기 →</button>
+          </div>
+          <div id="recTop" class="rectop"></div>
+        </div>
+
+        <button class="btn primary big" id="btnSaveSnap" type="button">💾 지금 측정 기록 저장</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 실시간 카메라 ================= -->
+  <section id="tab-camera" class="tabpane" role="tabpanel" aria-label="실시간 카메라" hidden>
+    <div class="camgrid">
+      <div class="card camcard">
+        <div class="cardh">
+          <h2>📷 실시간 카메라 — 전신으로 서기</h2>
+          <span class="camchip" id="camState">카메라 꺼짐</span>
+        </div>
+        <div class="camstage mirror" id="camStage" data-mode="front">
+          <video id="camVideo" playsinline muted autoplay aria-label="실시간 카메라 영상"></video>
+          <canvas id="camGuide" aria-hidden="true"></canvas>
+          <div class="camcount" id="camCount" hidden>5</div>
+          <div class="camflash" id="camFlash" aria-hidden="true"></div>
+          <div class="camoverlay" id="camOverlayMsg">
+            <div class="cammsg">
+              <span class="camico" aria-hidden="true">📷</span>
+              <b>카메라를 켜서 내 몸 전체를 크게 보세요</b>
+              <p class="small dim">모니터 앞 <b>2~3m</b> 뒤에 서서 전신이 화면에 들어오게 해요.<br>영상·사진은 이 브라우저 메모리에서만 쓰고 <b>저장·전송하지 않아요.</b></p>
+              <button class="btn primary big" id="btnCamStart" type="button">📷 카메라 시작</button>
+              <p class="camerr small" id="camErr" role="alert" hidden></p>
+              <button class="btn xs" id="btnCamFallback" type="button" hidden>📂 대신 사진 파일로 올리기</button>
+            </div>
+          </div>
+        </div>
+        <p class="small dim" id="camGuideText" style="margin-top:8px;font-weight:700;">🧍 정면 — 발 어깨너비, 양팔은 몸 옆에, 정면 보기</p>
+        <div class="camctrl">
+          <div class="seg seg-sm" id="camModeSeg" role="group" aria-label="촬영 자세 모드">
+            <button type="button" data-cammode="front" class="on">🧍 정면</button>
+            <button type="button" data-cammode="side">🚶 측면 90°</button>
+          </div>
+          <label class="switchline"><input type="checkbox" class="switch" id="chkMirror" checked><span>거울 모드</span></label>
+          <label class="switchline"><input type="checkbox" class="switch" id="chkGuide" checked><span>정렬 가이드</span></label>
+          <button class="btn xs" id="btnFull" type="button">⛶ 크게 보기</button>
+          <button class="btn xs" id="btnCamStop" type="button" hidden>■ 카메라 끄기</button>
+        </div>
+        <div class="camshoot">
+          <span class="small dim" style="font-weight:700;">셀프 타이머</span>
+          <div class="chips" id="camTimerSeg" role="group" aria-label="셀프 타이머">
+            <button type="button" data-sec="0" class="on">바로</button>
+            <button type="button" data-sec="5">5초</button>
+            <button type="button" data-sec="10">10초</button>
+          </div>
+          <label class="switchline"><input type="checkbox" class="switch" id="chkBeep" checked><span>비프음</span></label>
+          <button class="btn primary" id="btnCapture" type="button">📸 촬영</button>
+        </div>
+        <p class="hint small dim">촬영한 사진은 오른쪽 「방금 찍은 사진」에 담겨요. 「🧘 자세 분석으로 보내기」를 누르면 측면·정면 사진으로 바로 넘어가 거북목·라운드숄더·어깨/골반 기울기를 잴 수 있고, 운동 추천에도 반영돼요.</p>
+      </div>
+
+      <div class="card shots">
+        <div class="cardh"><h3>🖼️ 방금 찍은 사진</h3><span class="small dim">메모리에만 보관</span></div>
+        <div class="shotlist" id="shotList">
+          <div class="empty">아직 찍은 사진이 없어요.<br>카메라를 켜고 정면·측면을 촬영해 보세요.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 자세 분석 ================= -->
+  <section id="tab-posture" class="tabpane" role="tabpanel" aria-label="자세 분석" hidden>
+    <div class="posthead card">
+      <div>
+        <h2>🧘 사진 자세 분석 — 랜드마크 캘리퍼</h2>
+        <p class="small dim">정면·측면 사진 위에서 관절 점을 <b>끌어다 놓으면</b> 각도를 자동으로 계산해요. 사진은 이 브라우저 안에서만 쓰고 <b>저장·전송하지 않아요</b>. (📷 실시간 카메라 탭에서 찍은 사진을 보내도 돼요.)</p>
+      </div>
+      <div class="scorebox" id="postureScoreBox"></div>
+    </div>
+
+    <div class="postgrid">
+      <div class="card postcard">
+        <div class="cardh">
+          <h3>🚶 측면 사진</h3>
+          <div class="row wrap" style="gap:6px">
+            <span class="small dim" id="sideName">사진 없음</span>
+            <button class="btn xs primary" id="btnSideUp" type="button">📷 사진 올리기</button>
+            <button class="btn xs" id="btnSideReset" type="button">점 초기화</button>
+          </div>
+        </div>
+        <input type="file" id="sideFile" accept="image/*" hidden>
+        <div class="cwrap"><canvas id="sideCanvas" aria-label="측면 자세 사진과 관절 점 — 점을 끌어 옮기세요"></canvas></div>
+        <div id="sideMetrics" class="mlist2"></div>
+      </div>
+
+      <div class="card postcard">
+        <div class="cardh">
+          <h3>🧍 정면 사진</h3>
+          <div class="row wrap" style="gap:6px">
+            <span class="small dim" id="frontName">사진 없음</span>
+            <button class="btn xs primary" id="btnFrontUp" type="button">📷 사진 올리기</button>
+            <button class="btn xs" id="btnFrontReset" type="button">점 초기화</button>
+          </div>
+        </div>
+        <input type="file" id="frontFile" accept="image/*" hidden>
+        <div class="cwrap"><canvas id="frontCanvas" aria-label="정면 자세 사진과 관절 점 — 점을 끌어 옮기세요"></canvas></div>
+        <div id="frontMetrics" class="mlist2"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div class="cardh"><h3>📋 자세 분석 요약</h3><span class="small dim">참고용 근사치</span></div>
+      <div id="postSummary"></div>
+    </div>
+  </section>
+
+  <!-- ================= 운동 추천 ================= -->
+  <section id="tab-exercise" class="tabpane" role="tabpanel" aria-label="운동 추천" hidden>
+    <div class="card exhead">
+      <div>
+        <h2>🏋️ 오늘의 맞춤 운동</h2>
+        <p class="small dim" id="exWhy">측정값과 자세 분석 결과에 따라 우선순위를 다시 계산했어요.</p>
+      </div>
+      <div class="exprog">
+        <b id="exProgText">오늘 0 / 0 완료</b>
+        <div class="pbar2"><i id="exProgBar"></i></div>
+        <span class="small dim" id="exStreak">연속 0일</span>
+      </div>
+    </div>
+    <div id="exGrid" class="exgrid"></div>
+    <div class="card" style="margin-top:12px;">
+      <p class="small" style="color:var(--txt2); line-height:1.7; word-break:keep-all;">
+        🩺 <b>운동 전 꼭 확인하세요.</b> 몸을 천천히 풀고 시작하며, 통증·어지럼·가슴 답답함이 있으면 바로 멈춰요. 지병·부상·임신 중이거나 수술 이력이 있으면 운동 전에 의사·전문가와 상의해 주세요. 이 화면은 일반 건강관리 참고용이며 의료 진단·치료를 대신하지 않습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 기록·백업 ================= -->
+  <section id="tab-history" class="tabpane" role="tabpanel" aria-label="기록과 백업" hidden>
+    <div class="histgrid">
+      <div class="card">
+        <div class="cardh"><h2>🗂 측정 이력</h2><span class="small dim" id="histCount"></span></div>
+        <div id="trendBox" class="trendbox"></div>
+        <div id="histList" class="histlist"></div>
+      </div>
+      <div class="card">
+        <h2>💾 백업 · 복원</h2>
+        <p class="small dim" style="line-height:1.65; margin-top:6px; word-break:keep-all;">모든 기록은 이 브라우저(localStorage)에만 있어요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 JSON으로 백업해 두세요.</p>
+        <button class="btn primary" id="btnExport" type="button">⬇️ JSON 백업 내보내기</button>
+        <button class="btn" id="btnImport" type="button">⬆️ JSON 백업 불러오기</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <hr>
+        <button class="btn danger" id="btnResetAll" type="button">🗑️ 전체 기록 지우기</button>
+        <p class="small dim" id="storageInfo" style="margin-top:10px; line-height:1.6;"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <b>⚠️ 일반 건강관리(웰니스) 참고용 도구이며 의료 진단·치료를 대신하지 않습니다.</b><br>
+  gene 바디케어 v1.0 · 100% 로컬 처리 · 광고 0 · 로그인 0 · 추적 0 · 외부 요청 0
+</footer>
+
+<!-- 테마 모달 -->
+<div class="scrim" id="themeModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-h">
+      <h2 id="themeTitle">🎨 테마</h2>
+      <button class="iconbtn" id="themeClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="set-block">
+      <span class="set-label">색감 팔레트</span>
+      <div class="seg theme-seg" id="tsPaletteSeg">
+        <button type="button" data-palette-opt="matcha"><span class="sw sw-matcha" aria-hidden="true"></span>🍃 Matcha</button>
+        <button type="button" data-palette-opt="neutral"><span class="sw sw-neutral" aria-hidden="true"></span>⚫ Neutral</button>
+      </div>
+    </div>
+    <div class="set-block">
+      <span class="set-label">화면 모드</span>
+      <div class="seg theme-seg" id="tsModeSeg">
+        <button type="button" data-theme-opt="dark">🌙 다크</button>
+        <button type="button" data-theme-opt="light">☀️ 라이트</button>
+      </div>
+    </div>
+    <div class="theme-preview" aria-hidden="true">
+      <div class="tp-card">
+        <div class="tp-dot">🧍</div>
+        <div><b>gene 바디케어</b><span class="tp-sub">내 몸 데이터는 이 기기에서만</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   0. 유틸 · 상수
+   ============================================================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const r1 = v => Math.round(v * 10) / 10;
+const LS = 'gene_body_v1', LS_T = 'gene_body_theme_v1';
+
+const META = {
+  height:  { name:'키',        unit:'cm', min:140, max:205, step:0.5 },
+  weight:  { name:'체중',      unit:'kg', min:35,  max:160, step:0.5 },
+  shoulder:{ name:'어깨너비',  unit:'cm', min:30,  max:60,  step:0.5 },
+  chest:   { name:'가슴둘레',  unit:'cm', min:65,  max:150, step:0.5 },
+  waist:   { name:'허리둘레',  unit:'cm', min:50,  max:150, step:0.5 },
+  hip:     { name:'골반둘레',  unit:'cm', min:65,  max:155, step:0.5 },
+  arm:     { name:'윗팔둘레',  unit:'cm', min:18,  max:55,  step:0.5 },
+  thigh:   { name:'허벅지둘레',unit:'cm', min:35,  max:90,  step:0.5 },
+  calf:    { name:'종아리둘레',unit:'cm', min:22,  max:60,  step:0.5 }
+};
+const MEAS_ORDER = ['height','weight','shoulder','chest','waist','hip','arm','thigh','calf'];
+const PART_ORDER = ['shoulder','chest','waist','hip','arm','thigh','calf'];
+
+function defaults(){
+  return {
+    sex:'m',
+    measures:{ height:172, weight:80, shoulder:43, chest:98, waist:92, hip:99, arm:32, thigh:58, calf:38 },
+    goal:{ weight:65, waist:79, hip:92 },
+    goalTouched:false,
+    posture:{ side:null, front:null },
+    history:[],
+    workouts:{},
+    yaw:0, heat:true, goalOn:false
+  };
+}
+
+function sanitize(raw){
+  const d = defaults();
+  if (!raw || typeof raw !== 'object') return d;
+  const s = Object.assign({}, d, raw);
+  s.sex = raw.sex === 'f' ? 'f' : 'm';
+  s.measures = Object.assign({}, d.measures);
+  MEAS_ORDER.forEach(k => { const v = Number(raw.measures && raw.measures[k]); if (isFinite(v)) s.measures[k] = clamp(v, META[k].min, META[k].max); });
+  s.goal = Object.assign({}, d.goal);
+  ['weight','waist','hip'].forEach(k => { const v = Number(raw.goal && raw.goal[k]); if (isFinite(v) && v > 0) s.goal[k] = v; });
+  s.goalTouched = !!raw.goalTouched;
+  s.history = Array.isArray(raw.history) ? raw.history.filter(x => x && typeof x === 'object').slice(-60) : [];
+  s.workouts = (raw.workouts && typeof raw.workouts === 'object') ? raw.workouts : {};
+  s.posture = { side: (raw.posture && raw.posture.side) || null, front: (raw.posture && raw.posture.front) || null };
+  s.heat = raw.heat !== false;
+  s.goalOn = !!raw.goalOn;
+  s.yaw = isFinite(Number(raw.yaw)) ? Number(raw.yaw) : 0;
+  return s;
+}
+
+function loadState(){
+  try { return sanitize(JSON.parse(localStorage.getItem(LS) || 'null')); } catch(e){ return defaults(); }
+}
+let state = loadState();
+if (!state.goalTouched) state.goal = suggestGoal(state.measures);
+
+let saveTimer = 0;
+function save(){ try { localStorage.setItem(LS, JSON.stringify(state)); } catch(e){} }
+function saveSoon(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
+
+let toastTimer = 0;
+function toast(msg, ms){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2400);
+}
+
+function pad2(n){ return String(n).padStart(2, '0'); }
+function todayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function dateLabel(d){ d = d || new Date(); return todayKey(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+
+/* ============================================================
+   1. 체형 분석 로직
+   ============================================================ */
+function suggestGoal(m){
+  const w = clamp(r1(22 * Math.pow(m.height / 100, 2)), 35, 160);
+  const ratio = w / Math.max(30, m.weight);
+  return { weight: w, waist: Math.round(m.height * 0.46), hip: Math.round(m.hip * Math.pow(ratio, 0.35)) };
+}
+
+function expectedFor(sex, m){
+  const R = sex === 'f'
+    ? { h:160, w:55, bmi:21.5, shoulder:37,  chest:86, waist:70, hip:93, arm:26, thigh:53, calf:34 }
+    : { h:172, w:68, bmi:23.0, shoulder:42.5, chest:96, waist:80, hip:95, arm:29, thigh:55, calf:36.5 };
+  const bmi = m.weight / Math.pow(m.height / 100, 2);
+  const hs = Math.pow(m.height / R.h, 0.8);
+  const wr = bmi / R.bmi;
+  return {
+    shoulder: R.shoulder * Math.pow(m.height / R.h, 0.9),
+    chest:  R.chest  * hs * Math.pow(wr, 0.45),
+    waist:  R.waist  * hs * Math.pow(wr, 0.55),
+    hip:    R.hip    * hs * Math.pow(wr, 0.45),
+    arm:    R.arm    * hs * Math.pow(wr, 0.50),
+    thigh:  R.thigh  * hs * Math.pow(wr, 0.45),
+    calf:   R.calf   * hs * Math.pow(wr, 0.35)
+  };
+}
+
+const SHAPES = {
+  apple:     { ico:'🍎', name:'복부 집중형',   desc:'허리 둘레가 가슴·골반에 비해 커서 배·옆구리에 상대적으로 집중된 형태예요.' },
+  imbalance: { ico:'⚖️', name:'상하체 불균형형', desc:'상체와 하체의 발달 차이가 커서 한쪽이 더 두드러져 보이는 형태예요.' },
+  inverted:  { ico:'🔻', name:'역삼각형',     desc:'어깨가 넓고 허리·골반이 상대적으로 작아 상체가 발달한 형태예요.' },
+  triangle:  { ico:'🔺', name:'삼각형',       desc:'골반·허벅지가 어깨보다 넓어 하체가 발달한 형태예요.' },
+  hourglass: { ico:'⏳', name:'모래시계형',   desc:'가슴·골반에 비해 허리가 잘록한 균형 잡힌 형태예요.' },
+  standard:  { ico:'🧍', name:'표준 균형형',   desc:'각 부위가 키·체중 기준 범위 안에서 고르게 균형 잡힌 형태예요.' }
+};
+
+function bmiCat(bmi){
+  if (bmi < 18.5) return { key:'under', name:'저체중', tone:'warn' };
+  if (bmi < 23)   return { key:'normal', name:'정상', tone:'good' };
+  if (bmi < 25)   return { key:'pre', name:'과체중', tone:'warn' };
+  if (bmi < 30)   return { key:'ob1', name:'1단계 비만', tone:'bad' };
+  if (bmi < 35)   return { key:'ob2', name:'2단계 비만', tone:'bad' };
+  return { key:'ob3', name:'3단계 비만', tone:'bad' };
+}
+
+function analyze(){
+  const m = state.measures, sex = state.sex;
+  const exp = expectedFor(sex, m);
+  const bmi = m.weight / Math.pow(m.height / 100, 2);
+  const whr = m.waist / m.hip;
+  const whtr = m.waist / m.height;
+  const parts = {};
+  PART_ORDER.forEach(k => {
+    const ratio = m[k] / exp[k];
+    const pct = (ratio - 1) * 100;
+    const level = ratio >= 1.05 ? 'over' : ratio <= 0.95 ? 'under' : 'bal';
+    parts[k] = { ratio, pct, exp: exp[k], level };
+  });
+  const wcCut = sex === 'f' ? 85 : 90;
+  const whrCut = sex === 'f' ? 0.85 : 0.90;
+  const abdo = m.waist >= wcCut || whr >= whrCut || whtr >= 0.5;
+  const hipW = m.hip / 2.72;
+  const shRatio = m.shoulder / hipW;
+  const imbalance = (parts.thigh.level === 'over' && (parts.chest.level === 'under' || parts.shoulder.level === 'under'))
+                 || (parts.thigh.level === 'under' && parts.chest.level === 'over');
+  let shape;
+  if (abdo && (m.waist >= m.chest * 0.92 || whtr >= 0.52 || m.waist >= wcCut || whr >= whrCut)) shape = 'apple';
+  else if (imbalance) shape = 'imbalance';
+  else if (shRatio >= 1.27) shape = 'inverted';
+  else if (shRatio <= 1.12) shape = 'triangle';
+  else if ((m.chest - m.waist) / m.chest >= 0.12 && (m.hip - m.waist) / m.hip >= 0.14) shape = 'hourglass';
+  else shape = 'standard';
+
+  const bmiC = bmiCat(bmi);
+  const whrStat = whr < whrCut ? { tone:'good', text:'정상 범위' } : (whr < whrCut + 0.05 ? { tone:'warn', text:'주의 범위' } : { tone:'bad', text:'높음' });
+  const whtrStat = whtr < 0.5 ? { tone:'good', text:'정상 (<0.5)' } : (whtr < 0.6 ? { tone:'warn', text:'주의 0.5~0.6' } : { tone:'bad', text:'위험 (≥0.6)' });
+  const waistStat = m.waist >= wcCut ? { tone:'bad', text:'복부비만 기준 이상' } : { tone:'good', text:'기준 미만' };
+  const stdMin = r1(18.5 * Math.pow(m.height / 100, 2)), stdMax = r1(22.9 * Math.pow(m.height / 100, 2));
+  return { m, sex, exp, bmi, whr, whtr, parts, shape, abdo, wcCut, whrCut, bmiC, whrStat, whtrStat, waistStat, stdMin, stdMax, shRatio };
+}
+
+function goalMeasures(){
+  const m = state.measures, g = state.goal;
+  const wr = clamp(g.weight / Math.max(30, m.weight), 0.45, 1.6);
+  return Object.assign({}, m, {
+    weight: g.weight,
+    waist: g.waist,
+    hip: g.hip,
+    chest: m.chest * Math.pow(wr, 0.45),
+    shoulder: m.shoulder * Math.pow(wr, 0.10),
+    arm: m.arm * Math.pow(wr, 0.5),
+    thigh: m.thigh * Math.pow(wr, 0.45),
+    calf: m.calf * Math.pow(wr, 0.35)
+  });
+}
+
+/* ============================================================
+   2. 3D 체형 모델 (Canvas 2D 소프트웨어 렌더러 · 외부 라이브러리 0)
+   ============================================================ */
+function ellPerim(a, b){ return Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b))); }
+function radiiFromCirc(C, k){
+  let a = C / (2 * Math.PI) * 1.08;
+  for (let i = 0; i < 10; i++){ const p = ellPerim(a, a * k); if (!(p > 0)) break; a = a * C / p; }
+  return [a, a * k];
+}
+
+function buildBody(m){
+  const H = m.height;
+  const rW = radiiFromCirc(m.waist, 0.90);
+  const rH = radiiFromCirc(m.hip, 0.82);
+  const rC = radiiFromCirc(m.chest, 0.86);
+  const rA = radiiFromCirc(m.arm, 1.0);
+  const rT = radiiFromCirc(m.thigh, 0.95);
+  const rG = radiiFromCirc(m.calf, 0.95);
+  const shHalf = m.shoulder * 0.44;
+  const belly = Math.max(0, m.waist / H - 0.475) * H * 0.62;
+  const neckR = rA[0] * 1.25;
+  const headA = 0.048 * H, headB = 0.060 * H;
+  const tubes = [];
+
+  tubes.push({ id:'torso', zoneByBand:['hip','hip','waist','waist','chest','chest','shoulder','neck'], rings:[
+    { y:0.452 * H, cx:0, cz:0, rx:rH[0] * 0.93, rz:rH[1] * 0.90 },
+    { y:0.515 * H, cx:0, cz:0, rx:rH[0], rz:rH[1] },
+    { y:0.565 * H, cx:0, cz:belly * 0.45, rx:lerp(rH[0], rW[0], 0.55), rz:lerp(rH[1], rW[1], 0.55) },
+    { y:0.612 * H, cx:0, cz:belly, rx:rW[0], rz:rW[1] },
+    { y:0.662 * H, cx:0, cz:belly * 0.50, rx:lerp(rW[0], rC[0], 0.5), rz:lerp(rW[1], rC[1], 0.5) },
+    { y:0.718 * H, cx:0, cz:0, rx:rC[0], rz:rC[1] },
+    { y:0.772 * H, cx:0, cz:0, rx:lerp(rC[0], shHalf * 0.95, 0.60), rz:lerp(rC[1], rC[1] * 0.84, 0.55) },
+    { y:0.812 * H, cx:0, cz:0, rx:shHalf * 0.95, rz:rC[1] * 0.78 },
+    { y:0.834 * H, cx:0, cz:0, rx:neckR * 1.08, rz:neckR * 1.08 }
+  ] });
+
+  tubes.push({ id:'neck', zoneByBand:['neck'], rings:[
+    { y:0.830 * H, cx:0, cz:0, rx:neckR * 1.06, rz:neckR * 1.06 },
+    { y:0.866 * H, cx:0, cz:0, rx:neckR * 0.92, rz:neckR * 0.92 }
+  ] });
+
+  const headCY = 0.933 * H, headRY = 0.067 * H;
+  tubes.push({ id:'head', zoneByBand:['head','head','head','head','head'], rings:
+    [-0.93, -0.66, -0.22, 0.25, 0.65, 0.92].map(t => ({
+      y: headCY + t * headRY, cx:0, cz:0,
+      rx: headA * Math.sqrt(1 - t * t), rz: headB * Math.sqrt(1 - t * t)
+    }))
+  });
+
+  [-1, 1].forEach(s => {
+    const ax = shHalf * 0.86;
+    tubes.push({ id:'arm' + s, zoneByBand:['arm','arm','arm','arm'], rings:[
+      { y:0.808 * H, cx:s * ax, cz:0, rx:rA[0] * 1.02, rz:rA[1] * 1.02 },
+      { y:0.745 * H, cx:s * (ax + 0.012 * H), cz:0, rx:rA[0] * 0.96, rz:rA[1] * 0.96 },
+      { y:0.630 * H, cx:s * (ax + 0.026 * H), cz:-0.006 * H, rx:rA[0] * 0.82, rz:rA[1] * 0.82 },
+      { y:0.555 * H, cx:s * (ax + 0.030 * H), cz:0.012 * H, rx:rA[0] * 0.70, rz:rA[1] * 0.70 },
+      { y:0.488 * H, cx:s * (ax + 0.032 * H), cz:0.020 * H, rx:rA[0] * 0.56, rz:rA[1] * 0.56 }
+    ] });
+  });
+
+  [-1, 1].forEach(s => {
+    const lx = rH[0] * 0.52;
+    tubes.push({ id:'leg' + s, zoneByBand:['thigh','thigh','thigh','calf','calf','calf','calf'], rings:[
+      { y:0.505 * H, cx:s * lx, cz:0, rx:rT[0], rz:rT[1] },
+      { y:0.425 * H, cx:s * lx, cz:0, rx:rT[0] * 0.90, rz:rT[1] * 0.90 },
+      { y:0.345 * H, cx:s * lx * 0.97, cz:0, rx:rT[0] * 0.74, rz:rT[1] * 0.76 },
+      { y:0.285 * H, cx:s * lx * 0.94, cz:0, rx:rT[0] * 0.60, rz:rT[1] * 0.63 },
+      { y:0.235 * H, cx:s * lx * 0.92, cz:-0.004 * H, rx:rG[0] * 0.96, rz:rG[1] * 0.96 },
+      { y:0.205 * H, cx:s * lx * 0.92, cz:-0.002 * H, rx:rG[0], rz:rG[1] },
+      { y:0.135 * H, cx:s * lx * 0.92, cz:0, rx:rG[0] * 0.72, rz:rG[1] * 0.72 },
+      { y:0.050 * H, cx:s * lx * 0.92, cz:0, rx:rG[0] * 0.46, rz:rG[1] * 0.46 }
+    ] });
+    tubes.push({ id:'foot' + s, zoneByBand:['foot','foot'], rings:[
+      { y:0.048 * H, cx:s * lx * 0.92, cz:0.035 * H, rx:rG[0] * 0.52, rz:rG[1] * 1.50 },
+      { y:0.022 * H, cx:s * lx * 0.92, cz:0.040 * H, rx:rG[0] * 0.56, rz:rG[1] * 1.72 },
+      { y:0.002 * H, cx:s * lx * 0.92, cz:0.040 * H, rx:rG[0] * 0.50, rz:rG[1] * 1.65 }
+    ] });
+  });
+  return { H, tubes };
+}
+
+function hexRgb(hex){
+  hex = String(hex || '').trim().replace('#', '');
+  if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+  const n = parseInt(hex, 16);
+  if (!isFinite(n) || hex.length < 6) return [128, 128, 128];
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function shade(rgb, k){
+  return 'rgb(' + clamp(Math.round(rgb[0] * k), 0, 255) + ',' + clamp(Math.round(rgb[1] * k), 0, 255) + ',' + clamp(Math.round(rgb[2] * k), 0, 255) + ')';
+}
+
+function projectQuads(model, yawRad, scale, ox, oy){
+  const cosA = Math.cos(yawRad), sinA = Math.sin(yawRad);
+  const N = 16, quads = [];
+  model.tubes.forEach(tube => {
+    const rot = tube.rings.map(r => {
+      const pts = new Array(N);
+      for (let i = 0; i < N; i++){
+        const phi = i / N * Math.PI * 2;
+        const x = r.cx + r.rx * Math.cos(phi), z = r.cz + r.rz * Math.sin(phi);
+        const X = x * cosA + z * sinA, Z = -x * sinA + z * cosA;
+        pts[i] = { sx: ox + X * scale, sy: oy - r.y * scale, X: X, Y: r.y, z: Z };
+      }
+      return { pts: pts, ax: r.cx * cosA + r.cz * sinA, az: -r.cx * sinA + r.cz * cosA, y: r.y };
+    });
+    for (let k = 0; k < rot.length - 1; k++){
+      const A = rot[k], B = rot[k + 1], zone = tube.zoneByBand[k] || 'head';
+      const ay = (A.y + B.y) / 2, aax = (A.ax + B.ax) / 2, aaz = (A.az + B.az) / 2;
+      for (let i = 0; i < N; i++){
+        const j = (i + 1) % N;
+        const p1 = A.pts[i], p2 = A.pts[j], p3 = B.pts[j], p4 = B.pts[i];
+        const mx = (p1.X + p2.X + p3.X + p4.X) / 4, my = (p1.Y + p2.Y + p3.Y + p4.Y) / 4, mz = (p1.z + p2.z + p3.z + p4.z) / 4;
+        let nx = mx - aax, ny = my - ay, nz = mz - aaz;
+        const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+        if (nz <= 0.03) continue;
+        quads.push({ p1:p1, p2:p2, p3:p3, p4:p4, z:(p1.z + p2.z + p3.z + p4.z) / 4, nx:nx, ny:ny, nz:nz, zone:zone });
+      }
+    }
+  });
+  quads.sort((a, b) => a.z - b.z);
+  return quads;
+}
+
+const LIGHT = [-0.35, 0.45, 0.82];
+function drawQuads(ctx, quads, opts){
+  for (let i = 0; i < quads.length; i++){
+    const q = quads[i];
+    let fill;
+    if (opts.ghost){
+      fill = 'rgba(' + opts.goal[0] + ',' + opts.goal[1] + ',' + opts.goal[2] + ',0.20)';
+    } else {
+      const d = Math.max(0, q.nx * LIGHT[0] + q.ny * LIGHT[1] + q.nz * LIGHT[2]);
+      const k = 0.52 + 0.52 * d;
+      let rgb = opts.base;
+      if (opts.heat && opts.parts && opts.parts[q.zone]){
+        const lv = opts.parts[q.zone].level;
+        if (lv === 'over') rgb = opts.over; else if (lv === 'under') rgb = opts.under;
+      }
+      fill = shade(rgb, k);
+    }
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.moveTo(q.p1.sx, q.p1.sy); ctx.lineTo(q.p2.sx, q.p2.sy); ctx.lineTo(q.p3.sx, q.p3.sy); ctx.lineTo(q.p4.sx, q.p4.sy);
+    ctx.closePath(); ctx.fill();
+    if (!opts.ghost){ ctx.strokeStyle = fill; ctx.lineWidth = 0.75; ctx.stroke(); }
+  }
+}
+
+function drawSilhouette(ctx, quads, H, oy, scale, color){
+  const B = 56, minX = new Array(B).fill(Infinity), maxX = new Array(B).fill(-Infinity);
+  quads.forEach(q => {
+    [q.p1, q.p2, q.p3, q.p4].forEach(p => {
+      const by = Math.floor(p.Y / H * B);
+      if (by < 0 || by >= B) return;
+      if (p.sx < minX[by]) minX[by] = p.sx;
+      if (p.sx > maxX[by]) maxX[by] = p.sx;
+    });
+  });
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]); ctx.globalAlpha = 0.92;
+  ctx.beginPath();
+  let started = false;
+  for (let b = 0; b < B; b++){
+    if (minX[b] === Infinity) continue;
+    const y = oy - ((b + 0.5) / B) * H * scale;
+    if (!started){ ctx.moveTo(minX[b], y); started = true; } else ctx.lineTo(minX[b], y);
+  }
+  for (let b = B - 1; b >= 0; b--){
+    if (maxX[b] === -Infinity) continue;
+    const y = oy - ((b + 0.5) / B) * H * scale;
+    ctx.lineTo(maxX[b], y);
+  }
+  ctx.closePath(); ctx.stroke();
+  ctx.restore();
+}
+
+function yawName(yaw){
+  const y = ((Math.round(yaw) % 360) + 360) % 360;
+  if (y === 0) return '정면'; if (y === 90) return '측면'; if (y === 180) return '뒤'; if (y === 270) return '반대 측면';
+  return '회전';
+}
+
+let renderRaf = 0;
+function requestRender(){ if (renderRaf) return; renderRaf = requestAnimationFrame(() => { renderRaf = 0; renderBody(); }); }
+
+function renderBody(){
+  const cv = $('#bodyCanvas'); if (!cv) return;
+  const cw = cv.clientWidth, ch = cv.clientHeight;
+  if (cw < 10 || ch < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)){ cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+
+  const cs = getComputedStyle(document.documentElement);
+  const cssv = (k, fb) => cs.getPropertyValue(k).trim() || fb;
+  const base = hexRgb(cssv('--bc-body', '#bfc9a6'));
+  const over = hexRgb(cssv('--bc-over', '#e07a5f'));
+  const under = hexRgb(cssv('--bc-under', '#5b8fc9'));
+  const goalC = hexRgb(cssv('--bc-goal', '#3f6db5'));
+
+  const a = analyze();
+  const m = state.measures, H = m.height;
+  const scale = Math.min(cw / (H * 0.42), ch / (H * 1.10));
+  const ox = cw / 2, oy = ch * 0.965;
+  const yawRad = state.yaw * Math.PI / 180;
+
+  ctx.fillStyle = cssv('--bc-shadow', 'rgba(0,0,0,.16)');
+  ctx.beginPath(); ctx.ellipse(ox, oy + 2, H * 0.16 * scale, H * 0.026 * scale, 0, 0, Math.PI * 2); ctx.fill();
+
+  if (state.goalOn){
+    const gQuads = projectQuads(buildBody(goalMeasures()), yawRad, scale, ox, oy);
+    drawQuads(ctx, gQuads, { ghost:true, goal:goalC });
+    drawSilhouette(ctx, gQuads, H, oy, scale, 'rgb(' + goalC[0] + ',' + goalC[1] + ',' + goalC[2] + ')');
+  }
+
+  const quads = projectQuads(buildBody(m), yawRad, scale, ox, oy);
+  drawQuads(ctx, quads, { heat: state.heat, parts: a.parts, base: base, over: over, under: under });
+
+  $('#viewLabel').textContent = yawName(state.yaw) + ' · ' + (((Math.round(state.yaw) % 360) + 360) % 360) + '°';
+}
+
+function updateViewChips(){
+  $$('#viewChips button').forEach(b => {
+    const y = Number(b.dataset.yaw);
+    const diff = 180 - Math.abs(((state.yaw - y) % 360 + 540) % 360 - 180);
+    b.classList.toggle('on', diff < 1);
+  });
+}
+
+/* ============================================================
+   3. 대시보드 UI 렌더
+   ============================================================ */
+function buildMeasureRows(){
+  const box = $('#measureList'); box.innerHTML = '';
+  MEAS_ORDER.forEach(k => {
+    const mt = META[k];
+    const row = document.createElement('div'); row.className = 'mrow';
+    row.innerHTML =
+      '<label class="mname" for="num_' + k + '"><i class="mdot" id="dot_' + k + '"></i>' + mt.name + '</label>' +
+      '<span class="mvalwrap"><input class="mnum" id="num_' + k + '" type="number" inputmode="decimal" min="' + mt.min + '" max="' + mt.max + '" step="' + mt.step + '" aria-label="' + mt.name + '">' +
+      '<span class="munit">' + mt.unit + '</span></span>' +
+      '<input class="mrange" id="rng_' + k + '" type="range" min="' + mt.min + '" max="' + mt.max + '" step="' + mt.step + '" aria-label="' + mt.name + ' 슬라이더">';
+    box.appendChild(row);
+  });
+  box.addEventListener('input', e => {
+    const t = e.target; const isNum = t.classList.contains('mnum');
+    const k = isNum ? t.id.slice(4) : t.id.slice(4);
+    if (!META[k]) return;
+    const v = Number(t.value); if (!isFinite(v)) return;
+    if (isNum){
+      if (v < META[k].min || v > META[k].max) return;
+      state.measures[k] = v;
+      syncMeasureValues(k);
+    } else {
+      state.measures[k] = clamp(v, META[k].min, META[k].max);
+      syncMeasureValues(null);
+    }
+    afterMeasureChange();
+  });
+  box.addEventListener('change', e => {
+    const t = e.target; const k = t.id.slice(4); if (!META[k]) return;
+    const v = Number(t.value);
+    state.measures[k] = clamp(isFinite(v) && v > 0 ? v : state.measures[k], META[k].min, META[k].max);
+    syncMeasureValues(null); afterMeasureChange(); save();
+  });
+}
+
+function syncMeasureValues(skipKey){
+  MEAS_ORDER.forEach(k => {
+    const m = state.measures[k];
+    const n = $('#num_' + k), r = $('#rng_' + k);
+    if (n && k !== skipKey) n.value = m;
+    if (r) r.value = m;
+  });
+}
+
+function afterMeasureChange(){
+  if (!state.goalTouched) state.goal = suggestGoal(state.measures);
+  renderAnalysis(); renderRecs(); syncGoalValues(); requestRender(); saveSoon();
+}
+
+function buildGoalRows(){
+  const box = $('#goalList'); box.innerHTML = '';
+  [['weight','목표 체중','kg',35,160,0.5], ['waist','목표 허리둘레','cm',50,150,0.5], ['hip','목표 골반둘레','cm',65,155,0.5]].forEach(g => {
+    const k = g[0];
+    const row = document.createElement('div'); row.className = 'mrow';
+    row.innerHTML =
+      '<label class="mname" for="gnum_' + k + '">' + g[1] + '</label>' +
+      '<span class="mvalwrap"><input class="mnum" id="gnum_' + k + '" type="number" inputmode="decimal" min="' + g[3] + '" max="' + g[4] + '" step="' + g[5] + '" aria-label="' + g[1] + '">' +
+      '<span class="munit">' + g[2] + '</span></span>' +
+      '<input class="mrange" id="grng_' + k + '" type="range" min="' + g[3] + '" max="' + g[4] + '" step="' + g[5] + '" aria-label="' + g[1] + ' 슬라이더">';
+    box.appendChild(row);
+  });
+  box.addEventListener('input', e => {
+    const t = e.target; const k = t.id.slice(5); if (!['weight','waist','hip'].includes(k)) return;
+    const v = Number(t.value); if (!isFinite(v)) return;
+    state.goalTouched = true;
+    state.goal[k] = v;
+    syncGoalValues(k);
+    renderGoalSummary(); requestRender(); saveSoon();
+  });
+  box.addEventListener('change', e => {
+    const t = e.target; const k = t.id.slice(5); if (!['weight','waist','hip'].includes(k)) return;
+    const rng = { weight:[35,160], waist:[50,150], hip:[65,155] }[k];
+    const v = Number(t.value);
+    state.goal[k] = clamp(isFinite(v) && v > 0 ? v : state.goal[k], rng[0], rng[1]);
+    syncGoalValues(null); renderGoalSummary(); requestRender(); save();
+  });
+}
+
+function syncGoalValues(skipKey){
+  ['weight','waist','hip'].forEach(k => {
+    const v = state.goal[k];
+    const n = $('#gnum_' + k), r = $('#grng_' + k);
+    if (n && k !== skipKey) n.value = v;
+    if (r) r.value = v;
+  });
+}
+function renderGoalSummary(){
+  const g = state.goal;
+  $('#goalSummary').textContent = '목표 ' + g.weight + 'kg · 허리 ' + g.waist + 'cm · 골반 ' + g.hip + 'cm';
+}
+
+function tileHTML(label, val, unit, sub, tone, barPct, cutPct){
+  return '<div class="stat"><span class="slabel">' + label + '</span>' +
+    '<div class="svalrow"><b class="sval">' + val + '</b><span class="sunit">' + unit + '</span></div>' +
+    '<span class="schip tone-' + tone + '">' + sub + '</span>' +
+    '<div class="mini-bar"><i style="left:' + clamp(barPct, 2, 98) + '%"></i>' + (cutPct != null ? '<u style="left:' + clamp(cutPct, 2, 98) + '%"></u>' : '') + '</div></div>';
+}
+
+function renderAnalysis(){
+  const a = analyze();
+  const bmiBar = (a.bmi - 15) / 25 * 100;
+  const whrBar = (a.whr - 0.65) / 0.45 * 100, whrCutBar = (a.whrCut - 0.65) / 0.45 * 100;
+  const whtrBar = (a.whtr - 0.35) / 0.40 * 100, whtrCutBar = (0.5 - 0.35) / 0.40 * 100;
+  $('#statTiles').innerHTML =
+    tileHTML('BMI', a.bmi.toFixed(1), 'kg/m²', a.bmiC.name, a.bmiC.tone, bmiBar, null) +
+    tileHTML('WHR', a.whr.toFixed(2), '허리÷골반', a.whrStat.text, a.whrStat.tone, whrBar, whrCutBar) +
+    tileHTML('WHtR', a.whtr.toFixed(2), '허리÷키', a.whtrStat.text, a.whtrStat.tone, whtrBar, whtrCutBar);
+  $('#stdWeight').textContent = '표준 체중 ' + a.stdMin + '~' + a.stdMax + 'kg';
+
+  const sh = SHAPES[a.shape];
+  $('#shapeCard').innerHTML =
+    '<div class="shapeico" aria-hidden="true">' + sh.ico + '</div>' +
+    '<div class="shapebody"><span class="slabel">체형 분류</span>' +
+    '<h3 id="shapeName">' + sh.name + '</h3>' +
+    '<p class="small">' + sh.desc + '</p>' +
+    '<div class="shapechips"><span class="chip2">어깨/골반비 ' + a.shRatio.toFixed(2) + '</span>' +
+    '<span class="chip2">허리둘레 ' + a.waistStat.text + '</span>' +
+    '<span class="chip2">WHR 기준 ' + (a.sex === 'f' ? '0.85' : '0.90') + '</span></div></div>';
+
+  let ph = '';
+  PART_ORDER.forEach(k => {
+    const p = a.parts[k], mt = META[k];
+    const pos = 50 + clamp(p.pct, -15, 15) / 15 * 50;
+    const chipCls = p.level === 'over' ? 'over' : p.level === 'under' ? 'under' : 'bal';
+    const chipTxt = p.level === 'over' ? '＋나옴 +' + Math.round(p.pct) + '%' : p.level === 'under' ? '－들어감 ' + Math.round(p.pct) + '%' : '균형';
+    ph += '<div class="prow ' + p.level + '" data-part="' + k + '">' +
+      '<span class="pname">' + mt.name + '</span>' +
+      '<div class="pbar" aria-hidden="true"><i class="pc"></i><b style="left:' + pos + '%"></b></div>' +
+      '<span class="pnum">' + a.m[k] + '<small> / ' + Math.round(p.exp) + '</small></span>' +
+      '<span class="pchip ' + chipCls + '">' + chipTxt + '</span></div>';
+    const dot = $('#dot_' + k); if (dot) dot.className = 'mdot ' + p.level;
+  });
+  $('#partList').innerHTML = ph;
+
+  $$('#sexSeg button').forEach(b => b.classList.toggle('on', b.dataset.sex === state.sex));
+}
+
+/* ============================================================
+   4. 운동 라이브러리 · 추천 엔진
+   ============================================================ */
+const TYPE_LABEL = { stretch:'스트레칭', strength:'근력', cardio:'유산소' };
+const EX = [
+  { id:'chin_tuck', emoji:'🙆', name:'턱 당기기', type:'stretch', target:'목 뒤·깊은 목굽이', dose:'10회 × 3세트 (3초 유지)',
+    desc:'등을 곧게 세우고 시선은 정면. 턱을 뒤로 살짝 당겨 "이중턱"을 만드는 느낌으로 3초 멈췄다가 천천히 놓아요.',
+    caution:'고개를 아래로 숙이거나 턱을 누르지 마세요.' },
+  { id:'thoracic_ext', emoji:'🧻', name:'수건으로 흉추 펴기', type:'stretch', target:'등(흉추)', dose:'10회 × 2세트',
+    desc:'수건을 등 상부(날개뼈 위)에 가로로 대고 양손으로 잡아요. 허리를 받친 채 가슴을 천장으로 천천히 펴요.',
+    caution:'허리를 과하게 젖히지 말고 등 위쪽만 펴요.' },
+  { id:'wall_chest_stretch', emoji:'🚪', name:'문틀 가슴 스트레칭', type:'stretch', target:'가슴 앞쪽', dose:'좌우 각 30초 × 2회',
+    desc:'팔꿈치를 문틀에 90°로 대고 한 발 앞으로 내딛으며 몸을 반대쪽으로 돌려요. 가슴 앞이 당기면 멈춰요.',
+    caution:'어깨 앞쪽이 찌릿하면 팔을 낮춰서 해요.' },
+  { id:'band_pull_apart', emoji:'🎗️', name:'수건 풀어내기(밴드 로우)', type:'strength', target:'등·어깨 뒤', dose:'12회 × 3세트',
+    desc:'수건이나 밴드를 양손으로 어깨너비보다 넓게 잡고, 팔을 펴며 등 뒤쪽으로 당겨 날개뼈를 모아요.',
+    caution:'어깨를 귀 쪽으로 으쓱하지 말아요.' },
+  { id:'wall_slide', emoji:'🖐️', name:'벽 슬라이드', type:'strength', target:'어깨 회전근·등', dose:'10회 × 3세트',
+    desc:'등과 엉덩이를 벽에 붙이고 팔꿈치 90°로 벽에 댄 뒤, 팔을 위로 미끄러뜨렸다 내려요.',
+    caution:'허리가 벽에서 뜨면 팔을 높이 올리지 않아요.' },
+  { id:'plank', emoji:'🧱', name:'플랭크', type:'strength', target:'코어(복부·허리)', dose:'30초 × 3세트',
+    desc:'팔꿈치를 어깨 아래에 두고 머리–엉덩이–발뒤꿈치가 일직선이 되게 버텨요.',
+    caution:'허리가 아래로 처지거나 엉덩이가 솟지 않게 해요.' },
+  { id:'dead_bug', emoji:'🐞', name:'데드버그', type:'strength', target:'코어·복부', dose:'좌우 10회 × 3세트',
+    desc:'등을 대고 누워 무릎과 팔을 90°로 들어요. 반대쪽 팔과 다리를 천천히 펴며 허리를 바닥에 붙여 둬요.',
+    caution:'허리가 뜨면 다리를 덜 펴요.' },
+  { id:'bird_dog', emoji:'🐕', name:'버드독', type:'strength', target:'코어·등', dose:'좌우 10회 × 3세트',
+    desc:'네발 자세에서 반대쪽 팔과 다리를 일직선으로 뻗어 3초 버텨요.',
+    caution:'허리가 흔들리지 않게 배에 힘을 주세요.' },
+  { id:'brisk_walk', emoji:'🚶', name:'빠른 걷기', type:'cardio', target:'전신·복부 지방', dose:'20~30분 (주 4~5회)',
+    desc:'팔을 자연스럽게 흔들며 숨이 살짝 찰 정도로 걸어요.',
+    caution:'무릎·허리가 아프면 속도를 줄이거나 시간을 나눠요.' },
+  { id:'interval_walk', emoji:'⏱️', name:'걷기 인터벌', type:'cardio', target:'전신·심폐', dose:'30분 (빠르게 2분 + 천천히 1분 × 10회)',
+    desc:'빠르게 걷기와 천천히 걷기를 번갈아 해요.',
+    caution:'어지럽거나 가슴이 답답하면 바로 멈춰요.' },
+  { id:'glute_bridge', emoji:'🌉', name:'글루트 브릿지', type:'strength', target:'엉덩이·허리', dose:'15회 × 3세트',
+    desc:'등을 대고 누워 무릎을 굽히고, 엉덩이에 힘을 주며 들어올려 2초 버텨요.',
+    caution:'허리를 과하게 꺾지 말고 엉덩이로 밀어 올려요.' },
+  { id:'hip_flexor_stretch', emoji:'🦵', name:'앞허벅지·고관절 스트레칭', type:'stretch', target:'고관절 앞쪽', dose:'좌우 30초 × 2회',
+    desc:'한쪽 무릎을 바닥에 대고 반무릎 자세를 만든 뒤, 골반을 앞으로 살짝 밀어 앞쪽이 당기게 해요.',
+    caution:'허리를 젖히지 말고 골반만 앞으로 밀어요.' },
+  { id:'cat_cow', emoji:'🐈', name:'고양이–소 자세', type:'stretch', target:'등·허리', dose:'10회 × 2세트',
+    desc:'네발 자세에서 숨을 들이쉬며 등을 움푹 펴고, 내쉬며 등을 둥글게 말아요.',
+    caution:'천천히, 통증 없는 범위에서 움직여요.' },
+  { id:'squat', emoji:'🪑', name:'맨몸 스쿼트', type:'strength', target:'허벅지·엉덩이', dose:'12회 × 3세트',
+    desc:'발을 어깨너비로 벌리고 의자에 앉듯 엉덩이를 뒤로 보내며 무릎이 발끝과 같은 방향으로 굽혀요.',
+    caution:'무릎이 안쪽으로 모이지 않게 해요.' },
+  { id:'lunge', emoji:'🚶‍♂️', name:'런지', type:'strength', target:'허벅지·엉덩이', dose:'좌우 10회 × 2세트',
+    desc:'한 발 앞으로 크게 내딛고 뒷무릎을 바닥 가까이 내렸다가 돌아와요.',
+    caution:'앞무릎이 발끝보다 많이 나가지 않게 해요.' },
+  { id:'step_up', emoji:'🪜', name:'스텝업', type:'strength', target:'하체·엉덩이', dose:'좌우 10회 × 2세트',
+    desc:'단단한 계단이나 박스에 한 발로 올라섰다가 천천히 내려와요.',
+    caution:'흔들리는 의자 말고 고정된 계단을 써요.' },
+  { id:'calf_raise', emoji:'🦶', name:'카프 레이즈(까치발)', type:'strength', target:'종아리', dose:'15회 × 3세트',
+    desc:'선 자세에서 까치발로 올라가 1초 멈췄다가 천천히 내려와요.',
+    caution:'벽을 짚고 균형을 잡아요.' },
+  { id:'calf_stretch', emoji:'🧘', name:'종아리 스트레칭', type:'stretch', target:'종아리', dose:'좌우 30초 × 2회',
+    desc:'벽을 짚고 뒷다리를 편 채 뒤꿈치를 바닥에 붙여 종아리가 당기게 해요.',
+    caution:'뒤꿈치가 들리지 않게 해요.' },
+  { id:'wall_pushup', emoji:'🧱', name:'벽 푸시업', type:'strength', target:'가슴·팔', dose:'12회 × 3세트',
+    desc:'벽에서 한 걸음 뒤에 서서 손바닥을 벽에 대고 가슴을 벽 쪽으로 보냈다가 밀어내요.',
+    caution:'허리가 꺾이지 않게 몸을 일직선으로 둬요.' },
+  { id:'pushup', emoji:'💪', name:'무릎 대고 푸시업', type:'strength', target:'가슴·팔', dose:'8~12회 × 3세트',
+    desc:'무릎을 대고 머리–엉덩이–무릎이 일직선이 되게 한 뒤 가슴이 바닥에 가깝게 내려갔다 밀어 올려요.',
+    caution:'허리가 아래로 처지지 않게 해요.' },
+  { id:'side_raise', emoji:'🏋️', name:'사이드 레이즈', type:'strength', target:'어깨 옆쪽', dose:'12회 × 3세트',
+    desc:'물병을 양손에 들고 팔을 어깨 높이까지 옆으로 천천히 올렸다 내려요.',
+    caution:'어깨를 으쓱하지 말고 반동 없이 올려요.' },
+  { id:'shoulder_shrug', emoji:'🤷', name:'한쪽씩 어깨 으쓱', type:'stretch', target:'승모근·어깨', dose:'좌우 10회 × 2세트',
+    desc:'한쪽 어깨만 귀에 닿게 올렸다가 5초 뒤 힘을 빼고 떨어뜨려요. 좌우 따로 해요.',
+    caution:'목을 옆으로 꺾지 말고 어깨만 올려요.' },
+  { id:'upper_trap_stretch', emoji:'🙆', name:'목 옆 스트레칭', type:'stretch', target:'목·승모근', dose:'좌우 20초 × 2회',
+    desc:'한 손으로 머리를 옆으로 살짝 당겨 목 옆이 당기게 해요.',
+    caution:'잡아당기지 말고 손의 무게만으로 늘려요.' },
+  { id:'arm_circle', emoji:'🔄', name:'팔 돌리기', type:'stretch', target:'어깨', dose:'앞·뒤 10회 × 2세트',
+    desc:'팔을 옆으로 펴고 작은 원부터 점점 크게 돌려요.',
+    caution:'빠르게 돌리지 말아요.' },
+  { id:'side_leg_raise', emoji:'🦵', name:'옆으로 다리 들기', type:'strength', target:'엉덩이 옆·허벅지', dose:'좌우 12회 × 2세트',
+    desc:'옆으로 누워 위쪽 다리를 일직선으로 천천히 올렸다 내려요.',
+    caution:'몸이 뒤로 굴러가지 않게 해요.' },
+  { id:'posture_stand', emoji:'🧍', name:'벽에 기대 바로 서기', type:'stretch', target:'전신 정렬', dose:'1분 × 2회',
+    desc:'뒤통수·등·엉덩이·종아리·뒤꿈치를 벽에 붙이고 숨을 편하게 쉬며 서요.',
+    caution:'억지로 다 붙이지 말고 닿는 만큼만 해요.' }
+];
+const EX_BY_ID = {};
+EX.forEach(e => { EX_BY_ID[e.id] = e; });
+
+function computeRecs(){
+  const a = analyze();
+  const sc = {};
+  const add = (id, w, why) => {
+    if (!EX_BY_ID[id]) return;
+    const o = sc[id] || (sc[id] = { id:id, w:0, reasons:[] });
+    o.w += w;
+    if (why && o.reasons.indexOf(why) < 0) o.reasons.push(why);
+  };
+  const p = a.parts, bmi = a.bmi;
+
+  if (bmi >= 25){ add('brisk_walk', 18, 'BMI 비만 범위'); add('plank', 8, 'BMI 비만 범위'); add('dead_bug', 6, 'BMI 비만 범위'); add('squat', 4, 'BMI 비만 범위'); }
+  else if (bmi >= 23){ add('brisk_walk', 12, 'BMI 과체중 범위'); add('plank', 5, 'BMI 과체중 범위'); }
+  else if (bmi < 18.5){ add('squat', 12, 'BMI 저체중'); add('pushup', 10, 'BMI 저체중'); add('glute_bridge', 8, 'BMI 저체중'); }
+
+  const waistWhy = '복부 둘레 기준 초과';
+  if (a.abdo || p.waist.level === 'over'){ add('dead_bug', 16, waistWhy); add('plank', 14, waistWhy); add('brisk_walk', 14, waistWhy); add('interval_walk', 8, waistWhy); add('bird_dog', 6, waistWhy); }
+  else if (p.waist.level === 'under'){ add('plank', 6, '허리둘레 기준 이하'); add('squat', 4, '허리둘레 기준 이하'); }
+
+  if (p.chest.level === 'over'){ add('pushup', 10, '가슴둘레 기준 초과'); add('plank', 4, '가슴둘레 기준 초과'); }
+  else if (p.chest.level === 'under'){ add('pushup', 10, '가슴둘레 기준 이하'); add('wall_pushup', 8, '가슴둘레 기준 이하'); }
+
+  if (p.shoulder.level === 'under'){ add('side_raise', 14, '어깨너비 기준 이하'); add('wall_slide', 6, '어깨너비 기준 이하'); add('band_pull_apart', 6, '어깨너비 기준 이하'); }
+
+  if (p.hip.level === 'over'){ add('squat', 8, '골반둘레 기준 초과'); add('lunge', 6, '골반둘레 기준 초과'); add('side_leg_raise', 6, '골반둘레 기준 초과'); add('glute_bridge', 4, '골반둘레 기준 초과'); }
+  else if (p.hip.level === 'under'){ add('squat', 10, '골반둘레 기준 이하'); add('glute_bridge', 10, '골반둘레 기준 이하'); add('lunge', 8, '골반둘레 기준 이하'); }
+
+  if (p.arm.level === 'over'){ add('pushup', 8, '윗팔둘레 기준 초과'); add('plank', 4, '윗팔둘레 기준 초과'); }
+  else if (p.arm.level === 'under'){ add('pushup', 10, '윗팔둘레 기준 이하'); add('wall_pushup', 8, '윗팔둘레 기준 이하'); add('side_raise', 6, '윗팔둘레 기준 이하'); }
+
+  if (p.thigh.level === 'over'){ add('lunge', 10, '허벅지둘레 기준 초과'); add('squat', 6, '허벅지둘레 기준 초과'); add('brisk_walk', 6, '허벅지둘레 기준 초과'); add('step_up', 4, '허벅지둘레 기준 초과'); }
+  else if (p.thigh.level === 'under'){ add('squat', 12, '허벅지둘레 기준 이하'); add('lunge', 10, '허벅지둘레 기준 이하'); add('step_up', 8, '허벅지둘레 기준 이하'); add('glute_bridge', 6, '허벅지둘레 기준 이하'); }
+
+  if (p.calf.level === 'over'){ add('calf_stretch', 12, '종아리둘레 기준 초과'); add('brisk_walk', 4, '종아리둘레 기준 초과'); }
+  else if (p.calf.level === 'under'){ add('calf_raise', 12, '종아리둘레 기준 이하'); add('step_up', 6, '종아리둘레 기준 이하'); }
+
+  if (a.shape === 'apple'){ add('dead_bug', 6, '체형: 복부 집중형'); add('brisk_walk', 6, '체형: 복부 집중형'); add('plank', 4, '체형: 복부 집중형'); }
+  else if (a.shape === 'inverted'){ add('posture_stand', 4, '체형: 역삼각형 균형'); add('wall_slide', 4, '체형: 역삼각형 균형'); }
+  else if (a.shape === 'triangle'){ add('squat', 4, '체형: 삼각형'); add('brisk_walk', 4, '체형: 삼각형'); }
+  else if (a.shape === 'hourglass'){ add('posture_stand', 4, '체형: 모래시계형 균형'); add('plank', 4, '체형: 모래시계형 균형'); }
+
+  const side = state.posture.side, front = state.posture.front;
+  if (side && side.active && side.metrics){
+    const mt = side.metrics;
+    if (mt.cva < 50){
+      const why = '거북목(두경부 각도 ' + Math.round(mt.cva) + '°)';
+      add('chin_tuck', mt.cva < 45 ? 22 : 10, why);
+      add('thoracic_ext', mt.cva < 45 ? 12 : 7, why);
+      add('upper_trap_stretch', 6, why);
+    }
+    if (mt.shoulderFwd > 5){
+      const why = '라운드숄더(어깨 전방 ' + Math.round(mt.shoulderFwd) + '°)';
+      add('wall_chest_stretch', mt.shoulderFwd > 10 ? 18 : 11, why);
+      add('band_pull_apart', mt.shoulderFwd > 10 ? 12 : 8, why);
+      add('wall_slide', 8, why);
+      add('thoracic_ext', 4, why);
+    }
+    if (mt.pelvicDev > 5){
+      const why = '골반 정렬 ' + Math.round(mt.pelvicDev) + '°';
+      add('hip_flexor_stretch', 14, why); add('glute_bridge', 12, why); add('dead_bug', 8, why); add('cat_cow', 6, why);
+    }
+    if (mt.kneeAngle < 172){
+      const why = '무릎이 굽어 보임 ' + Math.round(mt.kneeAngle) + '°';
+      add('calf_stretch', 8, why); add('glute_bridge', 6, why); add('lunge', 4, why);
+    }
+    if (mt.kneeOffPct < -4){ add('glute_bridge', 8, '무릎 과신전 의심'); add('lunge', 5, '무릎 과신전 의심'); }
+    if (Math.abs(mt.plumbPct) > 6){
+      const why = '머리–발목 수직 정렬 ' + Math.round(mt.plumbPct) + '%';
+      add('posture_stand', 8, why); add('chin_tuck', 5, why);
+    }
+  }
+  if (front && front.active && front.metrics){
+    const mt = front.metrics;
+    if (mt.shoulderTilt >= 2){
+      const why = '어깨 좌우 차 ' + mt.shoulderTilt.toFixed(1) + '°';
+      add('shoulder_shrug', mt.shoulderTilt >= 4 ? 14 : 9, why);
+      add('upper_trap_stretch', 8, why); add('band_pull_apart', 5, why); add('posture_stand', 4, why);
+    }
+    if (mt.pelvisTilt >= 2){
+      const why = '골반 좌우 차 ' + mt.pelvisTilt.toFixed(1) + '°';
+      add('glute_bridge', 8, why); add('side_leg_raise', 8, why); add('cat_cow', 4, why);
+    }
+    if (mt.trunkLean >= 2){
+      const why = '몸통 좌우 기울기 ' + mt.trunkLean.toFixed(1) + '°';
+      add('posture_stand', 8, why); add('plank', 6, why); add('cat_cow', 4, why);
+    }
+    const kd = Math.max(Math.abs(mt.kneeLDev), Math.abs(mt.kneeRDev));
+    if (kd > 5){
+      const why = '무릎 정렬 ' + kd.toFixed(0) + '%';
+      add('glute_bridge', 10, why); add('side_leg_raise', 8, why); add('squat', 6, why);
+    }
+  }
+  if (!Object.keys(sc).length){
+    add('posture_stand', 8, '기본 균형 유지'); add('brisk_walk', 6, '기본 균형 유지'); add('plank', 6, '기본 균형 유지'); add('squat', 4, '기본 균형 유지');
+  }
+  return Object.values(sc)
+    .map(o => ({ ex:EX_BY_ID[o.id], w:Math.round(o.w), reasons:o.reasons }))
+    .sort((x, y) => y.w - x.w || x.ex.name.localeCompare(y.ex.name, 'ko'))
+    .slice(0, 8);
+}
+
+let RECS = [];
+
+function renderRecs(){
+  RECS = computeRecs();
+  $('#recTop').innerHTML = RECS.slice(0, 3).map((r, i) =>
+    '<div class="rtitem"><span class="rtrank">' + (i + 1) + '</span><span class="rtico" aria-hidden="true">' + r.ex.emoji + '</span>' +
+    '<div class="rtbody"><b>' + r.ex.name + '</b><span class="small dim">' + r.ex.dose + ' · ' + r.ex.target + '</span>' +
+    '<span class="rwhy small">' + (r.reasons[0] || '') + '</span></div></div>'
+  ).join('');
+  renderExercise();
+}
+
+function doneToday(){ return state.workouts[todayKey()] || []; }
+
+function exCardHTML(r, idx, done){
+  const ex = r.ex;
+  return '<article class="excard' + (done ? ' done' : '') + '" data-id="' + ex.id + '">' +
+    '<div class="extop"><span class="exico" aria-hidden="true">' + ex.emoji + '</span>' +
+    '<div class="exname"><b>' + ex.name + '</b><span class="small dim">' + ex.target + '</span></div>' +
+    '<span class="rank">' + (idx + 1) + '순위</span></div>' +
+    '<div class="extags"><span class="tag t-' + ex.type + '">' + TYPE_LABEL[ex.type] + '</span><span class="tag">' + ex.dose + '</span></div>' +
+    '<p class="exdesc">' + ex.desc + '</p>' +
+    '<p class="excaut">⚠️ ' + ex.caution + '</p>' +
+    '<div class="exwhy">' + r.reasons.slice(0, 2).map(x => '<span class="rchip">' + x + '</span>').join('') + '</div>' +
+    '<button class="btn exdone' + (done ? ' on' : '') + '" type="button" data-ex="' + ex.id + '" aria-pressed="' + done + '">' + (done ? '✓ 완료했어요' : '완료 체크') + '</button>' +
+    '</article>';
+}
+
+function streakDays(){
+  let n = 0; const d = new Date();
+  for (let i = 0; i < 400; i++){
+    const has = (state.workouts[todayKey(d)] || []).length > 0;
+    if (has) n++; else if (i > 0) break;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+
+function renderExercise(){
+  const done = doneToday();
+  const grid = $('#exGrid');
+  grid.innerHTML = RECS.map((r, i) => exCardHTML(r, i, done.indexOf(r.ex.id) >= 0)).join('');
+  const n = RECS.filter(r => done.indexOf(r.ex.id) >= 0).length;
+  $('#exProgText').textContent = '오늘 ' + n + ' / ' + RECS.length + ' 완료';
+  $('#exProgBar').style.width = (RECS.length ? Math.round(n / RECS.length * 100) : 0) + '%';
+  $('#exStreak').textContent = '🔥 연속 ' + streakDays() + '일 · 오늘 운동 ' + done.length + '개 체크';
+  $('#exWhy').textContent = '측정값' + ((state.posture.side && state.posture.side.active) || (state.posture.front && state.posture.front.active) ? '과 자세 분석 결과' : '') + '에 따라 우선순위를 다시 계산했어요. 위에서부터 차례로 해 보세요.';
+}
+
+/* ============================================================
+   5. 자세 분석 — 사진 랜드마크 캘리퍼
+   ============================================================ */
+const POST = {
+  side:  { img:null, name:'', pts:null, metrics:null, score:null, active:false },
+  front: { img:null, name:'', pts:null, metrics:null, score:null, active:false }
+};
+const POST_DEF = {
+  side:  { ear:[0.55,0.12], c7:[0.47,0.205], shoulder:[0.50,0.24], hip:[0.515,0.475], knee:[0.50,0.69], ankle:[0.49,0.93] },
+  front: { shL:[0.395,0.24], shR:[0.605,0.24], hipL:[0.43,0.485], hipR:[0.57,0.485], kneeL:[0.44,0.695], kneeR:[0.56,0.695], ankleL:[0.44,0.93], ankleR:[0.56,0.93] }
+};
+const POST_LABEL = {
+  side:  { ear:'귀', c7:'목뼈', shoulder:'어깨', hip:'골반', knee:'무릎', ankle:'발목' },
+  front: { shL:'어깨L', shR:'어깨R', hipL:'골반L', hipR:'골반R', kneeL:'무릎L', kneeR:'무릎R', ankleL:'발목L', ankleR:'발목R' }
+};
+function resetPts(view){
+  POST[view].pts = {};
+  Object.keys(POST_DEF[view]).forEach(k => { POST[view].pts[k] = POST_DEF[view][k].slice(); });
+}
+resetPts('side'); resetPts('front');
+
+const DEG = r => r * 180 / Math.PI;
+
+function analyzeSide(pts, dw, dh){
+  const P = k => ({ x: pts[k][0] * dw, y: pts[k][1] * dh });
+  const ear = P('ear'), c7 = P('c7'), sh = P('shoulder'), hip = P('hip'), knee = P('knee'), ank = P('ankle');
+  const dir = (ear.x >= c7.x) ? 1 : -1;
+  const cva = DEG(Math.atan2(Math.abs(c7.y - ear.y), Math.abs(ear.x - c7.x) || 1));
+  const shoulderFwd = DEG(Math.atan2(dir * (sh.x - hip.x), Math.max(1, hip.y - sh.y)));
+  const ux = dir * (sh.x - hip.x), uy = sh.y - hip.y;
+  const vx = dir * (knee.x - hip.x), vy = knee.y - hip.y;
+  const lu = Math.hypot(ux, uy) || 1, lv = Math.hypot(vx, vy) || 1;
+  const hipAngle = DEG(Math.acos(clamp((ux * vx + uy * vy) / (lu * lv), -1, 1)));
+  const pelvicDev = Math.abs(180 - hipAngle);
+  const kx1 = dir * (hip.x - knee.x), ky1 = hip.y - knee.y;
+  const kx2 = dir * (ank.x - knee.x), ky2 = ank.y - knee.y;
+  const kneeAngle = DEG(Math.acos(clamp((kx1 * kx2 + ky1 * ky2) / ((Math.hypot(kx1, ky1) || 1) * (Math.hypot(kx2, ky2) || 1)), -1, 1)));
+  const legLen = Math.hypot(ank.x - hip.x, ank.y - hip.y) || 1;
+  const t = ((knee.x - hip.x) * (ank.x - hip.x) + (knee.y - hip.y) * (ank.y - hip.y)) / (legLen * legLen);
+  const projX = hip.x + t * (ank.x - hip.x);
+  const kneeOffPct = dir * (knee.x - projX) / legLen * 100;
+  const plumbPct = dir * (ear.x - ank.x) / Math.max(1, ank.y - ear.y) * 100;
+  return { cva:cva, shoulderFwd:shoulderFwd, pelvicDev:pelvicDev, kneeAngle:kneeAngle, kneeOffPct:kneeOffPct, plumbPct:plumbPct };
+}
+
+function sideScore(mt){
+  let s = 100;
+  if (mt.cva < 50) s -= Math.min(25, (50 - mt.cva) * 2.0);
+  if (mt.shoulderFwd > 5) s -= Math.min(18, (mt.shoulderFwd - 5) * 1.6);
+  if (mt.pelvicDev > 5) s -= Math.min(18, (mt.pelvicDev - 5) * 1.6);
+  if (mt.kneeAngle < 172) s -= Math.min(15, (172 - mt.kneeAngle) * 1.2);
+  if (mt.kneeOffPct < -4) s -= Math.min(8, (-mt.kneeOffPct - 4) * 1.5);
+  if (Math.abs(mt.plumbPct) > 6) s -= Math.min(10, (Math.abs(mt.plumbPct) - 6) * 1.0);
+  return Math.round(clamp(s, 0, 100));
+}
+
+function analyzeFront(pts, dw, dh){
+  const P = k => ({ x: pts[k][0] * dw, y: pts[k][1] * dh });
+  const shL = P('shL'), shR = P('shR'), hipL = P('hipL'), hipR = P('hipR'), knL = P('kneeL'), knR = P('kneeR'), anL = P('ankleL'), anR = P('ankleR');
+  const shoulderTilt = DEG(Math.atan2(Math.abs(shR.y - shL.y), Math.abs(shR.x - shL.x) || 1));
+  const shoulderHigh = (shL.y < shR.y) ? 'left' : 'right';
+  const pelvisTilt = DEG(Math.atan2(Math.abs(hipR.y - hipL.y), Math.abs(hipR.x - hipL.x) || 1));
+  const pelvisHigh = (hipL.y < hipR.y) ? 'left' : 'right';
+  const shMid = { x:(shL.x + shR.x) / 2, y:(shL.y + shR.y) / 2 };
+  const hipMid = { x:(hipL.x + hipR.x) / 2, y:(hipL.y + hipR.y) / 2 };
+  const trunkLean = DEG(Math.atan2(Math.abs(shMid.x - hipMid.x), Math.max(1, hipMid.y - shMid.y)));
+  const trunkDir = shMid.x > hipMid.x ? 'right' : 'left';
+  const hipW = Math.hypot(hipR.x - hipL.x, hipR.y - hipL.y) || 1;
+  const cx = (hipL.x + hipR.x + anL.x + anR.x) / 4;
+  const kneeLDev = (cx - knL.x) / hipW * 100;
+  const kneeRDev = (knR.x - cx) / hipW * 100;
+  const shoulderW = Math.hypot(shR.x - shL.x, shR.y - shL.y);
+  return { shoulderTilt:shoulderTilt, shoulderHigh:shoulderHigh, pelvisTilt:pelvisTilt, pelvisHigh:pelvisHigh,
+    trunkLean:trunkLean, trunkDir:trunkDir, kneeLDev:kneeLDev, kneeRDev:kneeRDev, shoulderHipRatio:shoulderW / hipW };
+}
+
+function frontScore(mt){
+  let s = 100;
+  if (mt.shoulderTilt > 2) s -= Math.min(22, (mt.shoulderTilt - 2) * 5);
+  if (mt.pelvisTilt > 2) s -= Math.min(18, (mt.pelvisTilt - 2) * 4);
+  if (mt.trunkLean > 2) s -= Math.min(20, (mt.trunkLean - 2) * 4.5);
+  const kd = Math.max(Math.abs(mt.kneeLDev), Math.abs(mt.kneeRDev));
+  if (kd > 5) s -= Math.min(15, (kd - 5) * 1.5);
+  return Math.round(clamp(s, 0, 100));
+}
+
+const SIDE_NAMES = { cva:'두경부 각도(거북목)', shoulderFwd:'어깨 앞쪽 기울기', pelvicDev:'골반 정렬 굽음', kneeAngle:'무릎 각도', kneeOffPct:'무릎 앞뒤 정렬', plumbPct:'머리–발목 수직' };
+
+function sideRows(mt){
+  const cvaTone = mt.cva >= 50 ? 'good' : mt.cva >= 45 ? 'warn' : 'bad';
+  const cvaTxt = mt.cva >= 50 ? '정상 범위 (≥50°)' : mt.cva >= 45 ? '경미한 거북목' : '거북목 주의 (<45°)';
+  const sfTone = mt.shoulderFwd <= 5 ? 'good' : mt.shoulderFwd <= 10 ? 'warn' : 'bad';
+  const sfTxt = mt.shoulderFwd <= 5 ? '정상 범위' : mt.shoulderFwd <= 10 ? '경미한 전방 이동' : '라운드숄더 의심';
+  const pvTone = mt.pelvicDev <= 5 ? 'good' : mt.pelvicDev <= 10 ? 'warn' : 'bad';
+  const pvTxt = mt.pelvicDev <= 5 ? '곧은 정렬' : mt.pelvicDev <= 10 ? '약간 굽음' : '골반 정렬 틀어짐 의심';
+  const knTone = (mt.kneeAngle >= 172 && mt.kneeOffPct >= -4) ? 'good' : (mt.kneeAngle >= 165 && mt.kneeOffPct >= -7 ? 'warn' : 'bad');
+  const knTxt = mt.kneeOffPct < -4 ? '무릎 과신전 의심' : mt.kneeAngle < 165 ? '무릎이 많이 굽어 보여요' : mt.kneeAngle < 172 ? '무릎이 약간 굽어 보여요' : '정상 범위';
+  const plTone = Math.abs(mt.plumbPct) <= 6 ? 'good' : Math.abs(mt.plumbPct) <= 12 ? 'warn' : 'bad';
+  const plTxt = Math.abs(mt.plumbPct) <= 6 ? '수직 정렬 양호' : (mt.plumbPct > 0 ? '머리가 발목보다 앞으로' : '머리가 발목보다 뒤로');
+  return [
+    { name:SIDE_NAMES.cva, desc:'귀–목뼈(C7) 선이 수평과 이루는 각도 · 정상 ≥50°', val:Math.round(mt.cva) + '°', tone:cvaTone, txt:cvaTxt },
+    { name:SIDE_NAMES.shoulderFwd, desc:'어깨가 골반 수직선보다 앞으로 나온 각도', val:(mt.shoulderFwd >= 0 ? '+' : '') + mt.shoulderFwd.toFixed(1) + '°', tone:sfTone, txt:sfTxt },
+    { name:SIDE_NAMES.pelvicDev, desc:'어깨–골반–무릎이 180°에서 굽은 정도', val:Math.round(mt.pelvicDev) + '°', tone:pvTone, txt:pvTxt },
+    { name:SIDE_NAMES.kneeAngle, desc:'골반–무릎–발목이 이루는 각도 · 펴짐 180°', val:Math.round(mt.kneeAngle) + '°', tone:knTone, txt:knTxt },
+    { name:SIDE_NAMES.kneeOffPct, desc:'무릎이 골반–발목 선보다 앞(+)·뒤(−)로 벗어난 정도', val:(mt.kneeOffPct >= 0 ? '+' : '') + mt.kneeOffPct.toFixed(1) + '%', tone:(mt.kneeOffPct >= -4 ? 'good' : mt.kneeOffPct >= -7 ? 'warn' : 'bad'), txt:(mt.kneeOffPct >= -4 ? '정상 범위' : '뒤로 꺾임 — 과신전 의심') },
+    { name:SIDE_NAMES.plumbPct, desc:'귀가 발목 수직선보다 앞으로 나온 비율', val:(mt.plumbPct >= 0 ? '+' : '') + mt.plumbPct.toFixed(1) + '%', tone:plTone, txt:plTxt }
+  ];
+}
+
+function frontRows(mt){
+  const which = s => s === 'left' ? '화면 왼쪽' : '화면 오른쪽';
+  const stTone = mt.shoulderTilt <= 2 ? 'good' : mt.shoulderTilt <= 4 ? 'warn' : 'bad';
+  const stTxt = mt.shoulderTilt <= 2 ? '좌우 균형 양호' : (which(mt.shoulderHigh) + '이 ' + mt.shoulderTilt.toFixed(1) + '° 높음');
+  const pvTone = mt.pelvisTilt <= 2 ? 'good' : mt.pelvisTilt <= 4 ? 'warn' : 'bad';
+  const pvTxt = mt.pelvisTilt <= 2 ? '좌우 균형 양호' : (which(mt.pelvisHigh) + ' 골반이 높음');
+  const tlTone = mt.trunkLean <= 2 ? 'good' : mt.trunkLean <= 4 ? 'warn' : 'bad';
+  const tlTxt = mt.trunkLean <= 2 ? '수직 정렬 양호' : (mt.trunkDir === 'right' ? '몸통이 화면 오른쪽으로 기움' : '몸통이 화면 왼쪽으로 기움');
+  const kd = Math.max(Math.abs(mt.kneeLDev), Math.abs(mt.kneeRDev));
+  const kNm = Math.abs(mt.kneeLDev) >= Math.abs(mt.kneeRDev) ? mt.kneeLDev : mt.kneeRDev;
+  const kTone = kd <= 5 ? 'good' : kd <= 9 ? 'warn' : 'bad';
+  const kTxt = kd <= 5 ? '무릎 정렬 양호' : (kNm > 0 ? '무릎이 안쪽으로 모여요 (' + kd.toFixed(0) + '%)' : '무릎이 바깥으로 벌어져요 (' + kd.toFixed(0) + '%)');
+  return [
+    { name:'어깨 수평', desc:'왼쪽·오른쪽 어깨 높이 차이', val:mt.shoulderTilt.toFixed(1) + '°', tone:stTone, txt:stTxt },
+    { name:'골반 수평', desc:'왼쪽·오른쪽 골반 높이 차이', val:mt.pelvisTilt.toFixed(1) + '°', tone:pvTone, txt:pvTxt },
+    { name:'몸통 기울기', desc:'어깨 중앙–골반 중앙 선이 수직에서 기운 각도', val:mt.trunkLean.toFixed(1) + '°', tone:tlTone, txt:tlTxt },
+    { name:'무릎 정렬', desc:'무릎이 바깥·안쪽으로 벗어난 정도 (골반너비 대비)', val:mt.kneeLDev.toFixed(0) + '% / ' + mt.kneeRDev.toFixed(0) + '%', tone:kTone, txt:kTxt },
+    { name:'어깨/골반 너비비', desc:'어깨너비 ÷ 골반너비 (사진 기준)', val:mt.shoulderHipRatio.toFixed(2), tone:'bal', txt:'참고 지표' }
+  ];
+}
+
+function getDrawSize(view){
+  const cv = view === 'side' ? $('#sideCanvas') : $('#frontCanvas');
+  const img = POST[view].img;
+  const aspect = img && img.naturalHeight ? (img.naturalWidth / img.naturalHeight) : 0.72;
+  let cw = cv.parentElement ? cv.parentElement.clientWidth - 12 : 460;
+  if (cw < 120) cw = 460;
+  const maxH = 540;
+  let dw = cw, dh = cw / aspect;
+  if (dh > maxH){ dh = maxH; dw = maxH * aspect; }
+  return { cv:cv, dw:Math.max(120, Math.round(dw)), dh:Math.max(160, Math.round(dh)) };
+}
+
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+function drawPosture(view){
+  const sz = getDrawSize(view), cv = sz.cv, dw = sz.dw, dh = sz.dh;
+  cv.style.width = dw + 'px'; cv.style.height = dh + 'px';
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (cv.width !== Math.round(dw * dpr) || cv.height !== Math.round(dh * dpr)){ cv.width = Math.round(dw * dpr); cv.height = Math.round(dh * dpr); }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, dw, dh);
+  const cs = getComputedStyle(document.documentElement);
+  const cvar = (k, fb) => cs.getPropertyValue(k).trim() || fb;
+  const accent = cvar('--accent', '#3e481d');
+  const st = POST[view];
+
+  ctx.fillStyle = cvar('--card2', '#f4f5e9'); ctx.fillRect(0, 0, dw, dh);
+  if (st.img){
+    ctx.drawImage(st.img, 0, 0, dw, dh);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, dh);
+    g.addColorStop(0, cvar('--bg2', '#e8ead8')); g.addColorStop(1, cvar('--card2', '#f4f5e9'));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, dw, dh);
+    ctx.strokeStyle = cvar('--line-strong', '#b7c29e'); ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5; ctx.strokeRect(8, 8, dw - 16, dh - 16); ctx.setLineDash([]);
+    ctx.fillStyle = cvar('--dim', '#687350'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '700 13px system-ui, sans-serif';
+    ctx.fillText(view === 'side' ? '측면 사진을 올리면 여기에서 각도를 재요' : '정면 사진을 올리면 여기에서 각도를 재요', dw / 2, 22);
+    ctx.font = '600 11.5px system-ui, sans-serif';
+    ctx.fillText('점을 끌어 관절 위치에 맞춰 보세요', dw / 2, dh - 16);
+  }
+
+  const P = k => ({ x: st.pts[k][0] * dw, y: st.pts[k][1] * dh });
+  const lineTo = (a, b) => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); };
+  const stroke2 = (a, b, color) => {
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.85)'; lineTo(a, b);
+    ctx.lineWidth = 2; ctx.strokeStyle = color; lineTo(a, b);
+  };
+  ctx.save();
+  ctx.setLineDash([4, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,.85)';
+  if (view === 'side'){
+    const an = P('ankle'), c7 = P('c7');
+    ctx.beginPath(); ctx.moveTo(an.x, an.y); ctx.lineTo(an.x, 4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(c7.x - 34, c7.y); ctx.lineTo(c7.x + 34, c7.y); ctx.stroke();
+  } else {
+    const mid = P('hipL');
+    const mx = (P('hipL').x + P('hipR').x) / 2;
+    ctx.beginPath(); ctx.moveTo(mx, 4); ctx.lineTo(mx, dh - 4); ctx.stroke();
+  }
+  ctx.restore();
+
+  const col = cvar('--bc-under', '#2e4a6e');
+  if (view === 'side'){
+    stroke2(P('ear'), P('c7'), col); stroke2(P('c7'), P('shoulder'), col); stroke2(P('shoulder'), P('hip'), col);
+    stroke2(P('hip'), P('knee'), col); stroke2(P('knee'), P('ankle'), col);
+    stroke2(P('hip'), P('ankle'), 'rgba(46,74,110,.40)');
+  } else {
+    stroke2(P('shL'), P('shR'), col); stroke2(P('hipL'), P('hipR'), col);
+    stroke2(P('shL'), P('hipL'), col); stroke2(P('shR'), P('hipR'), col);
+    stroke2(P('hipL'), P('kneeL'), col); stroke2(P('kneeL'), P('ankleL'), col);
+    stroke2(P('hipR'), P('kneeR'), col); stroke2(P('kneeR'), P('ankleR'), col);
+  }
+
+  // 라벨 위치(점이 겹치지 않게 좌우·상하로 비켜 둠)
+  const LABEL_OFF = {
+    side: { ear:[14, -20, 'left'], c7:[-14, -14, 'right'], shoulder:[16, 16, 'left'], hip:[16, 0, 'left'], knee:[16, 0, 'left'], ankle:[-14, 18, 'right'] },
+    front: { shL:[-14, -14, 'right'], shR:[14, -14, 'left'], hipL:[-14, 0, 'right'], hipR:[14, 0, 'left'],
+             kneeL:[-14, 0, 'right'], kneeR:[14, 0, 'left'], ankleL:[-14, 18, 'right'], ankleR:[14, 18, 'left'] }
+  };
+  Object.keys(st.pts).forEach(k => {
+    const p = P(k);
+    ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
+    ctx.fillStyle = accent; ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#fff'; ctx.stroke();
+    const label = POST_LABEL[view][k];
+    const off = (LABEL_OFF[view] && LABEL_OFF[view][k]) || [14, -18, 'left'];
+    ctx.font = '700 11px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const tw = ctx.measureText(label).width;
+    let lx = off[2] === 'right' ? p.x + off[0] - tw - 8 : p.x + off[0];
+    let ly = p.y + off[1];
+    lx = clamp(lx, 4, dw - tw - 16); ly = clamp(ly, 10, dh - 10);
+    ctx.fillStyle = 'rgba(20,24,15,.74)'; rr(ctx, lx - 4, ly - 8, tw + 8, 16, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(label, lx, ly + 0.5);
+  });
+}
+
+function roundMetrics(mt, view){
+  const o = {};
+  if (view === 'side'){
+    ['cva','shoulderFwd','pelvicDev','kneeAngle','kneeOffPct','plumbPct'].forEach(k => { o[k] = Math.round(mt[k] * 100) / 100; });
+  } else {
+    ['shoulderTilt','pelvisTilt','trunkLean','kneeLDev','kneeRDev','shoulderHipRatio'].forEach(k => { o[k] = Math.round(mt[k] * 100) / 100; });
+    o.shoulderHigh = mt.shoulderHigh; o.pelvisHigh = mt.pelvisHigh; o.trunkDir = mt.trunkDir;
+  }
+  return o;
+}
+
+function renderMetricList(view){
+  const st = POST[view];
+  const box = $(view === 'side' ? '#sideMetrics' : '#frontMetrics');
+  if (!st.metrics || !st.pts){ box.innerHTML = ''; return; }
+  const rows = view === 'side' ? sideRows(st.metrics) : frontRows(st.metrics);
+  box.innerHTML = rows.map(r =>
+    '<div class="metarow"><div class="mtop"><b>' + r.name + '</b><span>' + r.desc + '</span></div>' +
+    '<span class="mval">' + r.val + '</span><span class="mchip tone-' + r.tone + '">' + r.txt + '</span></div>'
+  ).join('') + '<p class="hint small dim">' + (st.active ? '점을 끌어 관절 위치를 맞추면 값이 바로 바뀌어요.' : '기본 위치 기준 값이에요 · 사진을 올리거나 점을 끌어 조정해 보세요.') + '</p>';
+}
+
+function updatePostureMetrics(view){
+  const sz = getDrawSize(view);
+  const st = POST[view];
+  const mt = view === 'side' ? analyzeSide(st.pts, sz.dw, sz.dh) : analyzeFront(st.pts, sz.dw, sz.dh);
+  st.metrics = mt;
+  st.score = view === 'side' ? sideScore(mt) : frontScore(mt);
+  st.active = true;
+  renderMetricList(view);
+  renderPostureScoreBox();
+}
+
+function renderPostureScoreBox(){
+  const s = POST.side, f = POST.front;
+  const active = [];
+  if (s.active && s.score != null) active.push(s.score);
+  if (f.active && f.score != null) active.push(f.score);
+  const box = $('#postureScoreBox');
+  if (!active.length){
+    box.innerHTML = '<div class="scoring">–</div><div class="scoretxt"><b>자세 점수</b><span class="small dim">사진을 올리거나 카메라로 찍어 보내면 각도를 계산해요</span></div>';
+    return;
+  }
+  const avg = Math.round(active.reduce((a, b) => a + b, 0) / active.length);
+  const cls = avg >= 85 ? 'good' : avg >= 70 ? 'warn' : 'bad';
+  const grade = avg >= 85 ? '좋아요' : avg >= 70 ? '보통' : '관리 필요';
+  box.innerHTML = '<div class="scoring ' + cls + '">' + avg + '</div><div class="scoretxt"><b>자세 점수 · ' + grade + '</b>' +
+    '<span class="small dim">' + (s.active ? '측면 ' + s.score + '점' : '측면 미분석') + ' · ' + (f.active ? '정면 ' + f.score + '점' : '정면 미분석') + '</span></div>';
+}
+
+function savePosture(view){
+  const st = POST[view];
+  if (!st.active || !st.metrics || st.score == null){ state.posture[view] = null; }
+  else state.posture[view] = { active:true, score:st.score, metrics:roundMetrics(st.metrics, view), at:dateLabel() };
+  save();
+}
+
+function renderPostureSummary(){
+  const s = state.posture.side, f = state.posture.front;
+  const box = $('#postSummary');
+  const items = [];
+  if (s && s.active && s.metrics){
+    sideRows(s.metrics).forEach(r => { if (r.tone !== 'good' && r.tone !== 'bal') items.push('측면 · ' + r.name + ' ' + r.val + ' — ' + r.txt); });
+  }
+  if (f && f.active && f.metrics){
+    frontRows(f.metrics).forEach(r => { if (r.tone !== 'good' && r.tone !== 'bal') items.push('정면 · ' + r.name + ' ' + r.val + ' — ' + r.txt); });
+  }
+  if (!(s && s.active) && !(f && f.active)){
+    box.innerHTML = '<div class="empty">아직 분석한 자세가 없어요.<br>📷 실시간 카메라로 정면·측면을 찍거나, 위 카드에서 사진을 올린 뒤 관절 점을 끌어 맞춰 보세요.</div>';
+    return;
+  }
+  box.innerHTML = (items.length
+    ? '<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.6;">' + items.map(t => '<li>' + t + '</li>').join('') + '</ul>'
+    : '<p class="small" style="color:var(--good);font-weight:700;">✅ 크게 눈에 띄는 자세 문제는 없어요. 지금 자세를 유지해 주세요.</p>') +
+    '<p class="hint small dim">사진의 각도·자세·옷차림에 따라 결과가 달라질 수 있어요. 일반 건강관리 참고용이며 의료 진단을 대신하지 않아요. 좋지 않은 항목은 🏋️ 운동 추천에 자동으로 반영돼요.</p>';
+}
+
+function restorePosture(){
+  ['side','front'].forEach(view => {
+    const saved = state.posture && state.posture[view];
+    if (saved && saved.active && saved.metrics){
+      POST[view].metrics = saved.metrics;
+      POST[view].score = saved.score;
+      POST[view].active = true;
+    }
+  });
+}
+
+function setPostureImage(view, img, name){
+  POST[view].img = img;
+  POST[view].name = name || '사진';
+  resetPts(view);
+  POST[view].active = true;
+  $(view === 'side' ? '#sideName' : '#frontName').textContent = POST[view].name + ' · 로컬 전용';
+  drawPosture(view); updatePostureMetrics(view);
+  savePosture(view); renderPostureSummary(); renderRecs(); requestRender();
+}
+
+function bindPostureCanvas(view){
+  const cv = view === 'side' ? $('#sideCanvas') : $('#frontCanvas');
+  let dragKey = null;
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bd = 30;
+    Object.keys(POST[view].pts).forEach(k => {
+      const p = POST[view].pts[k];
+      const d = Math.hypot(p[0] * r.width - x, p[1] * r.height - y);
+      if (d < bd){ bd = d; best = k; }
+    });
+    if (!best) return;
+    dragKey = best;
+    try { cv.setPointerCapture(e.pointerId); } catch(_){}
+    cv.classList.add('grabbing'); e.preventDefault();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!dragKey) return;
+    const r = cv.getBoundingClientRect();
+    const nx = clamp((e.clientX - r.left) / r.width, 0.02, 0.98);
+    const ny = clamp((e.clientY - r.top) / r.height, 0.02, 0.98);
+    POST[view].pts[dragKey] = [nx, ny];
+    drawPosture(view); updatePostureMetrics(view);
+  });
+  const end = () => {
+    if (!dragKey) return;
+    dragKey = null; cv.classList.remove('grabbing');
+    savePosture(view); renderPostureSummary(); renderRecs();
+  };
+  cv.addEventListener('pointerup', end);
+  cv.addEventListener('pointercancel', end);
+
+  const file = $(view === 'side' ? '#sideFile' : '#frontFile');
+  file.addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)){ toast('이미지 파일만 올릴 수 있어요'); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => { setPostureImage(view, img, f.name.length > 22 ? f.name.slice(0, 20) + '…' : f.name); toast((view === 'side' ? '측면' : '정면') + ' 사진을 불러왔어요'); };
+      img.onerror = () => toast('사진을 열지 못했어요. 다른 이미지 파일로 해 보세요.');
+      img.src = fr.result;
+    };
+    fr.onerror = () => toast('파일을 읽지 못했어요');
+    fr.readAsDataURL(f);
+  });
+}
+
+/* ============================================================
+   6. 실시간 카메라 (getUserMedia · 100% 로컬)
+   ============================================================ */
+const CAM = { stream:null, raf:0, mode:'front', mirror:true, guide:true, timer:0, beep:true, counting:false, shots:[], seq:0, audioCtx:null };
+
+function camErrText(name){
+  if (name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError')
+    return '카메라 권한이 거부되었어요. 주소창의 🔒·📷 아이콘에서 「카메라 허용」으로 바꾸고 다시 눌러 주세요. 권한을 바꾸기 어렵다면 🧘 자세 분석 탭에서 사진 파일로 올려도 똑같이 분석돼요.';
+  if (name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'OverconstrainedError')
+    return '컴퓨터에서 카메라를 찾지 못했어요. 웹캠이 연결돼 있는지 확인하거나, 🧘 자세 분석 탭에서 사진 파일로 올려 주세요.';
+  if (name === 'NotReadableError' || name === 'TrackStartError')
+    return '다른 프로그램(Zoom·카메라 앱 등)이 카메라를 쓰고 있어요. 그 프로그램을 끄고 다시 눌러 주세요.';
+  if (name === 'TimeoutError')
+    return '카메라 응답이 없어요. 브라우저 권한 창이 떠 있으면 「허용」을 눌러 주세요. 계속 안 되면 🧘 자세 분석 탭에서 사진 파일로 올려 주세요.';
+  if (name === 'NotSupportedError' || name === 'TypeError' || name === 'AbortError')
+    return '이 환경에서는 카메라를 쓸 수 없어요(권한이 막혔거나 카메라가 없음). 브라우저 주소창의 🔒·📷 아이콘에서 「카메라 허용」으로 바꿔 다시 눌러 보거나, 🧘 자세 분석 탭에서 사진 파일로 올려 주세요.';
+  return '카메라를 시작하지 못했어요 (' + name + '). 🧘 자세 분석 탭에서 사진 파일로 올려 주세요.';
+}
+
+function showCamError(msg){
+  const el = $('#camErr'); el.textContent = msg; el.hidden = false;
+  $('#btnCamStart').textContent = '📷 다시 시도';
+  $('#btnCamFallback').hidden = false;
+}
+
+async function startCam(){
+  const errEl = $('#camErr'); errEl.hidden = true; errEl.textContent = '';
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function'){
+    showCamError('이 브라우저(또는 접속 주소)에서는 실시간 카메라를 쓸 수 없어요. https 주소로 열거나, 🧘 자세 분석 탭에서 사진 파일로 올려 주세요.');
+    return;
+  }
+  $('#btnCamStart').disabled = true;
+  let timer = 0;
+  try {
+    const p = navigator.mediaDevices.getUserMedia({ video:{ facingMode:'user', width:{ ideal:1280 }, height:{ ideal:720 } }, audio:false });
+    const timeout = new Promise((_, rej) => { timer = setTimeout(() => rej({ name:'TimeoutError' }), 12000); });
+    const stream = await Promise.race([p, timeout]);
+    clearTimeout(timer);
+    CAM.stream = stream;
+    const v = $('#camVideo');
+    v.srcObject = stream;
+    try { await v.play(); } catch(_){}
+    $('#camOverlayMsg').hidden = true;
+    $('#btnCamStop').hidden = false;
+    const cs = $('#camState'); cs.textContent = '● 카메라 켜짐 · 로컬 전용'; cs.classList.add('on');
+    if (!CAM.raf) CAM.raf = requestAnimationFrame(camLoop);
+  } catch (err){
+    clearTimeout(timer);
+    showCamError(camErrText((err && err.name) || 'Error'));
+  } finally {
+    $('#btnCamStart').disabled = false;
+  }
+}
+
+function stopCam(){
+  if (CAM.stream){ try { CAM.stream.getTracks().forEach(t => t.stop()); } catch(_){} }
+  CAM.stream = null;
+  if (CAM.raf){ cancelAnimationFrame(CAM.raf); CAM.raf = 0; }
+  const v = $('#camVideo'); try { v.srcObject = null; } catch(_){}
+  CAM.counting = false; $('#camCount').hidden = true;
+  $('#camOverlayMsg').hidden = false;
+  $('#btnCamStop').hidden = true;
+  $('#btnCamStart').textContent = '📷 카메라 시작';
+  const cs = $('#camState'); cs.textContent = '카메라 꺼짐'; cs.classList.remove('on');
+  const g = $('#camGuide'); if (g) { const ctx = g.getContext('2d'); ctx && ctx.clearRect(0, 0, g.width, g.height); }
+}
+
+function camLoop(){
+  if (!CAM.stream){ CAM.raf = 0; return; }
+  drawCamGuide();
+  CAM.raf = requestAnimationFrame(camLoop);
+}
+
+function drawCamGuide(){
+  const st = $('#camStage'), cv = $('#camGuide');
+  const cw = st.clientWidth, ch = st.clientHeight;
+  if (cw < 10 || ch < 10) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)){ cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  if (!CAM.guide) return;
+  // 영상이 object-fit:contain 으로 실제로 그려지는 사각형 안에 가이드를 그린다
+  const v = $('#camVideo');
+  const vw = v.videoWidth || 16, vh = v.videoHeight || 9;
+  const fit = Math.min(cw / vw, ch / vh);
+  const rw = vw * fit, rh = vh * fit, rx = (cw - rw) / 2, ry = (ch - rh) / 2;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(rx, ry, rw, rh); ctx.clip();
+  const line = 'rgba(255,255,255,.8)';
+  ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.setLineDash([10, 8]);
+  ctx.beginPath(); ctx.moveTo(rx + rw / 2, ry); ctx.lineTo(rx + rw / 2, ry + rh); ctx.stroke();
+  const rows = [[0.10, '머리'], [0.27, '어깨'], [0.49, '골반'], [0.71, '무릎'], [0.93, '발끝']];
+  ctx.font = '700 12px system-ui, sans-serif'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
+  rows.forEach(row => {
+    const f = row[0], label = row[1], y = Math.round(ry + rh * f);
+    ctx.setLineDash([6, 7]); ctx.lineWidth = 1.5;
+    ctx.strokeStyle = (CAM.mode === 'side' && label !== '머리' && label !== '발끝') ? 'rgba(255,255,255,.35)' : line;
+    ctx.beginPath(); ctx.moveTo(rx + rw * 0.12, y); ctx.lineTo(rx + rw * 0.88, y); ctx.stroke();
+    const tw = ctx.measureText(label).width;
+    ctx.fillStyle = 'rgba(20,24,15,.74)'; rr(ctx, rx + rw * 0.12 - 4, y - 21, tw + 10, 18, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(label, rx + rw * 0.12 + 1, y - 4);
+  });
+  ctx.setLineDash([]);
+  const msg = CAM.mode === 'front' ? '🧍 정면 — 발 어깨너비, 양팔은 몸 옆에, 정면 보기' : '🚶 측면 90° — 옆으로 돌아서기, 팔은 몸 옆에, 시선 정면';
+  ctx.font = '800 15px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tw2 = ctx.measureText(msg).width;
+  ctx.fillStyle = 'rgba(20,24,15,.8)'; rr(ctx, rx + rw / 2 - tw2 / 2 - 12, ry + rh - 42, tw2 + 24, 32, 16); ctx.fill();
+  ctx.fillStyle = '#E8F0D0'; ctx.fillText(msg, rx + rw / 2, ry + rh - 26);
+  ctx.restore();
+}
+
+function beep(freq, dur){
+  if (!CAM.beep) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!CAM.audioCtx) CAM.audioCtx = new Ctx();
+    if (CAM.audioCtx.state === 'suspended') CAM.audioCtx.resume();
+    const t0 = CAM.audioCtx.currentTime;
+    const o = CAM.audioCtx.createOscillator(), g = CAM.audioCtx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.16, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(CAM.audioCtx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  } catch(_){}
+}
+
+function captureShot(){
+  const v = $('#camVideo');
+  if (!CAM.stream || !v.videoWidth){ toast('먼저 「📷 카메라 시작」을 눌러 주세요'); return; }
+  const sc = Math.min(1, 1280 / v.videoWidth);
+  const w = Math.round(v.videoWidth * sc), h = Math.round(v.videoHeight * sc);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  if (CAM.mirror){ ctx.translate(w, 0); ctx.scale(-1, 1); }
+  ctx.drawImage(v, 0, 0, w, h);
+  let url = '';
+  try { url = c.toDataURL('image/jpeg', 0.88); } catch(_){ toast('사진을 만들지 못했어요'); return; }
+  const shot = { id: ++CAM.seq, view:CAM.mode, url:url, w:w, h:h, at:new Date() };
+  CAM.shots.unshift(shot);
+  CAM.shots = CAM.shots.slice(0, 6);
+  renderShots();
+  const fl = $('#camFlash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go');
+  toast((CAM.mode === 'front' ? '정면' : '측면') + ' 사진을 찍었어요 — 「자세 분석으로 보내기」를 눌러 보세요');
+}
+
+function startCapture(){
+  if (CAM.counting) return;
+  const v = $('#camVideo');
+  if (!CAM.stream || !v.videoWidth){ toast('먼저 「📷 카메라 시작」을 눌러 주세요'); return; }
+  const sec = CAM.timer;
+  if (!sec){ captureShot(); return; }
+  CAM.counting = true;
+  let left = sec;
+  const el = $('#camCount'); el.hidden = false; el.textContent = left;
+  beep(660, 0.09);
+  const iv = setInterval(() => {
+    left--;
+    if (left <= 0){
+      clearInterval(iv); el.hidden = true; CAM.counting = false;
+      beep(990, 0.24); captureShot();
+    } else { el.textContent = left; beep(660, 0.09); }
+  }, 1000);
+}
+
+function renderShots(){
+  const box = $('#shotList');
+  if (!CAM.shots.length){
+    box.innerHTML = '<div class="empty">아직 찍은 사진이 없어요.<br>카메라를 켜고 정면·측면을 촬영해 보세요.</div>';
+    return;
+  }
+  box.innerHTML = CAM.shots.map(s =>
+    '<div class="shot" data-id="' + s.id + '">' +
+    '<img src="' + s.url + '" alt="' + (s.view === 'front' ? '정면' : '측면') + ' 촬영 사진">' +
+    '<div class="shbody"><b>' + (s.view === 'front' ? '🧍 정면' : '🚶 측면 90°') + ' · ' + s.w + '×' + s.h + '</b>' +
+    '<span class="small dim">' + pad2(s.at.getHours()) + ':' + pad2(s.at.getMinutes()) + ' · 이 브라우저 메모리에만 있음</span>' +
+    '<div class="row wrap" style="gap:6px"><button class="btn xs primary shot-send" type="button" data-id="' + s.id + '">🧘 자세 분석으로 보내기</button>' +
+    '<button class="btn xs shot-del" type="button" data-id="' + s.id + '">삭제</button></div></div></div>'
+  ).join('');
+}
+
+function sendShotToPosture(shot){
+  const img = new Image();
+  img.onload = () => {
+    setPostureImage(shot.view, img, '카메라 촬영');
+    switchTab('posture');
+    toast((shot.view === 'front' ? '정면' : '측면') + ' 사진을 자세 분석으로 보냈어요 — 관절 점을 끌어 맞춰 보세요');
+  };
+  img.onerror = () => toast('사진을 불러오지 못했어요');
+  img.src = shot.url;
+}
+
+function setCamMode(mode){
+  CAM.mode = mode === 'side' ? 'side' : 'front';
+  $$('#camModeSeg button').forEach(b => b.classList.toggle('on', b.dataset.cammode === CAM.mode));
+  const st = $('#camStage'); st.dataset.mode = CAM.mode;
+  $('#camGuideText').textContent = CAM.mode === 'front'
+    ? '🧍 정면 — 발 어깨너비, 양팔은 몸 옆에, 정면 보기'
+    : '🚶 측면 90° — 옆으로 돌아서기, 팔은 몸 옆에, 시선 정면';
+}
+
+function bindCamera(){
+  $('#btnCamStart').addEventListener('click', startCam);
+  $('#btnCamStop').addEventListener('click', () => { stopCam(); toast('카메라를 껐어요'); });
+  $('#btnCamFallback').addEventListener('click', () => switchTab('posture'));
+  $('#btnCapture').addEventListener('click', startCapture);
+  $('#camModeSeg').addEventListener('click', e => { const b = e.target.closest('button[data-cammode]'); if (b) setCamMode(b.dataset.cammode); });
+  $('#camTimerSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-sec]'); if (!b) return;
+    CAM.timer = Number(b.dataset.sec) || 0;
+    $$('#camTimerSeg button').forEach(x => x.classList.toggle('on', x === b));
+  });
+  $('#chkMirror').addEventListener('change', e => {
+    CAM.mirror = e.target.checked;
+    $('#camStage').classList.toggle('mirror', CAM.mirror);
+  });
+  $('#chkGuide').addEventListener('change', e => { CAM.guide = e.target.checked; });
+  $('#chkBeep').addEventListener('change', e => { CAM.beep = e.target.checked; });
+  $('#btnFull').addEventListener('click', () => {
+    const st = $('#camStage');
+    try {
+      if (document.fullscreenElement){ document.exitFullscreen && document.exitFullscreen().catch(() => {}); }
+      else if (st.requestFullscreen){ const p = st.requestFullscreen(); if (p && p.catch) p.catch(() => toast('전체 화면을 켤 수 없어요')); }
+      else toast('이 브라우저에서는 전체 화면을 쓸 수 없어요');
+    } catch(_){ toast('전체 화면을 켤 수 없어요'); }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    $('#btnFull').textContent = document.fullscreenElement ? '⛶ 나가기' : '⛶ 크게 보기';
+  });
+  $('#shotList').addEventListener('click', e => {
+    const send = e.target.closest('.shot-send');
+    if (send){
+      const shot = CAM.shots.find(s => s.id === Number(send.dataset.id));
+      if (shot) sendShotToPosture(shot);
+      return;
+    }
+    const del = e.target.closest('.shot-del');
+    if (del){
+      CAM.shots = CAM.shots.filter(s => s.id !== Number(del.dataset.id));
+      renderShots();
+    }
+  });
+  setCamMode('front');
+  renderShots();
+}
+
+/* ============================================================
+   7. 기록 · 백업
+   ============================================================ */
+function saveSnapshot(){
+  const a = analyze();
+  const s = state.posture.side, f = state.posture.front;
+  const scores = [];
+  if (s && s.active && s.score != null) scores.push(s.score);
+  if (f && f.active && f.score != null) scores.push(f.score);
+  const snap = {
+    id: Date.now(),
+    date: dateLabel(),
+    weight: state.measures.weight,
+    waist: state.measures.waist,
+    bmi: Math.round(a.bmi * 10) / 10,
+    bmiName: a.bmiC.name,
+    whr: Math.round(a.whr * 100) / 100,
+    whtr: Math.round(a.whtr * 100) / 100,
+    shape: a.shape,
+    postureScore: scores.length ? Math.round(scores.reduce((x, y) => x + y, 0) / scores.length) : null,
+    recCount: RECS.length
+  };
+  state.history.push(snap);
+  state.history = state.history.slice(-60);
+  save();
+  renderHistory();
+  toast('💾 ' + snap.date + ' 측정을 기록에 저장했어요');
+}
+
+function renderHistory(){
+  const h = state.history;
+  $('#histCount').textContent = h.length ? h.length + '건' : '';
+  if (!h.length){
+    $('#trendBox').innerHTML = '';
+    $('#histList').innerHTML = '<div class="empty">아직 저장한 기록이 없어요.<br>대시보드에서 <b>「💾 지금 측정 기록 저장」</b>을 누르면 날짜별로 쌓여요.</div>';
+  } else {
+    const last = h.slice(-12);
+    let mn = Infinity, mx = -Infinity;
+    last.forEach(x => { mn = Math.min(mn, x.bmi); mx = Math.max(mx, x.bmi); });
+    mn = Math.min(mn, 18.5) - 1; mx = Math.max(mx, 28) + 1;
+    $('#trendBox').innerHTML = '<div class="trend" aria-label="최근 BMI 변화">' + last.map(x => {
+      const pct = clamp((x.bmi - mn) / (mx - mn), 0.06, 1) * 100;
+      return '<div class="tbar" title="' + x.date + ' · BMI ' + x.bmi + '"><span>' + x.bmi.toFixed(1) + '</span><i style="height:' + pct + '%"></i><em>' + x.date.slice(5, 10) + '</em></div>';
+    }).join('') + '</div>';
+    $('#histList').innerHTML = h.slice().reverse().map(x => {
+      const sh = SHAPES[x.shape] || SHAPES.standard;
+      return '<div class="hitem" data-id="' + x.id + '">' +
+        '<div class="hdate"><b>' + x.date + '</b><span class="small dim">' + x.weight + 'kg · 허리 ' + x.waist + 'cm</span></div>' +
+        '<div class="hmid"><span class="hchip">BMI ' + x.bmi + ' · ' + x.bmiName + '</span><span class="hchip">' + sh.ico + ' ' + sh.name + '</span>' +
+        (x.postureScore != null ? '<span class="hchip">자세 ' + x.postureScore + '점</span>' : '') + '</div>' +
+        '<button class="iconbtn sm hdel" type="button" aria-label="이 기록 삭제" data-id="' + x.id + '">✕</button></div>';
+    }).join('');
+  }
+  $('#storageInfo').textContent = '저장된 기록 ' + state.history.length + '건 · 운동 체크 ' + Object.keys(state.workouts).length + '일 · 모두 이 브라우저에만 저장돼요.';
+}
+
+function exportBackup(){
+  let theme = null;
+  try { theme = JSON.parse(localStorage.getItem(LS_T) || 'null'); } catch(_){}
+  const data = { app:'gene-bodycare', version:1, exportedAt:new Date().toISOString(), theme:theme, state:state };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  a.href = url;
+  a.download = 'gene-바디케어-백업-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+  toast('⬇️ JSON 백업 파일을 만들었어요');
+}
+
+function importBackup(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const data = JSON.parse(fr.result);
+      const raw = (data && data.app === 'gene-bodycare') ? data.state : (data && data.measures ? data : null);
+      if (!raw || typeof raw !== 'object') throw new Error('bad');
+      state = sanitize(raw);
+      if (!state.goalTouched) state.goal = suggestGoal(state.measures);
+      applyTheme(data.theme || null);
+      save();
+      restorePosture();
+      renderAll();
+      toast('⬆️ 백업을 불러왔어요 (' + state.history.length + '건 기록)');
+    } catch(e){
+      toast('백업 파일을 읽지 못했어요 — gene 바디케어에서 내보낸 JSON인지 확인해 주세요');
+    }
+  };
+  fr.onerror = () => toast('파일을 읽지 못했어요');
+  fr.readAsText(file);
+}
+
+let resetArmed = 0;
+function bindHistory(){
+  $('#btnSaveSnap').addEventListener('click', saveSnapshot);
+  $('#histList').addEventListener('click', e => {
+    const b = e.target.closest('.hdel'); if (!b) return;
+    const id = Number(b.dataset.id);
+    state.history = state.history.filter(x => x.id !== id);
+    save(); renderHistory(); toast('기록을 지웠어요');
+  });
+  $('#btnExport').addEventListener('click', exportBackup);
+  $('#btnImport').addEventListener('click', () => $('#importFile').click());
+  $('#importFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (f) importBackup(f);
+  });
+  const rb = $('#btnResetAll');
+  rb.addEventListener('click', () => {
+    const now = Date.now();
+    if (now - resetArmed < 4000){
+      resetArmed = 0;
+      const theme = state ? null : null;
+      let themeSaved = null; try { themeSaved = localStorage.getItem(LS_T); } catch(_){}
+      state = defaults();
+      state.goal = suggestGoal(state.measures);
+      save();
+      POST.side.img = null; POST.front.img = null; POST.side.active = false; POST.front.active = false;
+      POST.side.metrics = null; POST.front.metrics = null; POST.side.score = null; POST.front.score = null;
+      resetPts('side'); resetPts('front');
+      $('#sideName').textContent = '사진 없음'; $('#frontName').textContent = '사진 없음';
+      CAM.shots = []; renderShots();
+      renderAll();
+      rb.classList.remove('armed'); rb.textContent = '🗑️ 전체 기록 지우기';
+      toast('전체 기록을 지우고 기본값으로 되돌렸어요');
+    } else {
+      resetArmed = now;
+      rb.classList.add('armed'); rb.textContent = '⚠️ 한 번 더 누르면 모두 지워져요';
+      setTimeout(() => { if (Date.now() - resetArmed >= 4000){ rb.classList.remove('armed'); rb.textContent = '🗑️ 전체 기록 지우기'; } }, 4100);
+    }
+  });
+}
+
+/* ============================================================
+   8. 탭 · 테마 · 이벤트 · 초기화
+   ============================================================ */
+const TABS = ['dash','camera','posture','exercise','history'];
+function switchTab(name){
+  if (TABS.indexOf(name) < 0) name = 'dash';
+  const cur = $$('.tab.on')[0];
+  if (cur && cur.dataset.tab === 'camera' && name !== 'camera' && CAM.stream) stopCam();
+  $$('.tab').forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  TABS.forEach(t => { const p = $('#tab-' + t); if (p) p.hidden = (t !== name); });
+  try { history.replaceState(null, '', name === 'dash' ? location.pathname + location.search : '#' + name); } catch(_){}
+  if (name === 'dash') requestRender();
+  if (name === 'posture') requestAnimationFrame(() => { drawPosture('side'); drawPosture('front'); renderPostureScoreBox(); });
+  if (name === 'exercise') renderExercise();
+  if (name === 'history') renderHistory();
+  if (name === 'camera'){ renderShots(); if (!CAM.stream) drawPosture('side'); }
+}
+
+function bindTabs(){
+  $$('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  $('#btnGoExercise').addEventListener('click', () => switchTab('exercise'));
+}
+
+/* --- 테마 --- */
+let THEME = { palette:'matcha', mode:'light' };
+function loadTheme(){
+  try {
+    const t = JSON.parse(localStorage.getItem(LS_T) || 'null');
+    if (t && typeof t === 'object'){ if (t.palette === 'neutral' || t.palette === 'matcha') THEME.palette = t.palette; if (t.mode === 'light' || t.mode === 'dark') THEME.mode = t.mode; }
+  } catch(_){}
+  applyThemeToDom();
+}
+function applyThemeToDom(){
+  document.documentElement.setAttribute('data-palette', THEME.palette);
+  document.documentElement.setAttribute('data-theme', THEME.mode);
+  const cs = getComputedStyle(document.documentElement);
+  const bg = cs.getPropertyValue('--bg').trim() || '#F0F0E0';
+  const mt = $('#themeColor'); if (mt) mt.setAttribute('content', bg);
+  $$('#tsPaletteSeg button').forEach(b => b.classList.toggle('on', b.dataset.paletteOpt === THEME.palette));
+  $$('#tsModeSeg button').forEach(b => b.classList.toggle('on', b.dataset.themeOpt === THEME.mode));
+}
+function applyTheme(obj){
+  if (obj && typeof obj === 'object'){
+    if (obj.palette === 'neutral' || obj.palette === 'matcha') THEME.palette = obj.palette;
+    if (obj.mode === 'light' || obj.mode === 'dark') THEME.mode = obj.mode;
+  }
+  applyThemeToDom();
+  try { localStorage.setItem(LS_T, JSON.stringify(THEME)); } catch(_){}
+  requestRender();
+  if (!$('#tab-posture').hidden){ drawPosture('side'); drawPosture('front'); }
+  if (!$('#tab-camera').hidden && CAM.stream) drawCamGuide();
+}
+function bindTheme(){
+  $('#btnTheme').addEventListener('click', () => { $('#themeModal').hidden = false; });
+  $('#themeClose').addEventListener('click', () => { $('#themeModal').hidden = true; });
+  $('#themeModal').addEventListener('click', e => { if (e.target === $('#themeModal')) $('#themeModal').hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#themeModal').hidden) $('#themeModal').hidden = true; });
+  $('#tsPaletteSeg').addEventListener('click', e => { const b = e.target.closest('button[data-palette-opt]'); if (b) applyTheme({ palette:b.dataset.paletteOpt }); });
+  $('#tsModeSeg').addEventListener('click', e => { const b = e.target.closest('button[data-theme-opt]'); if (b) applyTheme({ mode:b.dataset.themeOpt }); });
+}
+
+/* --- 3D 캔버스 드래그 · 토글 --- */
+function bindModel(){
+  const cv = $('#bodyCanvas');
+  let dragging = false, lastX = 0;
+  cv.addEventListener('pointerdown', e => {
+    dragging = true; lastX = e.clientX;
+    try { cv.setPointerCapture(e.pointerId); } catch(_){}
+    cv.classList.add('grabbing');
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX; lastX = e.clientX;
+    state.yaw = Math.round((state.yaw + dx * 0.55) * 10) / 10;
+    updateViewChips(); requestRender();
+  });
+  const end = () => { if (!dragging) return; dragging = false; cv.classList.remove('grabbing'); save(); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+
+  $('#viewChips').addEventListener('click', e => {
+    const b = e.target.closest('button[data-yaw]'); if (!b) return;
+    state.yaw = Number(b.dataset.yaw);
+    updateViewChips(); requestRender(); save();
+  });
+  $('#chkHeat').addEventListener('change', e => { state.heat = e.target.checked; requestRender(); save(); });
+  $('#chkGoal').addEventListener('change', e => {
+    state.goalOn = e.target.checked;
+    if (state.goalOn) $('#goalDet').open = true;
+    requestRender(); save();
+  });
+  $('#btnGoalAuto').addEventListener('click', () => {
+    state.goal = suggestGoal(state.measures); state.goalTouched = false;
+    syncGoalValues(null); renderGoalSummary(); requestRender(); save();
+    toast('🎯 표준 목표(목표 BMI 22 기준)로 제안했어요');
+  });
+  $('#btnResetMeasures').addEventListener('click', () => {
+    const d = defaults();
+    state.measures = d.measures; state.goalTouched = false; state.goal = suggestGoal(state.measures);
+    syncMeasureValues(null); syncGoalValues(null); renderGoalSummary();
+    renderAnalysis(); renderRecs(); requestRender(); save();
+    toast('입력값을 기본 예시로 되돌렸어요');
+  });
+  $('#sexSeg').addEventListener('click', e => {
+    const b = e.target.closest('button[data-sex]'); if (!b) return;
+    state.sex = b.dataset.sex; renderAnalysis(); renderRecs(); requestRender(); save();
+  });
+  if (window.ResizeObserver){ new ResizeObserver(() => requestRender()).observe($('#bodyCanvas').parentElement); }
+  window.addEventListener('resize', () => {
+    requestRender();
+    if (!$('#tab-posture').hidden){ drawPosture('side'); drawPosture('front'); }
+  });
+}
+
+/* --- 운동 체크 --- */
+function bindExercise(){
+  $('#exGrid').addEventListener('click', e => {
+    const b = e.target.closest('button[data-ex]'); if (!b) return;
+    const id = b.dataset.ex;
+    const k = todayKey();
+    const arr = state.workouts[k] || (state.workouts[k] = []);
+    const i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1); else arr.push(id);
+    if (!arr.length) delete state.workouts[k];
+    save(); renderExercise();
+    if (i < 0) toast('✓ 오늘 운동에 체크했어요');
+  });
+}
+
+/* --- 자세 분석 버튼 --- */
+function bindPostureButtons(){
+  $('#btnSideUp').addEventListener('click', () => $('#sideFile').click());
+  $('#btnFrontUp').addEventListener('click', () => $('#frontFile').click());
+  $('#btnSideReset').addEventListener('click', () => { resetPts('side'); drawPosture('side'); updatePostureMetrics('side'); savePosture('side'); renderPostureSummary(); renderRecs(); });
+  $('#btnFrontReset').addEventListener('click', () => { resetPts('front'); drawPosture('front'); updatePostureMetrics('front'); savePosture('front'); renderPostureSummary(); renderRecs(); });
+}
+
+/* --- 전체 렌더 --- */
+function renderAll(){
+  buildMeasureRows(); buildGoalRows();
+  syncMeasureValues(null); syncGoalValues(null); renderGoalSummary();
+  $('#chkHeat').checked = state.heat; $('#chkGoal').checked = state.goalOn;
+  renderAnalysis(); renderRecs(); renderHistory();
+  renderPostureScoreBox();
+  ['side','front'].forEach(v => { renderMetricList(v); });
+  const s = state.posture.side, f = state.posture.front;
+  if (s && s.active) $('#sideName').textContent = '이전 분석 결과 저장됨 (사진은 저장 안 됨)';
+  if (f && f.active) $('#frontName').textContent = '이전 분석 결과 저장됨 (사진은 저장 안 됨)';
+  renderPostureSummary();
+  drawPosture('side'); drawPosture('front');
+  requestRender();
+}
+
+function init(){
+  loadTheme();
+  buildMeasureRows(); buildGoalRows();
+  bindTabs(); bindTheme(); bindModel(); bindExercise(); bindHistory(); bindCamera(); bindPostureButtons();
+  bindPostureCanvas('side'); bindPostureCanvas('front');
+  restorePosture();
+  renderAll();
+  const h = (location.hash || '').replace('#', '');
+  if (h && TABS.indexOf(h) >= 0 && h !== 'dash') switchTab(h);
+
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+})();
+</script>
+</body>
+</html>
