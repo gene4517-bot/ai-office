@@ -370,6 +370,27 @@ try{
   #toast.show{opacity:1; pointer-events:auto; transform:translateX(-50%) translateY(0);}
   #toast button{color:var(--toastAct); font-weight:800; text-decoration:underline; padding:6px 4px; min-height:36px; white-space:nowrap;}
 
+  /* ---------- 편집·참고 외부 링크 ---------- */
+  .ext-card{padding:0; overflow:hidden;}
+  .ext-sum{display:flex; align-items:center; gap:10px; padding:13px 14px; min-height:48px; cursor:pointer; list-style:none;}
+  .ext-sum::-webkit-details-marker{display:none;}
+  .ext-ico{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; font-size:18px; background:var(--accent-muted); border:1px solid var(--line); flex:none;}
+  .ext-sum b{display:block; font-size:15px; font-weight:800; letter-spacing:-.015em; color:var(--txt); line-height:1.35;}
+  .ext-sum .small{display:block; line-height:1.4; word-break:keep-all;}
+  .ext-chev{color:var(--dim); font-size:13px; flex:none; transition:transform var(--dur-fast) var(--ease-standard);}
+  details[open] .ext-chev{transform:rotate(180deg);}
+  .ext-body{display:flex; flex-direction:column; gap:8px; padding:0 12px 12px;}
+  .ext-link{display:flex; align-items:center; gap:10px; padding:10px 12px; min-height:56px; background:var(--card2); border:1px solid var(--line); border-radius:var(--radius-element); color:var(--txt); text-decoration:none; transition:background var(--dur-fast) var(--ease-standard);}
+  .ext-link:active{background:var(--press);}
+  .ext-link b{display:block; font-size:14.5px; font-weight:800; color:var(--txt); letter-spacing:-.01em; line-height:1.35;}
+  .ext-link .small{display:block; line-height:1.4; word-break:keep-all;}
+  .ext-mark{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:17px; background:var(--card); border:1px solid var(--line); flex:none;}
+  .ext-go{color:var(--blue); font-size:15px; font-weight:800; flex:none;}
+  .ext-warn{margin:2px 2px 0; font-size:12px; font-weight:700; color:var(--red); line-height:1.55; word-break:keep-all;}
+  @media (hover:hover){
+    .ext-link:hover{background:var(--press);}
+  }
+
   @media (min-width:640px){
     main{padding-top:20px;}
   }
@@ -447,6 +468,38 @@ try{
         <button class="btn xs" id="btnClearCache" type="button">저장 비우기</button>
       </div>
     </div>
+
+    <!-- 편집·참고 외부 링크 (외부 이동 · 클릭 전까지 요청 없음) -->
+    <section id="extLinksSection" aria-label="편집·참고 외부 링크">
+      <details class="card ext-card" id="extLinks" open>
+        <summary class="ext-sum">
+          <span class="ext-ico" aria-hidden="true">🔗</span>
+          <span class="grow">
+            <b id="extLinksTitle">편집·참고 외부 링크</b>
+            <span class="small dim">문서 변환·자격증·생활 정보 사이트 3곳</span>
+          </span>
+          <span class="ext-chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="ext-body">
+          <a class="ext-link" href="https://tool.martius.kr/" target="_blank" rel="noopener noreferrer">
+            <span class="ext-mark" aria-hidden="true">🛠</span>
+            <span class="grow"><b>ToolDoc</b><span class="small dim">PDF·이미지·문서 온라인 변환·편집</span></span>
+            <span class="ext-go" aria-hidden="true">↗</span>
+          </a>
+          <a class="ext-link" href="https://exam.martius.kr/" target="_blank" rel="noopener noreferrer">
+            <span class="ext-mark" aria-hidden="true">🎓</span>
+            <span class="grow"><b>CertHub</b><span class="small dim">국내 자격증 일정·CBT 모의고사·합격률</span></span>
+            <span class="ext-go" aria-hidden="true">↗</span>
+          </a>
+          <a class="ext-link" href="https://life.martius.kr/" target="_blank" rel="noopener noreferrer">
+            <span class="ext-mark" aria-hidden="true">🧭</span>
+            <span class="grow"><b>라이프 대시보드</b><span class="small dim">정부·금융·취업·AI 사이트 모음</span></span>
+            <span class="ext-go" aria-hidden="true">↗</span>
+          </a>
+          <p class="ext-warn">외부 사이트로 이동합니다. 주민등록번호·계좌·금융·개인 문서는 올리지 마세요.</p>
+        </div>
+      </details>
+    </section>
 
     <div class="note">
       🔒 <b>이 기기 밖으로 나가지 않아요.</b> 고른 파일은 브라우저 안에서만 읽고, 어디에도 업로드하지 않아요. 광고 0 · 로그인 0 · 추적 0.
