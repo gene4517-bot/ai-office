@@ -207,6 +207,40 @@
   }
   .toast.on{opacity:1; transform:translate(-50%,0)}
 
+  /* ---------- 🥒 피클 한도 체크 카드 ---------- */
+  .picka{margin-top:12px; padding:14px 13px 13px}
+  .phead{display:flex; align-items:center; gap:6px; padding:0 2px}
+  .phead h2{margin:0; font-size:15px; font-weight:800; letter-spacing:-.4px; line-height:1.2}
+  .ptag{margin-left:auto; flex:0 0 auto; font-size:9.5px; font-weight:800; color:var(--dim); background:var(--chip); border-radius:6px; padding:2px 6px; white-space:nowrap}
+  .picka .prow{display:flex; align-items:center; gap:7px; margin-top:10px}
+  .picka .prow label{font-size:11px; font-weight:800; color:var(--dim); flex:0 0 54px; white-space:nowrap}
+  .picka input[type=number],.picka input[type=text]{padding:9px 10px; border-radius:10px; font-size:14.5px; min-width:0}
+  .picka .pin{width:72px; flex:0 0 auto; text-align:center; font-variant-numeric:tabular-nums}
+  .picka .pmemo{flex:1 1 auto}
+  .picka .punit{font-size:12px; font-weight:800; color:var(--dim); flex:0 0 auto}
+  .pbtn{flex:0 0 auto; padding:9px 13px; border-radius:10px; border:1px solid transparent; cursor:pointer; font-family:inherit; font-size:12px; font-weight:800; background:var(--chipOn); color:var(--chipOnTx); margin-left:auto}
+  .pbtn:active{filter:brightness(.94)}
+  .pbar{height:6px; border-radius:99px; background:var(--track); overflow:hidden; margin-top:9px}
+  .pbar i{display:block; height:100%; width:0%; border-radius:99px; background:var(--accent); transition:width .3s}
+  .pbar.warn i{background:#eab308}
+  .pbar.hot i{background:var(--danger)}
+  .pmeta{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:7px; font-size:10.5px; font-weight:700; color:var(--dim)}
+  .pcd{color:var(--txt); font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:.2px}
+  .pnote{margin-top:9px; font-size:10.5px; font-weight:700; color:var(--dim); background:var(--chip); border-radius:9px; padding:7px 9px; line-height:1.5}
+  .pnote:empty{display:none}
+  details.pchk{margin-top:10px; border-top:1px solid var(--line); padding-top:8px}
+  details.pchk summary{list-style:none; cursor:pointer; font-size:11.5px; font-weight:800; color:var(--txt2); display:flex; align-items:center; gap:6px; padding:2px 1px}
+  details.pchk summary::-webkit-details-marker{display:none}
+  details.pchk summary::after{content:'펼치기 ▾'; margin-left:auto; font-size:10px; font-weight:700; color:var(--dim2)}
+  details.pchk[open] summary::after{content:'접기 ▴'}
+  details.pchk summary .ptag{margin-left:0}
+  .pchk ul{list-style:none; margin:8px 0 2px; padding:0; display:flex; flex-direction:column; gap:7px}
+  .pchk li{display:flex; align-items:flex-start; gap:7px; cursor:pointer}
+  .pchk li input[type=checkbox]{flex:0 0 auto; width:16px; height:16px; margin:1px 0 0; accent-color:var(--accent); cursor:pointer}
+  .pchk li label{font-size:11.5px; font-weight:700; color:var(--txt2); line-height:1.4; cursor:pointer}
+  .pchk li input:checked + label{color:var(--dim2); text-decoration:line-through; text-decoration-thickness:1px}
+  .pfoot{margin-top:9px; text-align:center; font-size:9.5px; font-weight:700; color:var(--dim2); line-height:1.4}
+
   @media (max-width:360px){
     :root{--rs:80px}
     .pct{font-size:19px}
@@ -243,6 +277,38 @@
       </div>
     </header>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="widget picka" id="picka" aria-label="피클 한도 체크">
+    <div class="phead">
+      <h2>🥒 피클 한도 체크</h2>
+      <span class="ptag">직접 기록·체크용</span>
+    </div>
+    <div class="prow">
+      <label for="pkPct">오늘 사용량</label>
+      <input class="pin" type="number" id="pkPct" min="0" max="100" step="1" inputmode="numeric" placeholder="0~100" aria-label="오늘 피클 사용량 퍼센트">
+      <span class="punit">%</span>
+      <button type="button" class="pbtn" id="pkSave">저장</button>
+    </div>
+    <div class="pbar" id="pkBar" aria-hidden="true"><i id="pkBarFill"></i></div>
+    <div class="pmeta">
+      <span>다음 04:00 리셋까지 <span class="pcd" id="pkCd">--:--:--</span></span>
+      <span>매일 04:00 KST</span>
+    </div>
+    <div class="prow">
+      <label for="pkMemo">메모</label>
+      <input class="pmemo" type="text" id="pkMemo" maxlength="60" placeholder="예: 오전 출석·블로그 끝, 남은 건 21시 소설" aria-label="오늘 피클 한도 메모">
+    </div>
+    <div class="pnote" id="pkNote" role="status" aria-live="polite"></div>
+    <details class="pchk" id="pkChk">
+      <summary>한도 절약 체크 3줄 <span class="ptag" id="pkChkCnt">0/3</span></summary>
+      <ul>
+        <li><input type="checkbox" id="pkC0"><label for="pkC0">중요한 일은 오전에 배치</label></li>
+        <li><input type="checkbox" id="pkC1"><label for="pkC1">부탁은 한 번에 묶어 보내기</label></li>
+        <li><input type="checkbox" id="pkC2"><label for="pkC2">앱 <b>나의 피클 → 사용량</b>에서 '절반 티켓 우선' 확인</label></li>
+      </ul>
+    </details>
+    <div class="pfoot">이 폰에만 저장 · 외부 서버 연동 없음</div>
   </section>
 
   <p class="foot">
@@ -1044,13 +1110,127 @@
     if (e.key === 'Escape') hideAll();
   });
 
+  /* ---------- 🥒 피클 한도 체크 (직접 기록 · 04:00 KST 초기화) ---------- */
+  var PK_KEY = 'gene.pickle.check.v1';
+  var PK = { dayKey:'', pct:null, memo:'', at:0, checks:[false,false,false] };
+  var pkRolled = false;
+
+  function pickleDayKey(ts){
+    /* 04:00 KST를 하루 경계로: 그보다 4시간 앞선 KST 달력 날짜 */
+    var d = new Date((ts || Date.now()) + KST - PICKLE_H * 3600000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function pkFmtAt(ts){
+    var p = kstParts(ts);
+    return p.ap + ' ' + p.h12 + ':' + pad2(p.mi);
+  }
+  function pkCdText(){
+    var left = nextDailyKST(PICKLE_H) - Date.now();
+    if (left < 0) left = 0;
+    var s = Math.floor(left / 1000);
+    var h = Math.floor(s / 3600); s -= h * 3600;
+    var mi = Math.floor(s / 60); s -= mi * 60;
+    return pad2(h) + ':' + pad2(mi) + ':' + pad2(s);
+  }
+  function pkReset(rolled){
+    PK.dayKey = pickleDayKey();
+    PK.pct = null; PK.memo = ''; PK.at = 0;
+    PK.checks = [false, false, false];
+    pkRolled = !!rolled;
+  }
+  function pkLoad(){
+    var d = readJSON(PK_KEY);
+    var today = pickleDayKey();
+    if (d && d.dayKey === today){
+      PK.dayKey = today;
+      PK.pct = clampPct(d.pct);
+      PK.memo = String(d.memo || '').slice(0, 60);
+      PK.at = (typeof d.at === 'number' && d.at > 0) ? d.at : 0;
+      PK.checks = [0, 1, 2].map(function(i){ return !!(d.checks && d.checks[i]); });
+    } else {
+      var had = !!(d && (clampPct(d.pct) != null || String(d.memo || '').trim()));
+      pkReset(had);
+      pkSave();
+    }
+  }
+  function pkSave(){
+    try {
+      localStorage.setItem(PK_KEY, JSON.stringify({ v:1, dayKey:PK.dayKey, pct:PK.pct, memo:PK.memo, at:PK.at, checks:PK.checks }));
+    } catch (e) { toast('저장 공간이 부족해요 — 브라우저 저장 설정을 확인해 주세요'); }
+  }
+  function pkPaintChecks(){
+    var done = 0;
+    PK.checks.forEach(function(on, i){
+      var el = $('#pkC' + i);
+      if (el) el.checked = !!on;
+      if (on) done++;
+    });
+    $('#pkChkCnt').textContent = done + '/3';
+  }
+  function pkPaint(){
+    var v = PK.pct;
+    $('#pkPct').value = (v == null) ? '' : v;
+    $('#pkMemo').value = PK.memo || '';
+    var pctW = (v == null) ? 0 : Math.max(0, Math.min(100, v));
+    $('#pkBarFill').style.width = pctW + '%';
+    $('#pkBar').className = 'pbar' + (v == null ? '' : (v >= 90 ? ' hot' : (v >= 70 ? ' warn' : '')));
+    pkPaintChecks();
+    var note = $('#pkNote');
+    if (pkRolled){
+      note.textContent = '🌅 04:00이 지나 새 날로 초기화했어요 — 오늘 수치·메모를 새로 적어 주세요';
+    } else if (PK.at){
+      note.textContent = '오늘 ' + pkFmtAt(PK.at) + ' 저장 · 직접 적은 값이에요' + (v == null ? '' : ' (쓴 양 ' + pnum(v) + '%)');
+    } else {
+      note.textContent = '';
+    }
+    $('#pkCd').textContent = pkCdText();
+  }
+  function pkCommit(){
+    var pct = clampPct($('#pkPct').value);
+    PK.pct = pct;
+    PK.memo = ($('#pkMemo').value || '').trim().slice(0, 60);
+    PK.at = Date.now();
+    PK.dayKey = pickleDayKey();
+    pkRolled = false;
+    pkSave();
+    pkPaint();
+    toast(pct == null ? '피클 한도 체크 저장 · 사용량은 비움' : '피클 사용량 ' + pnum(pct) + '% 저장');
+  }
+  function pkTick(){
+    var today = pickleDayKey();
+    if (today !== PK.dayKey){
+      var had = (PK.pct != null || String(PK.memo || '').trim());
+      pkReset(had);
+      pkSave();
+      pkPaint();
+      return;
+    }
+    $('#pkCd').textContent = pkCdText();
+  }
+  function pkBind(){
+    $('#pkSave').addEventListener('click', pkCommit);
+    $('#pkPct').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); pkCommit(); } });
+    $('#pkMemo').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); pkCommit(); } });
+    [0, 1, 2].forEach(function(i){
+      $('#pkC' + i).addEventListener('change', function(){
+        PK.checks[i] = !!this.checked;
+        pkPaintChecks();
+        pkSave();
+      });
+    });
+  }
+
   /* ---------- 시작 ---------- */
   load();
   applyTheme();
   tick();
   render();
   setInterval(tick, 30000);
-  document.addEventListener('visibilitychange', function(){ if (!document.hidden) tick(); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden){ tick(); pkTick(); } });
+  pkLoad();
+  pkPaint();
+  pkBind();
+  setInterval(pkTick, 1000);
 
   if ('serviceWorker' in navigator){
     window.addEventListener('load', function(){
