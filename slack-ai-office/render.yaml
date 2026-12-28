@@ -1,0 +1,39 @@
+# Render 무료 배포 설정 (Blueprint)
+# Render 대시보드 → New + → Blueprint → gene4517-bot/ai-office 저장소 선택 → Apply
+# sync: false 항목은 배포 화면에서 값을 직접 입력합니다. (비어 있어도 되는 선택 항목은 비워 두세요)
+services:
+  - type: web
+    name: gene-slack-ai-office
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    rootDir: slack-ai-office
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # ── 슬랙 토큰 (필수 2개) ─────────────────────────────
+      - key: SLACK_BOT_TOKEN      # xoxb-... (OAuth & Permissions의 Bot User OAuth Token)
+        sync: false
+      - key: SLACK_APP_TOKEN      # xapp-... (Basic Information의 App-Level Token, connections:write)
+        sync: false
+      # ── 무료 AI 키 (3개 중 1개만 넣어도 5명 모두 동작) ──────
+      - key: GEMINI_API_KEY       # Google AI Studio 무료 키 (추천)
+        sync: false
+      - key: GROQ_API_KEY         # (선택) Groq 무료 키 — 없으면 비우거나 '없음' 입력
+        sync: false
+      - key: OPENROUTER_API_KEY   # (선택) OpenRouter 무료 키 — 없으면 비우거나 '없음' 입력
+        sync: false
+      # ── 일반 설정 (미리 채워 둠, 바꾸지 않아도 됨) ──────────
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: MEETING_CHANNEL
+        value: ai회의실
+      - key: KEEPALIVE
+        value: "1"
+      - key: STYLE_REFRESH_SEC
+        value: "60"
+      - key: AI_MOCK
+        value: "0"

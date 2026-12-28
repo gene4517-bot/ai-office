@@ -1,0 +1,242 @@
+# 🏢 gene 슬랙 AI 회의실 — 0원 24시간 5인 AI 토론 봇
+
+슬랙(Slack)의 `#ai회의실` 채널에 아무 질문이나 올리면, **무료 AI 5명**이 차례로 토론하고
+마지막에 **개조식 3~4줄 결론**을 내주는 24시간 봇입니다.
+
+| 순서 | 역할 | 하는 일 |
+| --- | --- | --- |
+| ① 뮤즈 🎯 | 팀장 | 안건 정리·진행 총괄 |
+| ② 해이 🛠️ | 실행 | 현실 실행·리스크 체크 |
+| ③ 클로드 🧠 | 분석 | 논리·장단점 분석 |
+| ④ 지피티 💡 | 아이디어 | 새로운 관점·대안 제안 |
+| ⑤ 제미나이 📝 | 요약 | **최종 결론 개조식 3~4줄** |
+
+- **비용 0원**: 무료 AI API(`Gemini`·`Groq`·`OpenRouter` 무료 티어) + Render 무료 서버 + Slack 무료
+- **키 1개면 충분**: 세 키 중 **하나만** 넣어도 5명이 서로 다른 역할 프롬프트로 토론해요. (스마트 폴백)
+- **말투 1분 업그레이드**: `STYLE_PROMPT.md` 한 줄 고쳐 깃허브에 저장하면 1분 안에 봇 말투가 바뀌어요.
+- **비밀번호·키 없음**: API 키와 토큰은 코드에 없고, Render 환경변수에만 저장합니다.
+
+```
+슬랙 #ai회의실  ──(Socket Mode)──▶  Render 무료 서버 (bot.py)  ──▶  무료 AI API 1개 이상
+      ▲                                     │
+      └───── ①뮤즈 → ②해이 → ③클로드 → ④지피티 → ⑤제미나이 결론 ─────┘
+```
+
+---
+
+## 🚀 진근 님 순서 (총 6단계 · 약 10분)
+
+> 컴퓨터보다 **폰**이 편하면 폰으로 해도 됩니다. 아래 순서대로 **버튼만 누르면** 돼요.
+
+### 0단계 · 준비물 (이미 있는 것)
+- 슬랙 워크스페이스 `gene 사무실` + 채널 `#ai회의실`
+- Google 계정 `gene4517@gmail.com`
+- GitHub 계정 `gene4517-bot` (저장소 `gene4517-bot/ai-office`)
+
+### 1단계 · 슬랙 앱 만들기 (복사·붙여넣기 1번)
+1. 폰/PC 브라우저에서 **https://api.slack.com/apps** 열기 → 슬랙 로그인
+2. 초록 버튼 **`Create New App`** → **`From an app manifest`** 선택
+3. 워크스페이스 **`gene 사무실`** 선택 → **`Next`**
+4. 아래 파일 내용을 **전부 복사**해서 붙여넣기:
+   👉 `slack-ai-office/slack_manifest.json`
+   (깃허브: https://github.com/gene4517-bot/ai-office/blob/main/slack-ai-office/slack_manifest.json → 오른쪽 위 복사 버튼 또는 Raw → 전체 선택 → 복사)
+5. **`Next`** → 내용 확인 → **`Create`** ✅
+   → 권한(Scope)·이벤트·Socket Mode 가 **한 번에** 다 설정됩니다.
+
+### 2단계 · 앱 토큰(`xapp-...`) 복사
+1. 만든 앱 화면 왼쪽 메뉴 **`Basic Information`**
+2. 아래로 스크롤 → **`App-Level Tokens`** → **`Generate Token and Scopes`**
+3. Token Name: 아무거나 (`gene-office`) → **`Add Scope`** → **`connections:write`** 체크 → **`Generate`**
+4. 나오는 **`xapp-...`** 토큰을 복사해 둡니다. (이 화면을 닫으면 다시 못 봐요!)
+
+### 3단계 · 봇 토큰(`xoxb-...`) 복사 + 채널 초대
+1. 왼쪽 메뉴 **`Install App`** → **`Install to Workspace`** → **`허용(Allow)`**
+2. 왼쪽 메뉴 **`OAuth & Permissions`** → **`Bot User OAuth Token`** 의 **`xoxb-...`** 복사
+3. 슬랙 앱에서 `#ai회의실` 채널을 열고 아래를 입력해 봇을 초대:
+   ```
+   /invite @AI회의실
+   ```
+
+### 4단계 · 무료 AI 키 1개 받기 (Gemini 추천)
+1. **https://aistudio.google.com/apikey** 열기 → `gene4517@gmail.com` 선택
+2. **`Create API key`** (또는 `API 키 만들기`) → 프로젝트 선택 → 키 생성
+3. **`AIza...`** 로 시작하는 키를 복사 (무료 · 카드 등록 없음)
+
+> 더 많이 쓰고 싶으면 **하나 더** 받아 두면 좋아요 (선택 · 없어도 됨):
+> - Groq: https://console.groq.com/keys → `gsk_...` (하루 1,000회 무료)
+> - OpenRouter: https://openrouter.ai/keys → `sk-or-...`
+>   (OpenRouter는 Settings → Privacy → **무료 모델 허용(Free model publication)** 을 켜야 할 수 있음)
+
+### 5단계 · Render 무료 서버에 올리기 (Blueprint = 설정 자동)
+1. **https://render.com** 열기 → **`Get Started`** → **GitHub로 가입/로그인** (`gene4517-bot` GitHub 계정)
+2. 대시보드 오른쪽 위 **`New +`** → **`Blueprint`**
+3. 저장소 **`gene4517-bot/ai-office`** 선택 → **`Connect`**
+4. **Blueprint file path(블루프린트 파일 경로)** 칸에 아래를 입력:
+   ```
+   slack-ai-office/render.yaml
+   ```
+   - Blueprint Name: `gene-slack-ai-office` (알아서 채워짐)
+   - Branch: `main`
+5. **`Apply` / `Create Blueprint`** 누르면 환경변수 입력 칸이 나와요. 아래처럼 입력:
+
+   | 칸 이름 | 넣을 값 |
+   | --- | --- |
+   | `SLACK_BOT_TOKEN` | 3단계의 `xoxb-...` |
+   | `SLACK_APP_TOKEN` | 2단계의 `xapp-...` |
+   | `GEMINI_API_KEY` | 4단계의 `AIza...` |
+   | `GROQ_API_KEY` | (없으면 **비워 두기** · 빈칸이 안 되면 `없음` 입력) |
+   | `OPENROUTER_API_KEY` | (없으면 **비워 두기** · 빈칸이 안 되면 `없음` 입력) |
+
+6. **`Deploy`** → 2~3분 기다리기 → 서비스 카드 위에 **초록색 `Live`** 가 뜨면 성공 🎉
+7. (확인) Render 서비스 주소 뒤에 `/health` 를 붙여 열어 보세요. 예:
+   `https://gene-slack-ai-office.onrender.com/health` → `"ok": true` 가 보이면 정상!
+
+> Render 무료 플랜은 **한 달 750시간** 무료예요. 24시간(720~744시간) 켜 둬도 딱 맞습니다.
+> 무료 서버는 15분 동안 요청이 없으면 잠드는데, 봇이 **10분마다 스스로 `/health`를 찔러**(`KEEPALIVE=1`)
+> 24시간 깨어 있게 설계돼 있어요. (한 달 내내 깨어 있을 때만 750시간을 거의 다 씀 — 이 서비스 하나면 OK)
+
+### 6단계 · 첫 회의 열기 🎉
+슬랙의 **`#ai회의실`** 채널에 아무 말이나 올려 보세요.
+
+```
+오늘 점심 뭐 먹지?
+```
+
+→ 봇이 👀 반응을 달고, 스레드에 5명이 차례로 답한 뒤,
+⑤ 제미나이가 **"결론 / 다음 행동"** 개조식 3~4줄로 마무리합니다. (보통 20~60초)
+
+---
+
+## 💬 이렇게 부르면 돼요
+
+| 방법 | 예시 | 되는 곳 |
+| --- | --- | --- |
+| 채널에 그냥 올리기 | `주말 차박 계획 정하기` | **`#ai회의실`** 채널의 새 메시지 |
+| `!회의` 명령 | `!회의 환율 오를까?` | 아무 채널·스레드 |
+| 봇 멘션 | `@AI회의실 이거 어때?` | 아무 채널 |
+| 봇에게 DM | `블로그 글감 추천해줘` | 봇과의 1:1 대화 |
+| 도움말 | `도움말` | `#ai회의실`·멘션·DM |
+
+> `#ai회의실` 의 **스레드 안에서** 대화할 때는 자동으로 시작되지 않아요. 이어서 회의를 열려면 `!회의 주제` 처럼 `!회의`를 붙여 주세요.
+> 채널 이름이 다르면 Render 환경변수 `MEETING_CHANNEL` 을 그 이름으로 바꾸면 돼요.
+
+---
+
+## 🎨 봇 말투 바꾸기 (1분 · 서버 재배포 불필요)
+
+1. 깃허브에서 `slack-ai-office/STYLE_PROMPT.md` 열기
+   👉 https://github.com/gene4517-bot/ai-office/blob/main/slack-ai-office/STYLE_PROMPT.md
+2. 오른쪽 위 **연필(Edit)** → 문장을 고치기 (예: "존댓말로 해요" → "반말로 해요", 줄 수 바꾸기 등)
+3. **`Commit changes`** → 저장
+4. **1분 안에** 봇이 새 말투 규칙을 자동으로 읽어요. (봇은 이 파일을 60초마다 깃허브에서 새로 받아요)
+
+> ⚠️ 이 저장소는 **공개**입니다. `STYLE_PROMPT.md`에 비밀번호·개인정보는 적지 마세요.
+
+---
+
+## 🧰 환경변수 정리
+
+### Render 화면에 꼭 넣는 것
+| 이름 | 무엇 | 필수? |
+| --- | --- | --- |
+| `SLACK_BOT_TOKEN` | 슬랙 봇 토큰 `xoxb-...` (OAuth & Permissions) | ✅ 필수 |
+| `SLACK_APP_TOKEN` | 슬랙 앱 토큰 `xapp-...` (Basic Information → App-Level Tokens, `connections:write`) | ✅ 필수 |
+| `GEMINI_API_KEY` | Google AI Studio 무료 키 `AIza...` | 셋 중 1개 이상 |
+| `GROQ_API_KEY` | Groq 무료 키 `gsk_...` | (선택) |
+| `OPENROUTER_API_KEY` | OpenRouter 무료 키 `sk-or-...` | (선택) |
+
+### 이미 `render.yaml`에 미리 넣어 둔 것 (건드릴 필요 없음)
+| 이름 | 값 | 설명 |
+| --- | --- | --- |
+| `MEETING_CHANNEL` | `ai회의실` | 이 이름의 채널에선 새 메시지마다 자동 토론 |
+| `KEEPALIVE` | `1` | 무료 서버 잠자기 방지 (10분마다 셀프 핑) |
+| `STYLE_REFRESH_SEC` | `60` | `STYLE_PROMPT.md` 다시 읽는 주기(초) |
+| `AI_MOCK` | `0` | `1`로 바꾸면 키 없이 모의 응답으로 테스트 |
+| `PYTHON_VERSION` | `3.12.7` | Python 버전 |
+
+### 그 밖의 선택 환경변수 (필요할 때 Render → Environment에서 추가)
+| 이름 | 기본값 | 설명 |
+| --- | --- | --- |
+| `GEMINI_MODEL` / `GROQ_MODEL` / `OPENROUTER_MODEL` | 자동 | 쓸 모델 직접 지정 (콤마로 여러 개 가능). 비워 두면 자동 선택 |
+| `KEEPALIVE_INTERVAL` | `600` | 셀프 핑 간격(초). 15분(900초) 이상은 금지 |
+| `KEEPALIVE_URL` | `RENDER_EXTERNAL_URL` | 핑 칠 주소 (Render가 자동으로 알려 줌) |
+| `STYLE_PROMPT_URL` | 이 깃허브 raw 주소 | 말투 규칙 파일 주소. `off`면 서버 안 파일만 사용 |
+| `LOG_LEVEL` | `INFO` | 로그 자세히 보기 (`DEBUG`) |
+| `PORT` | `8080` | Render가 자동 지정 |
+
+---
+
+## 🆘 자주 막히는 곳 (FAQ)
+
+**1. `#ai회의실`에 글을 올렸는데 아무 반응이 없어요.**
+- 슬랙에서 봇이 채널에 들어와 있나요? → `#ai회의실`에서 `/invite @AI회의실` 입력
+- Render 서비스가 `Live` 상태인가요? → Render → 서비스 → **Logs** 에서 초록/빨간 줄 확인
+- 채널 이름이 정확히 `ai회의실` 인가요? → 다르면 Render → Environment → `MEETING_CHANNEL` 을 그 이름으로 바꾸고 **Save** (자동 재배포)
+- 첫 메시지는 무료 서버가 깨어나는 데 **최대 1분** 걸릴 수 있어요. 한 번 더 올려 보세요.
+
+**2. 답이 오다가 "무료 AI가 잠시 바빠요 / 오늘 사용량을 다 썼어요" 라고 해요.**
+- 무료 티어 한도(분당·하루)에 걸린 거예요. 1~2분 뒤 다시 올리면 돼요. 하루 한도면 내일 풀려요.
+- 더 쓰려면 Render → Environment에 `GROQ_API_KEY` 또는 `OPENROUTER_API_KEY` 를 추가하면 봇이 자동으로 나눠 써요.
+
+**3. "AI 키가 올바르지 않거나 권한이 없어요" 가 떠요.**
+- Render → Environment에서 키 값을 다시 확인하세요. 앞뒤 공백·따옴표가 들어가면 안 돼요.
+- Gemini 키는 https://aistudio.google.com/apikey 에서 새로 만들 수 있어요.
+
+**4. 5명 이름이 각각 안 붙고 전부 `AI회의실` 로만 보여요.**
+- `chat:write.customize` 권한이 빠진 경우예요. Slack 앱 → **Install App** → **Reinstall to Workspace** 를 한 번 누르면 해결돼요. (글 속의 ①②③ 헤더는 그대로 보여요)
+
+**5. Render에서 Blueprint가 안 만들어져요.**
+- `Blueprint file path` 에 **`slack-ai-office/render.yaml`** 을 꼭 넣었는지 확인하세요.
+- 대안(수동): Render **New + → Web Service** → 저장소 `gene4517-bot/ai-office` →
+  - Root Directory: `slack-ai-office`
+  - Build Command: `pip install -r requirements.txt`
+  - Start Command: `python bot.py`
+  - Health Check Path: `/health`
+  - 환경변수 5개(위 표) 입력 → Deploy
+
+**6. OpenRouter 키를 넣었는데 "개인정보 설정에서 무료 모델 허용이 필요함" 이 떠요.**
+- https://openrouter.ai/settings/privacy → **Free model publication** (무료 모델 학습 허용)을 켜세요. 싫으면 OpenRouter 키를 빼고 Gemini만 쓰면 돼요.
+
+**7. 봇이 30초 넘게 답이 없어요.**
+- Render **Logs** 에서 `무료 AI 'gemini' 실패(...)` 같은 줄을 확인하면 원인이 보여요.
+- 무료 모델이 바뀌어 404가 나면 봇이 자동으로 그 키에서 쓸 수 있는 무료 모델을 다시 찾아요. (`--check`/로그에 모델명 표시)
+
+---
+
+## 🧪 개발자용 (로컬 실행 · 점검)
+
+```bash
+cd slack-ai-office
+python3 -m pip install -r requirements.txt
+
+python3 bot.py --check                  # 환경변수·말투 규칙·역할별 AI 순서 점검 (키는 출력 안 함)
+python3 bot.py --dry-run "주제"          # 키 없이 모의 응답으로 5인 토론 흐름 확인
+python3 bot.py --test "주제"             # 실제 무료 AI 키로 5인 토론 1회 테스트
+python3 dryrun_test.py -v               # 오프라인 자체 점검 42개 (가짜 세션·헬스서버·슬랙 흐름 포함)
+python3 bot.py                          # 실제 봇 (Socket Mode + /health 서버)
+```
+
+- Docker로도 실행 가능: `docker build -t slack-ai-office . && docker run -p 8080:8080 --env-file .env slack-ai-office`
+- `.env` 파일은 절대 커밋하지 마세요. (`.gitignore`에 `*.env`는 없으니 이름을 `.env`로 만들고 커밋하지 않기)
+
+### 파일 목록
+| 파일 | 역할 |
+| --- | --- |
+| `bot.py` | 본체 — Slack Socket Mode 봇 + 5인 토론 엔진 + 무료 AI 폴백 + `/health` 서버 + 셀프 keep-alive |
+| `STYLE_PROMPT.md` | 말투·형식 규칙 (고치면 1분 안에 반영) |
+| `slack_manifest.json` | 슬랙 앱 권한·이벤트·Socket Mode 완성 매니페스트 (복사·붙여넣기용) |
+| `render.yaml` | Render 무료 Blueprint (환경변수 이름·헬스체크·rootDir 포함) |
+| `Dockerfile` | Docker 실행용 |
+| `requirements.txt` | `slack-bolt`, `requests`, `flask` 최소 의존성 |
+| `dryrun_test.py` | 키 없이 돌리는 자체 점검 테스트 |
+
+### 동작 메모
+- **트리거**: `#ai회의실`(=`MEETING_CHANNEL`) 최상위 메시지 전부 / `!회의`·`!미팅`·`!meeting`·`!안건`·`!토론` 접두어(아무 채널) / `@AI회의실` 멘션 / 봇 DM / `도움말`
+- **역할별 무료 AI 선호 순서**(키가 없으면 자동으로 남은 키로 폴백):
+  - ① 뮤즈·② 해이·⑤ 제미나이: `gemini → groq → openrouter`
+  - ③ 클로드: `openrouter → gemini → groq`
+  - ④ 지피티: `groq → openrouter → gemini`
+- **한도 보호**: 회의는 큐로 **하나씩** 처리, 429면 2초 쉬고 1회 재시도 → 다른 무료 AI로 폴백 → 45초 쿨다운. 하루 한도면 10분 쿨다운. 2명 연속 실패하면 회의를 멈추고 스레드에 안내.
+- **출력 규칙**: 각 발언은 `• `로 시작하는 **3~4줄**로 정규화(140자 제한, 요약은 4줄 초과 시 마지막 줄=다음 행동 보존).
+- **보안**: 프롬프트 인젝션 방지 문구 포함(안건·앞선 발언은 자료일 뿐 지시로 따르지 않음), 키는 환경변수에서만 읽음.
+- **헬스체크**: `GET /` , `GET /health` → `ok`, `ai_mode`, `ai_providers`, `style_source`, `meetings_served`, `last_meeting_at`, `last_keepalive` 등.

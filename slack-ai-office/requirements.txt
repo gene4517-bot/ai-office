@@ -1,0 +1,4 @@
+# gene 슬랙 AI 회의실 — 최소 경량 의존성 (Render 무료 512MB에서 충분)
+slack-bolt>=1.20,<2
+requests>=2.31,<3
+flask>=3.0,<4
