@@ -453,6 +453,361 @@ class TriggerTests(unittest.TestCase):
         self.assertIn("12초", blocks[1]["elements"][0]["text"])
 
 
+class MemberRosterTests(unittest.TestCase):
+    """AI 비서 19명 명단·아이콘·역할·별칭."""
+
+    def test_nineteen_members_registered(self):
+        self.assertEqual(len(bot.ROLES), 5)
+        self.assertEqual(len(bot.GUEST_ROLES), 14)
+        self.assertEqual(len(bot.ALL_ROLES), 19)
+        self.assertEqual(len(bot.ROLE_BY_KEY), 19)
+        self.assertEqual(len({r.name for r in bot.ALL_ROLES}), 19)
+        self.assertEqual(len({r.key for r in bot.ALL_ROLES}), 19)
+        self.assertEqual([r.name for r in bot.ROLES], ["뮤즈", "해이", "클로드", "지피티", "제미나이"])
+        self.assertEqual(
+            [r.name for r in bot.GUEST_ROLES],
+            ["큐", "부이", "버디", "런유어", "젠에이", "그록", "마누스",
+             "인스팅트", "하크", "키링", "메타AI", "클릭", "에이닷올", "버드"],
+        )
+        self.assertEqual([r.emoji for r in bot.ROLES], ["🎯", "🛠️", "🧠", "💡", "📝"])
+        self.assertEqual(
+            [r.emoji for r in bot.GUEST_ROLES],
+            ["🔵", "🥝", "😊", "🤖", "🎨", "⚡", "✋", "🧭", "📢", "🔑", "🌀", "🖱️", "🇰🇷", "🕊️"],
+        )
+        for r in bot.ALL_ROLES:
+            self.assertTrue(r.title and r.task and r.directive, r.name)
+            self.assertTrue(r.slack_emoji.startswith(":") and r.slack_emoji.endswith(":"), r.name)
+            self.assertTrue(r.aliases, r.name)
+
+    def test_korean_and_english_aliases_resolve(self):
+        cases = {
+            "그록": "grok", "Grok": "grok", "grok": "grok",
+            "키링": "keyring", "Keyring": "keyring",
+            "마누스": "manus", "Manus": "manus",
+            "버드": "bird", "Bird": "bird",
+            "큐": "cue", "Cue": "cue",
+            "에이닷올": "adotall", "에이닷": "adotall", "에이닷올올": None,
+            "메타AI": "metaai", "Meta AI": "metaai", "metaai": "metaai", "메타": "metaai",
+            "런유어": "runyour", "Runyour Bot": "runyour", "runyourbot": "runyour",
+            "젠에이": "gena", "GenA": "gena",
+            "인스팅트": "instinct", "Instinct": "instinct",
+            "하크": "hark", "Hark": "hark",
+            "클릭": "click", "Click": "click",
+            "부이": "vooy", "Vooy": "vooy",
+            "버디": "buddy", "Buddy": "buddy",
+            "뮤즈": "muse", "해이": "haei", "클로드": "claude",
+            "지피티": "gpt", "제미나이": "gemini",
+        }
+        for alias, key in cases.items():
+            role = bot.resolve_member(alias)
+            if key is None:
+                self.assertIsNone(role, alias)
+            else:
+                self.assertIsNotNone(role, alias)
+                self.assertEqual(role.key, key, alias)
+        self.assertIsNone(bot.resolve_member("없는비서"))
+
+
+class MemberTriggerTests(unittest.TestCase):
+    """`!이름` 지목 호출 · `!전체`/`!다나와` 확장 회의 · `!멤버`/도움말."""
+
+    def test_single_member_call(self):
+        req = bot.parse_request("!그록 오늘 주식 흐름 어때?", channel_name="ai회의실")
+        self.assertEqual(req["mode"], "guest")
+        self.assertEqual([r.key for r in req["roles"]], ["grok"])
+        self.assertEqual(req["agenda"], "오늘 주식 흐름 어때?")
+
+    def test_multiple_and_english_alias_call(self):
+        req = bot.parse_request("!그록 !키링 오늘 뭐 볼까?", channel_name="잡담")
+        self.assertEqual(req["mode"], "guest")
+        self.assertEqual([r.key for r in req["roles"]], ["grok", "keyring"])
+        self.assertEqual(req["agenda"], "오늘 뭐 볼까?")
+
+        req2 = bot.parse_request("!Meta AI 바이럴 팁 알려줘", channel_name="general")
+        self.assertEqual([r.key for r in req2["roles"]], ["metaai"])
+        self.assertEqual(req2["agenda"], "바이럴 팁 알려줘")
+
+        req3 = bot.parse_request("!Runyour Bot 자동화 아이디어", channel_name="general")
+        self.assertEqual([r.key for r in req3["roles"]], ["runyour"])
+        self.assertEqual(req3["agenda"], "자동화 아이디어")
+
+    def test_member_call_dedup_and_max_five(self):
+        req = bot.parse_request("!그록 !그록 질문", channel_name="ai회의실")
+        self.assertEqual([r.key for r in req["roles"]], ["grok"])
+        req = bot.parse_request(
+            "!큐 !부이 !버디 !런유어 !젠에이 !그록 !마누스 질문 있어", channel_name="ai회의실"
+        )
+        self.assertEqual(len(req["roles"]), bot.MAX_MEMBER_CALLS)
+        self.assertEqual([r.key for r in req["roles"]], ["cue", "vooy", "buddy", "runyour", "gena"])
+
+    def test_member_call_in_thread_works(self):
+        req = bot.parse_request("!마누스 시장 조사해줘", channel_name="ai회의실", in_thread=True)
+        self.assertEqual(req["mode"], "guest")
+        self.assertEqual([r.key for r in req["roles"]], ["manus"])
+        self.assertIsNone(bot.parse_request("그냥 스레드 잡담", channel_name="ai회의실", in_thread=True))
+
+    def test_member_call_without_question_and_unknown_bang_words(self):
+        req = bot.parse_request("!그록", channel_name="ai회의실")
+        self.assertEqual(req["mode"], "guest")
+        self.assertEqual(req["agenda"], "")
+        self.assertIsNone(bot.parse_member_call("!날씨 알려줘"))
+        self.assertIsNone(bot.parse_member_call("평범한 문장"))
+        roles, q = bot.parse_member_call("!그록 !날씨 오늘 어때?")
+        self.assertEqual([r.key for r in roles], ["grok"])
+        self.assertIn("오늘 어때?", q)
+
+    def test_expanded_commands(self):
+        for text in ("!전체 이번 주 블로그 글감 정하기", "!다나와 이번 주 블로그 글감 정하기"):
+            req = bot.parse_request(text, channel_name="잡담")
+            self.assertEqual(req["mode"], "expanded")
+            self.assertEqual(req["agenda"], "이번 주 블로그 글감 정하기")
+        self.assertEqual(bot.parse_request("!전체", channel_name="ai회의실")["agenda"], "")
+        # '전체적으로' 같은 평범한 단어를 확장 명령으로 착각하지 않는다
+        self.assertIsNone(bot.parse_request("!전체적으로 이상해", channel_name="ai회의실"))
+
+    def test_members_and_help_commands(self):
+        self.assertEqual(bot.parse_request("!멤버", channel_name="잡담")["mode"], "members")
+        self.assertEqual(bot.parse_request("멤버", channel_name="ai회의실")["mode"], "members")
+        self.assertEqual(bot.parse_request("멤버", is_dm=True)["mode"], "members")
+        self.assertIsNone(bot.parse_request("멤버", channel_name="잡담"))
+        for text in ("!도움말", "도움말", "!help", "사용법"):
+            self.assertEqual(bot.parse_request(text, channel_name="ai회의실")["mode"], "help")
+
+    def test_members_text_has_all_nineteen_and_call_examples(self):
+        text = bot.MEMBERS_TEXT
+        for r in bot.ALL_ROLES:
+            self.assertIn(r.name, text)
+        for phrase in ("!그록 오늘 주식 흐름 어때?", "!전체 안건", "!다나와 안건", "!멤버", "게스트 14명", "핵심 5명", "19명"):
+            self.assertIn(phrase, text)
+        self.assertLess(len(text), 4000)  # 슬랙 메시지 글자 제한 안
+
+    def test_help_text_and_regular_meeting_unchanged(self):
+        for phrase in ("!그록", "!전체", "!다나와", "!멤버", "19명", "사용법"):
+            self.assertIn(phrase, bot.HELP_TEXT)
+        req = bot.parse_request("오늘 점심 뭐 먹지?", channel_name="ai회의실")
+        self.assertEqual(req["mode"], "meeting")
+        self.assertEqual(req["agenda"], "오늘 점심 뭐 먹지?")
+        self.assertIsNone(bot.parse_request("!출석", channel_name="ai회의실"))
+        self.assertEqual(bot.parse_request("!회의 주간 계획", channel_name="잡담")["mode"], "meeting")
+
+
+class GuestSelectionTests(unittest.TestCase):
+    """확장 회의 게스트 3명 선발 (키워드 관련도 → 인기 순환)."""
+
+    def test_keyword_relevance_picks_matching_guest(self):
+        cases = {
+            "오늘 주식 흐름 어때?": "grok",
+            "블로그 글 제목 아이디어 줘": "gena",
+            "요즘 너무 스트레스 받아": "buddy",
+            "급한 것부터 우선순위 정해줘": "instinct",
+            "마감 놓친 거 체크해줘": "bird",
+            "인스타 바이럴 확산 방법": "metaai",
+            "이번 주 일정 계획 짜줘": "vooy",
+            "리서치 자료 조사 좀 해줘": "manus",
+            "회의록 듣고 요약해줘": "hark",
+            "교통 날씨 국내 정보": "adotall",
+        }
+        guest_keys = {r.key for r in bot.GUEST_ROLES}
+        for agenda, expected in cases.items():
+            guests = bot.select_guests(agenda, rotation=0)
+            self.assertEqual(len(guests), 3, agenda)
+            self.assertIn(expected, [g.key for g in guests], agenda)
+            self.assertTrue(all(g.key in guest_keys for g in guests))
+            self.assertEqual(len({g.key for g in guests}), 3)
+
+    def test_no_keyword_rotates_popular_guests(self):
+        picks = [
+            tuple(r.key for r in bot.select_guests("심심할 때 뭐 하지", rotation=i))
+            for i in range(3)
+        ]
+        self.assertEqual(set(picks[0]), {"grok", "keyring", "manus"})
+        self.assertEqual(set(picks[1]), {"keyring", "manus", "buddy"})
+        self.assertEqual(set(picks[2]), {"manus", "buddy", "gena"})
+        self.assertNotEqual(picks[0], picks[1])
+        # rotation 을 안 주면 호출할 때마다 순환 위치가 돈다
+        a = {r.key for r in bot.select_guests("심심할 때 뭐 하지")}
+        b = {r.key for r in bot.select_guests("심심할 때 뭐 하지")}
+        self.assertNotEqual(a, b)
+
+    def test_expanded_order_core_five_plus_guests_with_summary_last(self):
+        guests = bot.select_guests("오늘 주식 흐름 어때?", rotation=0)
+        roles = bot.expanded_order(guests)
+        self.assertEqual(len(roles), 8)
+        self.assertEqual([r.key for r in roles[:4]], ["muse", "haei", "claude", "gpt"])
+        self.assertEqual([r.key for r in roles[4:7]], [g.key for g in guests])
+        self.assertEqual(roles[-1].key, "gemini")
+        self.assertTrue({r.key for r in bot.ROLES}.issubset({r.key for r in roles}))
+        self.assertEqual(len({r.key for r in roles}), 8)
+
+
+class MemberFlowTests(unittest.TestCase):
+    """지목 호출·확장 회의 실행 흐름 (모의 응답 + 가짜 세션)."""
+
+    def setUp(self):
+        bot._channel_cache.clear()
+        bot._seen.clear()
+
+    def _runtime(self, client):
+        engine = bot.MeetingEngine(None, mock=True, style_loader=lambda: ("규칙", "local"))
+        notifier = bot.SlackNotifier(client, mock=True)
+        status = {"meetings_served": 0, "expanded_meetings_served": 0, "member_calls": 0}
+        return bot.OfficeRuntime(notifier, engine, status), notifier, status
+
+    def test_every_one_of_nineteen_answers_in_mock(self):
+        engine = bot.MeetingEngine(None, mock=True, style_loader=lambda: ("규칙", "local"))
+        for role in bot.GUEST_ROLES:
+            st = engine.answer(role, "테스트 질문")
+            self.assertTrue(st.ok, role.name)
+            self.assertTrue(3 <= len(st.lines) <= 4, f"{role.name}: {len(st.lines)}줄")
+            self.assertTrue(all(line.startswith("• ") for line in st.lines), role.name)
+            self.assertTrue(any(role.name in line for line in st.lines), role.name)
+        for role in bot.ROLES:
+            st = engine.answer(role, "테스트 질문")
+            self.assertTrue(st.ok, role.name)
+            self.assertTrue(3 <= len(st.lines) <= 4, f"{role.name}: {len(st.lines)}줄")
+
+    def test_direct_answer_prompt_and_failure_statement(self):
+        session = FakeSession(
+            post_handler=lambda url, kw: gemini_ok("1. 첫째\n2. 둘째\n3. 셋째\n4. 넷째\n5. 다섯째")
+        )
+        pool = bot.ProviderPool({"gemini": bot.GeminiProvider("AIzaTESTKEY123456", session=session)})
+        engine = bot.MeetingEngine(pool, mock=False, style_loader=lambda: ("규칙-XYZ", "local"))
+        st = engine.answer(bot.ROLE_BY_KEY["grok"], "오늘 주식 흐름 어때?")
+        self.assertTrue(st.ok)
+        self.assertEqual(st.role.key, "grok")
+        self.assertEqual(len(st.lines), 4)
+        self.assertEqual(len(session.posts), 1)
+        system = session.posts[0][1]["json"]["system_instruction"]["parts"][0]["text"]
+        self.assertIn("그록", system)
+        self.assertIn("규칙-XYZ", system)
+        user = session.posts[0][1]["json"]["contents"][0]["parts"][0]["text"]
+        self.assertIn("오늘 주식 흐름 어때?", user)
+
+        limit = FakeResponse(429, {"error": {"message": "Rate limit per minute"}})
+        pool2 = bot.ProviderPool({
+            "gemini": bot.GeminiProvider("AIzaTESTKEY123456", session=FakeSession(post_handler=lambda u, k: limit))
+        })
+        engine2 = bot.MeetingEngine(pool2, mock=False, style_loader=lambda: ("규칙", "local"))
+        bad = engine2.answer(bot.ROLE_BY_KEY["grok"], "질문", sleep_fn=lambda s: None)
+        self.assertFalse(bad.ok)
+        self.assertEqual(bad.error_kind, "rate_limit")
+
+    def test_expanded_engine_calls_only_eight_with_one_second_gap(self):
+        session = FakeSession(post_handler=lambda url, kw: gemini_ok("• 하나\n• 둘\n• 셋"))
+        pool = bot.ProviderPool({"gemini": bot.GeminiProvider("AIzaTESTKEY123456", session=session)})
+        engine = bot.MeetingEngine(pool, mock=False, style_loader=lambda: ("규칙", "local"))
+        guests = bot.select_guests("오늘 주식 흐름 어때?", rotation=0)
+        roles = bot.expanded_order(guests)
+        sleeps: list[float] = []
+        result = engine.run(
+            "오늘 주식 흐름 어때?", sleep_fn=sleeps.append, roles=roles, gap=bot.expanded_gap()
+        )
+        self.assertFalse(result.aborted)
+        self.assertEqual([s.role.name for s in result.statements], [r.name for r in roles])
+        self.assertEqual(len(result.statements), 8)
+        self.assertEqual(len(session.posts), 8)  # 19명 전원이 아니라 총 8명만 호출
+        self.assertEqual(len(sleeps), 7)
+        self.assertTrue(all(g >= 1.0 for g in sleeps), sleeps)
+        self.assertTrue(all(s.ok for s in result.statements))
+        self.assertEqual(result.summary.role.key, "gemini")
+        bodies = [json.dumps(kw["json"], ensure_ascii=False) for _, kw in session.posts]
+        self.assertTrue(any(f"{guests[0].name}" in b for b in bodies))
+        self.assertTrue(any("8인 AI 회의실" in b for b in bodies))
+
+    def test_guest_call_answers_only_that_member(self):
+        client = FakeSlackClient("ai회의실")
+        runtime, notifier, status = self._runtime(client)
+        ev = {"channel": "C1", "ts": "10.1", "text": "!그록 오늘 주식 흐름 어때?", "user": "U1", "channel_type": "channel"}
+        bot.handle_incoming(runtime, notifier, client, ev, source="message", bot_user_id="UBOT")
+        self.assertEqual(runtime.queue.qsize(), 1)
+        job = runtime.queue.get_nowait()
+        self.assertEqual(job["mode"], "guest")
+        runtime._process(job)
+        runtime.queue.task_done()
+        # 안내 없이 그 비서의 답변 1개만
+        self.assertEqual(len(client.posts), 1)
+        p = client.posts[0]
+        self.assertEqual(p["username"], "⚡ 그록 (실시간 트렌드·직설·팩트체크)")
+        self.assertEqual(p["icon_emoji"], ":zap:")
+        self.assertEqual(p["thread_ts"], "10.1")
+        body = p["blocks"][0]["text"]["text"]
+        self.assertIn("그록", body)
+        self.assertIn("• ", body)
+        self.assertIn("오늘 주식", body)
+        self.assertIn("드라이런", p["blocks"][-1]["elements"][0]["text"])
+        self.assertEqual([r["name"] for r in client.reactions], ["eyes", "white_check_mark"])
+        self.assertEqual(status["member_calls"], 1)
+        self.assertEqual(status["last_member_call"], "그록")
+
+    def test_multiple_member_call_posts_each_member_in_order(self):
+        client = FakeSlackClient("잡담")
+        runtime, notifier, _ = self._runtime(client)
+        ev = {"channel": "C2", "ts": "11.1", "text": "!그록 !키링 오늘 뭐 볼까?", "user": "U1"}
+        bot.handle_incoming(runtime, notifier, client, ev, source="message", bot_user_id="UBOT")
+        job = runtime.queue.get_nowait()
+        runtime._process(job)
+        runtime.queue.task_done()
+        self.assertEqual(
+            [p.get("username") for p in client.posts],
+            ["⚡ 그록 (실시간 트렌드·직설·팩트체크)", "🔑 키링 (친근한 꿀팁·작은 아이디어)"],
+        )
+
+    def test_member_call_without_question_posts_hint(self):
+        client = FakeSlackClient("ai회의실")
+        runtime, notifier, _ = self._runtime(client)
+        ev = {"channel": "C1", "ts": "12.1", "text": "!그록", "user": "U1"}
+        bot.handle_incoming(runtime, notifier, client, ev, source="message", bot_user_id="UBOT")
+        self.assertEqual(runtime.queue.qsize(), 0)
+        self.assertIn("질문을 붙여 주세요", client.posts[-1]["text"])
+
+    def test_members_command_lists_all_nineteen(self):
+        client = FakeSlackClient("ai회의실")
+        runtime, notifier, _ = self._runtime(client)
+        ev = {"channel": "C1", "ts": "13.1", "text": "!멤버", "user": "U1"}
+        bot.handle_incoming(runtime, notifier, client, ev, source="message", bot_user_id="UBOT")
+        self.assertEqual(runtime.queue.qsize(), 0)
+        text = client.posts[-1]["text"]
+        for r in bot.ALL_ROLES:
+            self.assertIn(r.name, text)
+        self.assertIn("19명", text)
+
+    def test_expanded_meeting_announces_and_runs_eight_speakers(self):
+        client = FakeSlackClient("ai회의실")
+        runtime, notifier, status = self._runtime(client)
+        ev = {
+            "channel": "C1", "ts": "14.1",
+            "text": "!전체 오늘 주식 흐름과 블로그 글감 정하기", "user": "U1",
+        }
+        bot.handle_incoming(runtime, notifier, client, ev, source="message", bot_user_id="UBOT")
+        self.assertEqual(runtime.queue.qsize(), 1)
+        job = runtime.queue.get_nowait()
+        self.assertEqual(job["mode"], "expanded")
+        runtime._process(job)
+        runtime.queue.task_done()
+        # 안내 1개 + 8명 발언 = 9개
+        self.assertEqual(len(client.posts), 9)
+        ack = client.posts[0]["text"]
+        self.assertIn("확장 회의", ack)
+        self.assertIn("총 8명", ack)
+        self.assertIn("게스트:", ack)
+        usernames = [p["username"] for p in client.posts[1:]]
+        self.assertEqual(usernames[:4], [
+            "🎯 뮤즈 (팀장)", "🛠️ 해이 (실행)", "🧠 클로드 (분석)", "💡 지피티 (아이디어)",
+        ])
+        self.assertEqual(usernames[-1], "📝 제미나이 (요약)")
+        self.assertEqual(len(usernames), 8)
+        guest_names = [r.name for r in bot.GUEST_ROLES]
+        for u in usernames[4:7]:
+            self.assertTrue(any(name in u for name in guest_names), u)
+        for p in client.posts[1:]:
+            self.assertEqual(p["thread_ts"], "14.1")
+            self.assertIn("• ", p["blocks"][0]["text"]["text"])
+        self.assertEqual(status["meetings_served"], 1)
+        self.assertEqual(status["expanded_meetings_served"], 1)
+        self.assertEqual(len(status["last_guests"]), 3)
+        self.assertEqual([r["name"] for r in client.reactions], ["eyes", "white_check_mark"])
+
+
 class FakeSlackClient:
     """슬랙 API 대신 호출 내용을 기록하는 가짜 클라이언트."""
 
