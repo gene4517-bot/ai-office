@@ -420,8 +420,11 @@ class TriggerTests(unittest.TestCase):
             bot.extract_agenda("오늘 점심 뭐 먹지?", channel_name="AI-회의실"),
             "오늘 점심 뭐 먹지?",
         )
-        # 스레드 답장은 자동 시작하지 않음
-        self.assertIsNone(bot.extract_agenda("고마워", channel_name="ai회의실", in_thread=True))
+        # v2.1: 스레드 답장도 받아서 답한다 (예전에는 그냥 버려서 무반응처럼 보였음)
+        self.assertEqual(
+            bot.extract_agenda("고마워", channel_name="ai회의실", in_thread=True),
+            "고마워",
+        )
         # 다른 명령(!)은 무시
         self.assertIsNone(bot.extract_agenda("!출석", channel_name="ai회의실"))
 
@@ -544,7 +547,11 @@ class MemberTriggerTests(unittest.TestCase):
         req = bot.parse_request("!마누스 시장 조사해줘", channel_name="ai회의실", in_thread=True)
         self.assertEqual(req["mode"], "guest")
         self.assertEqual([r.key for r in req["roles"]], ["manus"])
-        self.assertIsNone(bot.parse_request("그냥 스레드 잡담", channel_name="ai회의실", in_thread=True))
+        # v2.1: 회의실 스레드의 보통 말도 이제 회의로 답한다
+        req2 = bot.parse_request("그냥 스레드 잡담", channel_name="ai회의실", in_thread=True)
+        self.assertEqual(req2["mode"], "meeting")
+        # 다른 채널 스레드에서는 그대로 무시
+        self.assertIsNone(bot.parse_request("그냥 스레드 잡담", channel_name="잡담", in_thread=True))
 
     def test_member_call_without_question_and_unknown_bang_words(self):
         req = bot.parse_request("!그록", channel_name="ai회의실")
@@ -830,6 +837,17 @@ class FakeSlackClient:
     def conversations_info(self, channel):
         return {"channel": {"name": self.channel_name}}
 
+    def conversations_history(self, channel, limit=12):
+        return {"messages": [
+            {"ts": "100.1", "user": "U1", "text": "센스노트북 현상태에서 느리지만 조금만 더 빠르게 해줘"},
+            {"ts": "100.2", "user": "U1", "text": "노트북 해결은 어떻게 됐어"},
+        ]}
+
+    def conversations_replies(self, channel, ts, limit=12):
+        return {"messages": [
+            {"ts": "100.3", "user": "U1", "text": "스레드에서 이어 말해요"},
+        ]}
+
 
 class SlackFlowTests(unittest.TestCase):
     def setUp(self):
@@ -863,6 +881,9 @@ class SlackFlowTests(unittest.TestCase):
             [p["username"] for p in speakers],
             ["🎯 뮤즈 (팀장)", "🛠️ 해이 (실행)", "🧠 클로드 (분석)", "💡 지피티 (아이디어)", "📝 제미나이 (요약)"],
         )
+        for p in client.posts:
+            # 최상위 메시지에는 스레드 + 채널 타임라인에도 같이 보이게(reply_broadcast)
+            self.assertTrue(p.get("reply_broadcast"), p.get("text"))
         for p in speakers:
             self.assertEqual(p["thread_ts"], "111.222")
             self.assertIn("blocks", p)
@@ -886,16 +907,17 @@ class SlackFlowTests(unittest.TestCase):
         bot.handle_incoming(runtime, notifier, client, base, source="message", bot_user_id="UBOT")
         bot.handle_incoming(runtime, notifier, client, base, source="message", bot_user_id="UBOT")
         self.assertEqual(runtime.queue.qsize(), 1)
-        # 스레드 답장은 자동 시작 안 함
+        # #ai회의실 스레드 답장도 이제 받아서 답한다 (방송은 안 하고 스레드에만)
         t = {**base, "ts": "2.2", "text": "고마워", "thread_ts": "1.1"}
         bot.handle_incoming(runtime, notifier, client, t, source="message", bot_user_id="UBOT")
-        self.assertEqual(runtime.queue.qsize(), 1)
+        self.assertEqual(runtime.queue.qsize(), 2)
+        thread_job = runtime.queue.get_nowait() if False else None
         # 다른 채널 잡담 무시, 다른 채널의 !회의는 시작
         client.channel_name = "잡담"
         bot.handle_incoming(runtime, notifier, client, {**base, "channel": "C2", "ts": "2.3", "text": "ㅋㅋ"}, source="message", bot_user_id="UBOT")
-        self.assertEqual(runtime.queue.qsize(), 1)
-        bot.handle_incoming(runtime, notifier, client, {**base, "channel": "C2", "ts": "2.4", "text": "!회의 새 안건"}, source="message", bot_user_id="UBOT")
         self.assertEqual(runtime.queue.qsize(), 2)
+        bot.handle_incoming(runtime, notifier, client, {**base, "channel": "C2", "ts": "2.4", "text": "!회의 새 안건"}, source="message", bot_user_id="UBOT")
+        self.assertEqual(runtime.queue.qsize(), 3)
 
     def test_help_and_empty_topic_replies(self):
         client = FakeSlackClient("ai회의실")
@@ -947,6 +969,67 @@ class SlackFlowTests(unittest.TestCase):
         self.assertIn("답을 받지 못했어요", all_text)
         self.assertIn("회의를 여기서 멈췄어요", all_text)
         self.assertNotIn("white_check_mark", [r["name"] for r in client.reactions])
+
+
+class VisibilityAndContextTests(unittest.TestCase):
+    """v2.1: 채널에 보이는 답 + 최근 대화 맥락 + 스레드 답장 응답."""
+
+    def setUp(self):
+        bot._channel_cache.clear()
+        bot._seen.clear()
+
+    def test_reply_broadcast_only_for_top_level(self):
+        client = FakeSlackClient("ai회의실")
+        notifier = bot.SlackNotifier(client)
+        self.assertTrue(notifier._post("C1", "안녕", thread_ts="1.1", broadcast=True))
+        self.assertTrue(client.posts[-1].get("reply_broadcast"))
+        self.assertTrue(notifier._post("C1", "안녕", thread_ts="1.1", broadcast=False))
+        self.assertNotIn("reply_broadcast", client.posts[-1])
+        self.assertTrue(notifier._post("C1", "안녕"))
+        self.assertNotIn("reply_broadcast", client.posts[-1])
+
+    def test_thread_reply_not_broadcast_and_has_context(self):
+        client = FakeSlackClient("ai회의실")
+        engine = bot.MeetingEngine(None, mock=True, style_loader=lambda: ("규칙", "local"))
+        notifier = bot.SlackNotifier(client, mock=True)
+        runtime = bot.OfficeRuntime(notifier, engine, {"meetings_served": 0})
+        ev = {"channel": "C1", "ts": "222.1", "text": "노트북 해결은 어떻게 됐어",
+              "thread_ts": "111.222", "user": "U1", "channel_type": "channel"}
+        bot.handle_incoming(runtime, notifier, client, ev, source="message", bot_user_id="UBOT")
+        job = runtime.queue.get_nowait()
+        self.assertFalse(job["broadcast"])
+        self.assertIn("스레드에서 이어 말해요", job["context"])
+        runtime._process(job)
+        self.assertTrue(client.posts)
+        for p in client.posts:
+            self.assertNotIn("reply_broadcast", p)
+
+    def test_top_level_context_contains_recent_messages(self):
+        client = FakeSlackClient("ai회의실")
+        engine = bot.MeetingEngine(None, mock=True, style_loader=lambda: ("규칙", "local"))
+        notifier = bot.SlackNotifier(client, mock=True)
+        runtime = bot.OfficeRuntime(notifier, engine, {"meetings_served": 0})
+        ev = {"channel": "C1", "ts": "333.1", "text": "그래서 지금은?",
+              "user": "U1", "channel_type": "channel"}
+        bot.handle_incoming(runtime, notifier, client, ev, source="message", bot_user_id="UBOT")
+        job = runtime.queue.get_nowait()
+        self.assertIn("센스노트북", job["context"])
+        self.assertTrue(job["broadcast"])
+
+    def test_prompts_carry_context_and_no_pretend_rule(self):
+        system, user = bot.build_prompts(
+            bot.ROLES[0], 0, "노트북 해결은 어떻게 됐어", [], "STYLE-RULES-XYZ",
+            context="- 12-29 12:32 센스노트북 현상태에서 느리지만 조금만 더 빠르게 해줘",
+        )
+        self.assertIn("센스노트북", user)
+        self.assertIn("최근 채널 대화", user)
+        self.assertIn("실제로 주문·설치·파일 수정·PC 조작을 했다고 말하지 말고", system)
+        system2, user2 = bot.build_direct_prompt(
+            bot.ROLES[1], "노트북은?", "STYLE-RULES-XYZ",
+            context="- 12-29 12:32 센스노트북 느리다",
+        )
+        self.assertIn("센스노트북", user2)
+        self.assertIn("실제로 주문", system2)
 
 
 class HealthAndCliTests(unittest.TestCase):
