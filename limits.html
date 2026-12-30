@@ -313,7 +313,7 @@
 
   <p class="foot">
     링을 탭하면 지금 쓴 양을 바로 고칠 수 있어요 · 0%는 리셋 직후, 100%는 다 쓴 상태 · 값은 이 폰에만 저장돼요
-    <span class="flinks"><a href="./index.html">🏢 지휘실</a><a href="./room.html">🤝 회의실</a></span>
+    <span class="flinks"><a href="./index.html">🏠 앱 허브</a></span>
     <br><button type="button" id="wipeBtn">전체 초기화</button>
   </p>
 </div>
@@ -645,14 +645,14 @@
     mirrorRoom();
   }
 
-  /* 통합 회의실(room.html) 사용량 키와 맞추기 */
+  /* 예전 공유 사용량 키(airoom.usage.v1)와 맞추기 */
   function mirrorRoom(){
     try {
       var d = readJSON(ROOM_KEY) || {};
       if (!d.items || typeof d.items !== 'object') d.items = {};
       S.items.forEach(function(it){
         if (ROOM_IDS.indexOf(it.id) < 0) return;
-        /* 회의실은 '남은 한도' 기준이라 100 - 쓴 양 으로 되돌려 기록 */
+        /* 예전 기록은 '남은 한도' 기준이라 100 - 쓴 양 으로 되돌려 기록 */
         d.items[it.id] = { rem: (it.used == null ? null : Math.round((100 - it.used) * 10) / 10), at: it.at || Date.now(), resetAt: it.resetAt || null };
       });
       d.edited = true; d.seeded = true;

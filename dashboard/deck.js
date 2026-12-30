@@ -634,10 +634,8 @@
       QUICKS.map(quickTile).join('') +
 
       section('AI 지휘', 'ai') +
-      tileLink('🎤', '음성 지휘', '「해이, 출석체크 해줘」처럼 말로', '../index.html?tab=voice', 'ai', 'ai') +
-      tileLink('👔', '전문 자문단', '변호사 · 회계사 · CD 역할별 보드', '../index.html?tab=advisor', 'ai', 'ai') +
       tileLink('🧠', '노션 AI 본부', '16칸 본부 · 모든 AI 공용 기억', 'https://app.notion.com/p/gene-AI-418dcae81cc081b8873ac0d72de949db', 'ai', 'ai') +
-      tileLink('🏢', 'AI 지휘실', 'AI 역할·도구 19개 + 대표 오피스', '../index.html', 'ai', 'ai') +
+      tileLink('🏠', 'gene 앱 허브', '트렌드·문서함·바디케어·영어 바로가기', '../index.html', 'ai', 'ai') +
 
       section('PC 원격 제어', 'pc') +
       '<button class="tile pc" data-sec="pc" data-act="capture">' +
@@ -1309,7 +1307,7 @@
         openTv();
         return;
       case 'staff':
-        window.open('../index.html?tab=staff', '_blank', 'noopener');
+        window.open('../index.html', '_blank', 'noopener');
         return;
       case 'capture':
         if (typeof doCapture === 'function') doCapture();

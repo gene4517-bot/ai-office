@@ -105,7 +105,7 @@ const COMMANDS = [
     text: '확인했어. 그대로 진행해.' },
   { id: 'html', label: 'html', icon: 'code', kind: 'text', sub: '결과를 화면으로',
     text: '결과를 바로 열어 볼 수 있는 HTML 한 페이지로 만들어줘.' },
-  { id: 'office', label: 'AI 사무실 열기', icon: 'office', kind: 'link', sub: '본부 대시보드',
+  { id: 'office', label: 'gene 앱 허브', icon: 'office', kind: 'link', sub: '앱 바로가기 모음',
     href: '../index.html' },
   { id: 'notion', label: '노션 본부', icon: 'notion', kind: 'link', sub: '작업판 열기' },
   { id: 'brief', label: '오늘 브리핑', icon: 'chat', kind: 'text', sub: '상태 요약 복사',
