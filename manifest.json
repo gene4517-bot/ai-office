@@ -1,7 +1,7 @@
 {
-  "name": "AI 지휘실",
-  "short_name": "AI 지휘실",
-  "description": "gene 대표 · 1인 AI 사무실 · 탑다운 3구역 오피스 맵과 구역별 대화, 대시보드로 하루를 지휘하는 모바일 대시보드",
+  "name": "gene 앱 허브",
+  "short_name": "gene 앱 허브",
+  "description": "gene 앱 바로가기 홈 — 데일리 트렌드, 피클 초대장, gene 문서함, gene 바디케어, gene 영어, AI 사용량, DeckPad Studio, gene 덱",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -18,7 +18,7 @@
   "theme_color": "#050507",
   "categories": [
     "productivity",
-    "business"
+    "utilities"
   ],
   "icons": [
     {
@@ -60,9 +60,9 @@
   ],
   "shortcuts": [
     {
-      "name": "🗺️ 오피스 맵",
-      "short_name": "오피스 맵",
-      "url": "./index.html?tab=map",
+      "name": "데일리 트렌드",
+      "short_name": "트렌드",
+      "url": "./trends.html",
       "icons": [
         {
           "src": "assets/icon-192.png",
@@ -72,9 +72,9 @@
       ]
     },
     {
-      "name": "💬 구역별 회의실",
-      "short_name": "회의실",
-      "url": "./index.html?tab=chat",
+      "name": "gene 문서함",
+      "short_name": "문서함",
+      "url": "./docs.html",
       "icons": [
         {
           "src": "assets/icon-192.png",
@@ -84,9 +84,9 @@
       ]
     },
     {
-      "name": "🤖 직원 현황",
-      "short_name": "직원",
-      "url": "./index.html?tab=staff",
+      "name": "AI 사용량",
+      "short_name": "사용량",
+      "url": "./limits.html",
       "icons": [
         {
           "src": "assets/icon-192.png",
@@ -96,9 +96,9 @@
       ]
     },
     {
-      "name": "📊 대시보드",
-      "short_name": "대시보드",
-      "url": "./index.html?tab=dash",
+      "name": "피클 초대장",
+      "short_name": "초대장",
+      "url": "./invites.html",
       "icons": [
         {
           "src": "assets/icon-192.png",

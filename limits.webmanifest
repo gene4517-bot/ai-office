@@ -48,11 +48,7 @@
   ],
   "shortcuts": [
     {
-      "name": "통합 회의실",
-      "url": "./room.html"
-    },
-    {
-      "name": "지휘실",
+      "name": "gene 앱 허브",
       "url": "./index.html"
     }
   ]
