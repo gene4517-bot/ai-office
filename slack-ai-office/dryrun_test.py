@@ -404,6 +404,15 @@ class MeetingFlowTests(unittest.TestCase):
             ["• 1번", "• 2번", "• 3번", "• 5번"],
         )
         self.assertEqual(bot.normalize_bullets(""), [])
+        # v2.1: 겹친 불릿 정리 + 낱말 사이 불릿 복구
+        self.assertEqual(
+            bot.normalize_bullets("• • 오늘 시작해요\n• • 30분이면 돼요"),
+            ["• 오늘 시작해요", "• 30분이면 돼요"],
+        )
+        self.assertEqual(
+            bot.normalize_bullets("• 결론: 먼저 해봐요. • 다음 행동: 속• 도가 안 나면 포맷"),
+            ["• 결론: 먼저 해봐요.", "• 다음 행동: 속도가 안 나면 포맷"],
+        )
 
     def test_clean_agenda(self):
         self.assertEqual(bot.clean_agenda("  여러   공백\n줄바꿈  "), "여러 공백 줄바꿈")

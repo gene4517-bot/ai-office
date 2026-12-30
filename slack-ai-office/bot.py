@@ -1029,7 +1029,8 @@ def normalize_bullets(text: str, max_lines: int = 4, keep_last: bool = False) ->
     if not raw:
         return []
     if "\n" not in raw and raw.count("•") >= 2:
-        raw = raw.replace("•", "\n•")
+        # 한 줄로 쭉 이어 쓴 경우: 앞이 공백이거나 줄 시작인 '•'만 줄바꿈으로 나눈다
+        raw = re.sub(r"(?:(?<=\s)|^)•\s*", "\n", raw)
     lines: list[str] = []
     for row in raw.splitlines():
         line = row.strip()
@@ -1037,7 +1038,15 @@ def normalize_bullets(text: str, max_lines: int = 4, keep_last: bool = False) ->
             continue
         if line.startswith("#"):
             line = line.lstrip("#").strip()
-        line = BULLET_RE.sub("", line).strip()
+        # '• • 내용'처럼 불릿이 겹쳐 나오면 모두 벗긴다
+        while True:
+            stripped = BULLET_RE.sub("", line, count=1).strip()
+            if stripped == line:
+                break
+            line = stripped
+        # 낱말 사이에 끼어든 불릿('속• 도')은 붙여서 살린다
+        line = re.sub(r"(?<=[가-힣A-Za-z0-9])•\s*(?=[가-힣A-Za-z0-9])", "", line)
+        line = line.replace("•", "").strip()
         if not line:
             continue
         if len(line) > 140:
