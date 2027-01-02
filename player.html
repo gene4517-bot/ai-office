@@ -266,8 +266,9 @@
 
   <div class="input-card">
     <div class="url-row">
-      <input id="urlInput" type="url" inputmode="url" placeholder="유튜브 · 쇼츠 · MP4 링크를 붙여 넣으세요" autocomplete="off" />
+      <input id="urlInput" type="url" inputmode="url" placeholder="유튜브 · 쇼츠 · 일반 웹 주소를 붙여 넣으세요" autocomplete="off" />
       <button id="playBtn" class="btn-primary" type="button">▶ 재생</button>
+      <button id="goBtn" class="btn-sub" type="button">↗ 바로 열기</button>
     </div>
     <div class="btn-row">
       <button id="pasteBtn" class="btn-sub" type="button">📋 붙여넣기</button>
@@ -275,7 +276,13 @@
       <button id="favBtn" class="btn-sub" type="button">★ 즐겨찾기</button>
       <button id="clearBtn" class="btn-danger" type="button">지우기</button>
     </div>
-    <p class="hint">지원: YouTube 일반 영상 · 쇼츠 · youtu.be · 라이브 · 직접 MP4/WebM 주소</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+      <a class="open-ext" style="min-height:38px; font-size:13px;" href="https://m.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="open-ext" style="min-height:38px; font-size:13px;" href="https://m.naver.com" target="_blank" rel="noopener noreferrer">네이버</a>
+      <a class="open-ext" style="min-height:38px; font-size:13px;" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google</a>
+      <a class="open-ext" style="min-height:38px; font-size:13px;" href="https://news.naver.com" target="_blank" rel="noopener noreferrer">뉴스</a>
+    </div>
+    <p class="hint">유튜브·쇼츠·MP4는 화면 안에서 바로 재생되고, 일반 웹 사이트가 화면 안 열기를 막아 두면 <b>↗ 바로 열기</b> 버튼으로 즉시 이동해요.</p>
   </div>
 
   <div id="status" class="status"></div>
@@ -320,6 +327,7 @@
 
     const urlInput = document.getElementById('urlInput');
     const playBtn = document.getElementById('playBtn');
+    const goBtn = document.getElementById('goBtn');
     const pasteBtn = document.getElementById('pasteBtn');
     const fullBtn = document.getElementById('fullBtn');
     const favBtn = document.getElementById('favBtn');
@@ -515,6 +523,19 @@
     }
 
     playBtn.onclick = () => playUrl(urlInput.value);
+    goBtn.onclick = () => {
+      const url = normalizeUrl(urlInput.value);
+      if (!url) {
+        setStatus('먼저 열 웹 주소를 입력해 주세요.', true);
+        return;
+      }
+      const hist = loadJson(HIST_KEY).filter(x => x.url !== url);
+      hist.unshift({ url, label: shortLabel(url, extractYouTubeId(url)), at: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) });
+      saveJson(HIST_KEY, hist.slice(0, 12));
+      window.open(url, '_blank', 'noopener,noreferrer');
+      setStatus('새 창으로 열었어요: ' + url);
+      renderLists();
+    };
     urlInput.addEventListener('keydown', e => { if (e.key === 'Enter') playUrl(urlInput.value); });
 
     pasteBtn.onclick = async () => {
