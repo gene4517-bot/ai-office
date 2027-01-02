@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>gene 링크 플레이어 (주차·휴게소 전용)</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #21262d;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent-hover: #58a6ff;
+      --ok: #3fb950;
+      --warn: #d29922;
+      --danger: #f85149;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+      min-height: 100vh;
+    }
+    body {
+      padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8d486;
+      background: rgba(210, 153, 34, 0.16);
+      border: 1px solid rgba(210, 153, 34, 0.45);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .input-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .url-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    input[type="url"], input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 14px;
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 0 18px;
+      min-height: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-sub {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(248, 81, 73, 0.14);
+      color: #ff948e;
+      border: 1px solid rgba(248, 81, 73, 0.35);
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-row button {
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 14px;
+    }
+    .hint {
+      margin: 10px 2px 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .player-wrap iframe,
+    .player-wrap video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+    .empty-player {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+    .empty-player .icon { font-size: 44px; }
+    .empty-player strong { color: var(--text); font-size: 17px; }
+    .status {
+      font-size: 13px;
+      color: var(--ok);
+      min-height: 18px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+    .status.err { color: #ff948e; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .item-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .item-title {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-url {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .item button {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+    .open-ext {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+    @media (max-width: 560px) {
+      .url-row { flex-direction: column; }
+      .btn-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      body { padding: 10px 12px; }
+      .player-wrap { max-height: 82vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">▶ gene 링크 플레이어</div>
+    <div class="badge">주차 · 휴게소 전용</div>
+  </header>
+
+  <div class="input-card">
+    <div class="url-row">
+      <input id="urlInput" type="url" inputmode="url" placeholder="유튜브 · 쇼츠 · MP4 링크를 붙여 넣으세요" autocomplete="off" />
+      <button id="playBtn" class="btn-primary" type="button">▶ 재생</button>
+    </div>
+    <div class="btn-row">
+      <button id="pasteBtn" class="btn-sub" type="button">📋 붙여넣기</button>
+      <button id="fullBtn" class="btn-sub" type="button">⛶ 전체화면</button>
+      <button id="favBtn" class="btn-sub" type="button">★ 즐겨찾기</button>
+      <button id="clearBtn" class="btn-danger" type="button">지우기</button>
+    </div>
+    <p class="hint">지원: YouTube 일반 영상 · 쇼츠 · youtu.be · 라이브 · 직접 MP4/WebM 주소</p>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <div id="playerWrap" class="player-wrap">
+    <div class="empty-player">
+      <div class="icon">🎬</div>
+      <strong>링크를 넣고 재생을 누르세요</strong>
+      <span>휴게소나 주차 중에 폰 가로 화면으로 크게 보기 편해요</span>
+    </div>
+  </div>
+
+  <div id="extRow" style="display:none; margin-bottom:14px; text-align:right;">
+    <a id="extLink" class="open-ext" href="#" target="_blank" rel="noopener noreferrer">외부 브라우저/유튜브 앱으로 열기 ↗</a>
+  </div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <h2>★ 저장한 즐겨찾기</h2>
+      <span id="favCount" style="font-size:13px; color:var(--muted);">0개</span>
+    </div>
+    <div id="favList" class="list">
+      <div class="hint" style="margin:0;">아직 저장한 영상이 없어요. 링크 재생 후 <b>★ 즐겨찾기</b>를 눌러 두세요.</div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <h2>최근 재생</h2>
+      <button id="clearHistBtn" class="btn-sub" type="button" style="min-height:32px; padding:0 10px; font-size:12px;">비우기</button>
+    </div>
+    <div id="histList" class="list">
+      <div class="hint" style="margin:0;">재생 기록이 여기에 자동으로 남아요.</div>
+    </div>
+  </div>
+
+  <p class="footer-note">안전 운전을 위해 반드시 <b>주차·휴게소 정차 상태</b>에서만 시청하세요.<br>모든 링크 기록은 이 기기 브라우저에만 저장됩니다 (서버 전송 없음 · 무료).</p>
+
+  <script>
+    const FAV_KEY = 'gene_link_player_favs_v1';
+    const HIST_KEY = 'gene_link_player_hist_v1';
+
+    const urlInput = document.getElementById('urlInput');
+    const playBtn = document.getElementById('playBtn');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const fullBtn = document.getElementById('fullBtn');
+    const favBtn = document.getElementById('favBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const clearHistBtn = document.getElementById('clearHistBtn');
+    const playerWrap = document.getElementById('playerWrap');
+    const statusEl = document.getElementById('status');
+    const favListEl = document.getElementById('favList');
+    const favCountEl = document.getElementById('favCount');
+    const histListEl = document.getElementById('histList');
+    const extRow = document.getElementById('extRow');
+    const extLink = document.getElementById('extLink');
+
+    let currentUrl = '';
+    let currentLabel = '';
+
+    function setStatus(msg, isErr = false) {
+      statusEl.textContent = msg;
+      statusEl.className = 'status' + (isErr ? ' err' : '');
+    }
+
+    function loadJson(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveJson(key, arr) {
+      try {
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch {}
+    }
+
+    function extractYouTubeId(raw) {
+      try {
+        const u = new URL(raw);
+        const host = u.hostname.replace(/^www\./, '').replace(/^m\./, '');
+        if (host === 'youtu.be') {
+          return u.pathname.slice(1).split('/')[0] || null;
+        }
+        if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+          if (u.pathname === '/watch') return u.searchParams.get('v');
+          const m = u.pathname.match(/^\/(shorts|embed|live|v)\/([A-Za-z0-9_-]{6,})/);
+          if (m) return m[2];
+        }
+      } catch {}
+      return null;
+    }
+
+    function extractPlaylistId(raw) {
+      try {
+        const u = new URL(raw);
+        return u.searchParams.get('list');
+      } catch {
+        return null;
+      }
+    }
+
+    function isDirectVideo(raw) {
+      return /\.(mp4|webm|ogg|m4v|mov)(\?.*)?$/i.test(raw);
+    }
+
+    function normalizeUrl(str) {
+      const s = (str || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return s;
+      return 'https://' + s;
+    }
+
+    function shortLabel(raw, ytId) {
+      if (ytId) return `YouTube · ${ytId}`;
+      try {
+        const u = new URL(raw);
+        const name = u.pathname.split('/').filter(Boolean).pop() || u.hostname;
+        return name.length > 36 ? name.slice(0, 36) + '…' : name;
+      } catch {
+        return raw.slice(0, 36);
+      }
+    }
+
+    function playUrl(rawInput, saveHistory = true) {
+      const url = normalizeUrl(rawInput);
+      if (!url) {
+        setStatus('먼저 링크를 입력해 주세요.', true);
+        return;
+      }
+      const ytId = extractYouTubeId(url);
+      const listId = extractPlaylistId(url);
+      playerWrap.innerHTML = '';
+
+      if (ytId) {
+        const iframe = document.createElement('iframe');
+        let src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&playsinline=1`;
+        if (listId) src += `&list=${encodeURIComponent(listId)}`;
+        iframe.src = src;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        playerWrap.appendChild(iframe);
+        setStatus(`유튜브 영상 준비 완료 (${ytId})`);
+      } else if (listId) {
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(listId)}&autoplay=1`;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        playerWrap.appendChild(iframe);
+        setStatus(`유튜브 재생목록 준비 완료`);
+      } else if (isDirectVideo(url)) {
+        const video = document.createElement('video');
+        video.src = url;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        playerWrap.appendChild(video);
+        setStatus('직접 영상 재생 중');
+      } else {
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        playerWrap.appendChild(iframe);
+        setStatus('웹 주소로 열었습니다. 사이트가 막아 두면 아래 외부 열기 버튼을 누르세요.');
+      }
+
+      currentUrl = url;
+      currentLabel = shortLabel(url, ytId);
+      urlInput.value = url;
+      extLink.href = url;
+      extRow.style.display = 'block';
+
+      if (saveHistory) {
+        const hist = loadJson(HIST_KEY).filter(x => x.url !== url);
+        hist.unshift({ url, label: currentLabel, at: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) });
+        saveJson(HIST_KEY, hist.slice(0, 12));
+        renderLists();
+      }
+    }
+
+    function renderLists() {
+      const favs = loadJson(FAV_KEY);
+      favCountEl.textContent = `${favs.length}개`;
+      if (!favs.length) {
+        favListEl.innerHTML = '<div class="hint" style="margin:0;">아직 저장한 영상이 없어요. 링크 재생 후 <b>★ 즐겨찾기</b>를 눌러 두세요.</div>';
+      } else {
+        favListEl.innerHTML = '';
+        favs.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'item';
+          row.innerHTML = `
+            <div class="item-main">
+              <div class="item-title"></div>
+              <div class="item-url"></div>
+            </div>
+            <button class="btn-danger" type="button">삭제</button>
+          `;
+          row.querySelector('.item-title').textContent = item.label || item.url;
+          row.querySelector('.item-url').textContent = item.url;
+          row.querySelector('.item-main').onclick = () => playUrl(item.url);
+          row.querySelector('button').onclick = () => {
+            const next = loadJson(FAV_KEY);
+            next.splice(idx, 1);
+            saveJson(FAV_KEY, next);
+            renderLists();
+          };
+          favListEl.appendChild(row);
+        });
+      }
+
+      const hist = loadJson(HIST_KEY);
+      if (!hist.length) {
+        histListEl.innerHTML = '<div class="hint" style="margin:0;">재생 기록이 여기에 자동으로 남아요.</div>';
+      } else {
+        histListEl.innerHTML = '';
+        hist.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'item';
+          row.innerHTML = `
+            <div class="item-main">
+              <div class="item-title"></div>
+              <div class="item-url"></div>
+            </div>
+            <span style="font-size:12px; color:var(--muted); white-space:nowrap;"></span>
+          `;
+          row.querySelector('.item-title').textContent = item.label || item.url;
+          row.querySelector('.item-url').textContent = item.url;
+          row.querySelector('span').textContent = item.at || '';
+          row.querySelector('.item-main').onclick = () => playUrl(item.url);
+          histListEl.appendChild(row);
+        });
+      }
+    }
+
+    playBtn.onclick = () => playUrl(urlInput.value);
+    urlInput.addEventListener('keydown', e => { if (e.key === 'Enter') playUrl(urlInput.value); });
+
+    pasteBtn.onclick = async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          urlInput.value = text.trim();
+          playUrl(text.trim());
+        } else {
+          setStatus('클립보드에 복사된 링크가 없어요.', true);
+        }
+      } catch {
+        urlInput.focus();
+        setStatus('입력칸을 길게 눌러 붙여넣기 해 주세요.', true);
+      }
+    };
+
+    fullBtn.onclick = () => {
+      const target = playerWrap.querySelector('iframe, video') || playerWrap;
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (target.requestFullscreen) {
+        target.requestFullscreen().catch(() => setStatus('전체화면은 영상 안의 ⛶ 버튼으로도 켜져요.'));
+      } else if (target.webkitEnterFullscreen) {
+        target.webkitEnterFullscreen();
+      }
+    };
+
+    favBtn.onclick = () => {
+      const url = normalizeUrl(currentUrl || urlInput.value);
+      if (!url) {
+        setStatus('저장할 링크를 먼저 넣고 재생해 주세요.', true);
+        return;
+      }
+      const ytId = extractYouTubeId(url);
+      const favs = loadJson(FAV_KEY);
+      if (favs.some(x => x.url === url)) {
+        setStatus('이미 즐겨찾기에 저장된 링크예요.');
+        return;
+      }
+      favs.unshift({ url, label: shortLabel(url, ytId) });
+      saveJson(FAV_KEY, favs.slice(0, 30));
+      renderLists();
+      setStatus('즐겨찾기에 저장했어요! ★');
+    };
+
+    clearBtn.onclick = () => {
+      urlInput.value = '';
+      currentUrl = '';
+      extRow.style.display = 'none';
+      playerWrap.innerHTML = `
+        <div class="empty-player">
+          <div class="icon">🎬</div>
+          <strong>링크를 넣고 재생을 누르세요</strong>
+          <span>휴게소나 주차 중에 폰 가로 화면으로 크게 보기 편해요</span>
+        </div>`;
+      setStatus('');
+    };
+
+    clearHistBtn.onclick = () => {
+      saveJson(HIST_KEY, []);
+      renderLists();
+      setStatus('최근 재생 기록을 비웠어요.');
+    };
+
+    renderLists();
+
+    // URL query 지원 (?u=링크)
+    const params = new URLSearchParams(location.search);
+    const initial = params.get('u');
+    if (initial) {
+      playUrl(initial);
+    }
+  </script>
+</body>
+</html>
